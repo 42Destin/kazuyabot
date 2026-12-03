@@ -1377,6 +1377,9 @@ fn decide_inner(c: &Ctx, kz: &mut KzBrain, op: &mut OpponentModel, me_mix: &mut 
     kz.last_recovery = None;
 
     if c.stance.opp_invincible && me.grounded && !me.in_hitstun() && busy(me) == 0 && !me.is_held() {
+
+        if let Some(i) = urgent_projectile(c, kz, plan) { return i; }
+        if let Some(i) = wave_guard(c, kz, plan) { return i; }
         let d = (o.pos_x - me.pos_x).abs();
         if kz.last_reason != Some("il est invulnérable (respawn) : je le fuis") {
             kz.last_reason = Some("il est invulnérable (respawn) : je le fuis");
@@ -1453,16 +1456,7 @@ fn decide_inner(c: &Ctx, kz: &mut KzBrain, op: &mut OpponentModel, me_mix: &mut 
     if let Some(i) = tether_defense(c, kz, plan) { return i; }
     if let Some(i) = urgent_projectile(c, kz, plan) { return i; }
 
-    if let Some(eta) = net_wave(c, kz) {
-        if !me.in_hitstun() && busy(me) == 0 && !c.stance.low_shield && eta <= kz.latency() as f32 + 3.0 && !matches!(plan, Plan::Running { is_combo: true, .. }) {
-            if kz.last_reason != Some("son Power Wave arrive : bouclier") {
-                kz.last_reason = Some("son Power Wave arrive : bouclier");
-                crate::log!("[kazuyabot] f{} son Power Wave arrive dans {:.0} f (lui à {:.0}) : bouclier levé d'avance, la punition attend que la vague soit bloquée", now.frame_count, eta.max(0.0), now.distance_x());
-            }
-            *plan = Plan::Idle; kz.commit = None; kz.cmd.cancel();
-            return BotInput { shield: true, ..n() };
-        }
-    }
+    if let Some(i) = wave_guard(c, kz, plan) { return i; }
 
     if c.parried && me.grounded && !me.in_hitstun() {
         kz.shield_hold = 0; kz.shield_hit_at = 0; kz.keep_since = 0;
@@ -4601,14 +4595,61 @@ pub(crate) fn pose_sure(c: &Ctx, t_land: f32) -> bool {
     [-6.0f32, 6.0].iter().all(|d| w.floor_at(x + d, p.pos_y).map_or(false, |f| (f - fl).abs() < 6.0))
 }
 
-fn net_wave(c: &Ctx, kz: &KzBrain) -> Option<f32> {
+pub(crate) fn net_wave(c: &Ctx, kz: &KzBrain) -> Option<f32> {
     let (me, o) = (&c.now.me, &c.now.opponent);
 
-    if kz.in_bench || !c.mu.name.eq_ignore_ascii_case("terry") || o.status != *FIGHTER_STATUS_KIND_SPECIAL_N || !o.grounded || !me.grounded { return None; }
-    if o.facing * (me.pos_x - o.pos_x) <= 0.0 || (o.pos_y - me.pos_y).abs() >= 10.0 || c.now.distance_x() >= 70.0 { return None; }
-    let eta = 11.0 + c.now.distance_x() / 2.9 - o.motion_frame;
+    if kz.in_bench || !c.mu.name.eq_ignore_ascii_case("terry") || o.status != *FIGHTER_STATUS_KIND_SPECIAL_N { return None; }
+    let d = c.now.distance_x();
+    if o.facing * (me.pos_x - o.pos_x) <= 0.0 || d >= 95.0 || o.motion_frame > 60.0 { return None; }
+    let ground_y = if o.grounded { o.pos_y } else { c.world().floor_at(o.pos_x, o.pos_y).unwrap_or(0.0) };
+    if me.pos_y - ground_y > 14.0 || (me.grounded && (me.pos_y - ground_y).abs() > 6.0) { return None; }
+    let (v, at_x) = if o.grounded { (WAVE_SPEED_GROUND, WAVE_START_X) } else { (WAVE_SPEED_AIR, WAVE_START_X) };
+    let closing = (me.speed_x * toward(c)).max(0.0);
+
+    let wave = kz.projectiles.iter().filter(|p| p.owner == kz.opp_object && p.age >= 2 && p.vx * (me.pos_x - p.x) > 0.0
+        && (p.y - ground_y).abs() < 12.0 && p.vx.abs() > 0.3).min_by(|a, b| (a.x - me.pos_x).abs().total_cmp(&(b.x - me.pos_x).abs()));
+    if let Some(p) = wave {
+        let gap = ((me.pos_x - p.x).abs() - 5.5).max(0.0);
+        return Some(gap / (p.vx.abs() + closing).max(0.5));
+    }
+
+    let eta = ((d - at_x - v * (o.motion_frame - WAVE_START_F)) / (v + closing)).max(WAVE_START_F - o.motion_frame);
     (eta > -2.0).then_some(eta)
 }
+
+pub const WAVE_START_F: f32 = 11.0;
+pub const WAVE_START_X: f32 = 8.0;
+pub const WAVE_SPEED_GROUND: f32 = 2.3;
+pub const WAVE_SPEED_AIR: f32 = 2.3;
+
+fn wave_guard(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput> {
+    let me = &c.now.me;
+    if me.in_hitstun() || !me.grounded || c.stance.low_shield || matches!(plan, Plan::Running { is_combo: true, .. }) { return None; }
+    let eta = net_wave(c, kz)?;
+    let moving = kz.cd_run.is_some() || me.status == *FIGHTER_DEMON_STATUS_KIND_ATTACK_STEP || is_dashing(me);
+    let commit = if moving { WAVE_COMMIT } else { 0.0 };
+    let shield_at = kz.latency() as f32 + 3.0 + commit;
+    if eta <= shield_at && busy(me) <= 1 {
+        if kz.last_reason != Some("son Power Wave arrive : bouclier") {
+            kz.last_reason = Some("son Power Wave arrive : bouclier");
+            crate::log!("[kazuyabot] f{} son Power Wave arrive dans {:.0} f (lui à {:.0}{}) : bouclier levé d'avance, la punition attend que la vague soit bloquée",
+                        c.now.frame_count, eta.max(0.0), c.now.distance_x(), if moving { ", je bougeais : bouclier décidé plus tôt" } else { "" });
+        }
+        *plan = Plan::Idle; kz.commit = None; kz.cmd.cancel(); kz.cd_run = None;
+        return Some(BotInput { shield: true, ..n() });
+    }
+    if eta <= shield_at + WAVE_HOLD && busy(me) == 0 && !moving && kz.commit.is_none() && !matches!(plan, Plan::Running { .. }) {
+        if kz.last_reason != Some("son Power Wave arrive : je l'attends accroupi") {
+            kz.last_reason = Some("son Power Wave arrive : je l'attends accroupi");
+            crate::log!("[kazuyabot] f{} son Power Wave arrive dans {:.0} f (lui à {:.0}) : pas de mouvement vers lui, je l'attends accroupi, bouclier à {:.0} f", c.now.frame_count, eta, c.now.distance_x(), shield_at);
+        }
+        return Some(st(0.0, -1.0));
+    }
+    None
+}
+
+pub const WAVE_COMMIT: f32 = 8.0;
+pub const WAVE_HOLD: f32 = 14.0;
 
 fn dodge_grab(c: &Ctx) -> Option<BotInput> {
     let (me, o) = (&c.now.me, &c.now.opponent);
@@ -4950,7 +4991,10 @@ fn projectile_threat(c: &Ctx, kz: &KzBrain) -> Option<(Proj, u32)> {
         let stuck_to_him = (p.x - o.pos_x).abs() < 10.0 && (p.y - o.pos_y).abs() < 16.0 && (p.vx - o.speed_x).abs() < 0.35 && (p.vy - o.speed_y).abs() < 0.35;
         if !p.hitbox && stuck_to_him { continue; }
         if p.vx * (me.pos_x - p.x) <= 0.0 && (p.x - me.pos_x).abs() > 6.0 { continue; }
-        if let Some(t) = projectiles::first_contact(p, 45, me.pos_x - 5.5, me.pos_x + 5.5, me.pos_y - 1.0, me.pos_y + 21.0, PROJ_R) {
+
+        let mut q = *p;
+        if me.grounded { q.vx -= me.speed_x; }
+        if let Some(t) = projectiles::first_contact(&q, 45, me.pos_x - 5.5, me.pos_x + 5.5, me.pos_y - 1.0, me.pos_y + 21.0, PROJ_R) {
             if threat.map_or(true, |(_, bt)| t < bt) { threat = Some((*p, t)); }
         }
     }
@@ -4989,7 +5033,8 @@ fn urgent_projectile(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotIn
         }
     }
 
-    if t > lat + 4 + kz.lat_extra() { return None; }
+    let moving = kz.cd_run.is_some() || me.status == *FIGHTER_DEMON_STATUS_KIND_ATTACK_STEP || is_dashing(me);
+    if t > lat + 4 + kz.lat_extra() + if moving && kz.lat_extra() >= 2 { WAVE_COMMIT as u32 } else { 0 } { return None; }
     let (_, py) = projectiles::predict(&p, t);
     let high = py - me.pos_y > 8.0;
     if me.status == *FIGHTER_DEMON_STATUS_KIND_ATTACK_STEP && high && kz.step_frame + t <= 12 {
@@ -5001,6 +5046,7 @@ fn urgent_projectile(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotIn
         note_projectile(c, kz, &p, t, "bouclier tout de suite");
         kz.cmd.cancel();
         kz.cd_watch = None;
+        kz.cd_run = None;
         kz.motion_lock = 0;
         return Some(react(c, kz, plan, "bouclier : projectile", vec![Step::Hold(t + 6, BotInput { shield: true, ..n() })]));
     }

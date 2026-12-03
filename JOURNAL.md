@@ -5596,3 +5596,23 @@ Corrigé :
 - Après la pose : Kazuya est libre dès que le jeu le dit. Sur un tech raté, le coup doit toucher AVANT son relevé (25 frames, délai des inputs compris) : DGF s'il y arrive, sinon crouch jab ou dftilt (les coups qui touchent un adversaire à terre). Sur un roll ou un relevé, la fin de son intangibilité est comptée aussi pour les rolls.
 
 Banc : 354 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : la place visée sur la plateforme, la fenêtre du tech raté). Le mouvement lui-même dépend du vrai jeu : à vérifier en jeu (journal : « Ferps : je vise x… », « Ferps en match : RÉUSSIE / RATÉE »).
+
+## v436
+
+Sa Power Wave. Dans la partie en ligne 288, 10 des 21 ouvertures subies (43 %) sont des Power Waves. Relevé image par image (et 43 vagues reçues dans les traces 240 à 288) :
+
+- 5 sur 10 étaient lancées EN L'AIR : la règle qui levait le bouclier d'avance ne voyait que celles lancées au sol.
+- 7 sur 10 sont arrivées pendant que Kazuya avançait vers lui (dash, wavedash, crouch dash) : l'estimation de l'arrivée supposait Kazuya immobile (vague prévue plus tard qu'en vrai), et le bouclier décidé partait APRÈS le crouch dash ou le wavedash déjà envoyés (avec 5 frames de délai, ces inputs sortent d'abord).
+- Une fois, Terry invulnérable après son respawn l'a lancée à 50 : le bloc « il est invulnérable » passait avant toute défense contre les projectiles ; Kazuya a attendu au neutre.
+- La vague sort vers sa frame 11, à ~8 devant lui, puis avance de 0,5 à 1,9 unité par frame selon les cas (2,3 dans la trace 280).
+
+Corrigé :
+
+- Avant que la vague existe : son arrivée est estimée avec la vitesse la plus rapide mesurée (jamais de bouclier trop tard) et le mouvement de Kazuya vers lui ; dès qu'elle existe, l'objet suivi donne sa vraie position et sa vraie vitesse. Au sol comme lancée d'en l'air ; Kazuya à plus de 14 au-dessus du sol où elle roule n'est pas concerné.
+- Le bouclier est décidé assez tôt pour être levé à l'arrivée : délai des inputs compris, et 8 frames de plus si un crouch dash ou un wavedash est déjà en route (il est annulé, rien de plus n'est envoyé). Un peu avant ce moment (14 frames), Kazuya ne lance plus de mouvement vers lui : il l'attend accroupi.
+- Le contact de tout projectile est calculé avec le mouvement de Kazuya (vitesse relative), et le bouclier d'urgence est décidé plus tôt quand un mouvement est déjà envoyé.
+- Pendant son invulnérabilité de respawn, la défense contre les projectiles et la vague passe d'abord.
+
+Ce que ça coûte : contre une vague lente, Kazuya peut l'attendre accroupi puis en bouclier jusqu'à une vingtaine de frames de trop.
+
+Banc : 355 réussis, les 20 échecs connus, aucun nouveau (nouveau test : l'arrivée prévue jamais plus tard qu'en vrai sur 8 vagues réelles de la partie 288 ; les tests du bouclier à temps sur la vague, en ligne et hors ligne, passent).

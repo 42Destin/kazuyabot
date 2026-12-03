@@ -5867,3 +5867,37 @@ mod v435 {
         assert_eq!(play::DOWN_GETUP, 25.0);
     }
 }
+
+mod v436 {
+
+    use crate::brain::kz::{KzBrain, play};
+    use crate::brain::{phases::*, stage::Stage, matchup::Matchup, situation::Stance, physics::Body};
+    use crate::game_state::{Frame, FighterSnapshot};
+    use smash::lib::lua_const::*;
+    fn terry() -> Body { Body { weight: 108.0, gravity: 0.1, fall_speed: 1.6, rage: 1.0, can_tech_footstool: true, weak_hit_armor: false, escape: 3 } }
+
+    fn eta(d: f32, oy: f32, grounded: bool, mf: f32, v: f32) -> Option<f32> {
+        let mut st = Stage::new(1); st.edge_left = -100.0; st.edge_right = 100.0;
+        let mu = Matchup { name: "Terry".into(), threat_range: 22.0, ..Default::default() };
+        let kz = KzBrain::new();
+        let me = FighterSnapshot { pos_x: d - 50.0, grounded: true, valid: true, facing: -1.0, speed_x: -v, can_act: true, shield_hp: 50.0, status: if v > 0.0 { *FIGHTER_STATUS_KIND_DASH } else { *FIGHTER_STATUS_KIND_WAIT }, ..Default::default() };
+        let o = FighterSnapshot { pos_x: -50.0, pos_y: oy, grounded, valid: true, facing: 1.0, motion_frame: mf, shield_hp: 50.0, status: *FIGHTER_STATUS_KIND_SPECIAL_N, ..Default::default() };
+        let f = Frame { me, opponent: o, frame_count: 1000 };
+        let c = Ctx { stance: Stance::default(), f: &f, now: &f, mu: &mu, stage: &st, body: terry(), opp_airdodge_used: false, parried: false, opp_moves: crate::brain::movedb::moves_of("terry") };
+        play::net_wave(&c, &kz)
+    }
+    #[test] fn the_power_wave_is_never_seen_later_than_it_hits() {
+
+        let cases = [(50.0, true, 0.0, 0.0, 44.0), (25.0, true, 12.0, 1.5, 6.0), (41.0, true, 15.0, 1.5, 9.0), (56.0, true, 21.0, 1.2, 18.0),
+                     (74.0, false, 0.0, 1.6, 25.0), (33.0, false, 6.0, 1.5, 11.0), (50.0, false, 0.0, 1.5, 25.0), (69.0, false, 0.0, 1.5, 28.0)];
+        for (d, g, mf, v, real) in cases {
+            let e = eta(d, if g { 0.0 } else { 6.0 }, g, mf, v).unwrap_or_else(|| panic!("vague pas vue : d{d} au sol {g} frame {mf}"));
+            println!("d{d} au sol {g} frame {mf} vitesse {v} : prévue dans {e:.1} f, réelle {real}");
+            assert!(e <= real + 0.5, "vue trop tard : prévue {e:.1}, réelle {real}");
+            assert!(e >= real - 20.0, "beaucoup trop tôt : prévue {e:.1}, réelle {real}");
+        }
+
+        assert!(eta(30.0, 0.0, true, 40.0, 0.0).is_none());
+
+    }
+}
