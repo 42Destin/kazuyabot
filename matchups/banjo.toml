@@ -1,0 +1,83 @@
+name = "Banjo & Kazooie"
+
+weight = 106.0
+gravity = 0.11
+fall_speed = 1.76
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 9
+fastest_oos_move = "Up smash"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 1
+escape_option = "up B"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 2
+dgf_tipper = 2
+ewgf_nair_dgf = [16.0, 26.0, 52.0, 53.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 1
+rapid_jab = true
+rapid_jab_armor_until = 5.0
+notes = [
+    "tsunami kick > EWGF : Son up B sort frame 1, mais ne change rien à la conversion.",
+    "DGF > fsmash : Touche seulement en tipper. Pas de tipper contre un rebord. Tipper chargé 4 à 9 frames.",
+    "dragon uppercut au rebord : Touche au rebord seulement en haut de l'animation de Banjo. 2-frame sur Wonderwing seulement s'il cogne le mur avant de prendre le rebord.",
+]
+
+[plan]
+danger = [
+    "Wonderwing (armure, 5 utilisations), œufs, grenades.",
+    "Hors bouclier : Up smash (frame 9).",
+]
+neutral = [
+    "Ne pas frapper dans son Wonderwing.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : up B frame 1 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 5 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui. Son up B sort frame 1, mais ne change rien à la conversion.",
+    "DGF > fsmash : ça dépend ; tipper : ça dépend. Touche seulement en tipper. Pas de tipper contre un rebord. Tipper chargé 4 à 9 frames.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 16 à 53 % (régulier dès 26 % ; max 52 % en saut complet, 53 % en short hop).",
+]
+edgeguard = [
+    "Shock Spring Jump : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : oui. Touche au rebord seulement en haut de l'animation de Banjo. 2-frame sur Wonderwing seulement s'il cogne le mur avant de prendre le rebord.",
+]

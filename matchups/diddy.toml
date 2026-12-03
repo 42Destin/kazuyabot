@@ -1,0 +1,83 @@
+name = "Diddy Kong"
+
+weight = 90.0
+gravity = 0.125
+fall_speed = 1.75
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 4
+fastest_oos_move = "Z-drop banane"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 2
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 0
+cjab_ewgf = 2
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 2
+ewgf_nair_dgf = [17.0, 25.0, 45.0, 47.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 0
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Trop loin pour l'electric bufferisé à partir de 1 %.",
+    "crouch jab > EWGF : Ne marche pas du côté droit s'il atterrit dos à toi, sauf avec 5 frames de dash.",
+    "DGF > fsmash : Tipper seulement contre un rebord, chargé 4 à 6 frames.",
+]
+
+[plan]
+danger = [
+    "Bananes (font trébucher), monkey flip, combos rapides.",
+    "Hors bouclier : Z-drop banane (frame 4).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Éviter ou récupérer la banane ; ne pas courir dessus.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 2 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Trop loin pour l'electric bufferisé à partir de 1 %.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : NON.",
+    "Crouch jab > EWGF : ça dépend. Ne marche pas du côté droit s'il atterrit dos à toi, sauf avec 5 frames de dash.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : ça dépend. Tipper seulement contre un rebord, chargé 4 à 6 frames.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 17 à 47 % (régulier dès 25 % ; max 45 % en saut complet, 47 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Jetpack (up B) prévisible : le frapper pendant la charge.",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : NON.",
+]

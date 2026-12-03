@@ -1,0 +1,84 @@
+name = "Lucina"
+
+weight = 90.0
+gravity = 0.075
+fall_speed = 1.58
+fastfaller = false
+
+threat_range = 30.0
+fastest_oos_frame = 5
+fastest_oos_move = "Up B"
+has_projectile = false
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = true
+counter = true
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 1
+escape_option = "up B"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [12.0, 23.0, 45.0, 47.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "DGF > fsmash : Peut être un peu chargé au rebord.",
+    "dragon uppercut au rebord : Placement au pixel près pour le toucher au rebord. Le 2-frame dépend de la distance de son up B. Peut aussi échanger avec l'up B.",
+]
+
+[plan]
+danger = [
+    "Épée aussi forte partout ; contre ; up B frame 5 hors bouclier (frame 1 pour fuir un combo).",
+    "Hors bouclier : Up B (frame 5).",
+    "Contre : on ne frappe pas dedans (le bot grab ou attend la fin).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Ne pas frapper son contre ; rester hors de portée et whiff punish au crouch dash.",
+    "Grande portée (30 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : up B frame 1 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 12 à 47 % (régulier dès 23 % ; max 45 % en saut complet, 47 % en short hop).",
+]
+edgeguard = [
+    "Up B vertical prévisible : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : ça dépend. Placement au pixel près pour le toucher au rebord. Le 2-frame dépend de la distance de son up B. Peut aussi échanger avec l'up B.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

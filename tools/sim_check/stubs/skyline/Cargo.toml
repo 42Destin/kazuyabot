@@ -1,0 +1,6 @@
+[package]
+name="skyline"
+version="0.1.0"
+edition="2021"
+[dependencies]
+skyline_macros={path="../skyline_macros"}

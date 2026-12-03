@@ -1,0 +1,83 @@
+name = "Wii Fit Trainer"
+
+weight = 96.0
+gravity = 0.09
+fall_speed = 1.3
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 1
+escape_option = "header"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 2
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 2
+dgf_tipper = 2
+ewgf_nair_dgf = [14.0, 24.0, 48.0, 49.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "trip (dbtilt) > suite : L'utilt doit être un peu retardé.",
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis. Le header sort frame 1, mais Kazuya convertit quand même.",
+    "DGF > fsmash : Pas de tipper au rebord.",
+    "dragon uppercut au rebord : Touché au rebord seulement en haut de son animation. 2-frame seulement s'il prend le rebord avec son side B.",
+]
+
+[plan]
+danger = [
+    "Sun Salutation, header, aerials rapides.",
+    "Hors bouclier : Up B (frame 6).",
+]
+neutral = [
+    "Approcher par crouch dash.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : header frame 1 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : ça dépend. L'utilt doit être un peu retardé.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis. Le header sort frame 1, mais Kazuya convertit quand même.",
+    "DGF > fsmash : ça dépend ; tipper : ça dépend. Pas de tipper au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 14 à 49 % (régulier dès 24 % ; max 48 % en saut complet, 49 % en short hop).",
+]
+edgeguard = [
+    "Super Hoop (up B) : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : ça dépend. Touché au rebord seulement en haut de son animation. 2-frame seulement s'il prend le rebord avec son side B.",
+]

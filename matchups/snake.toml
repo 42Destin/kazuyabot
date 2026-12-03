@@ -1,0 +1,81 @@
+name = "Snake"
+
+weight = 106.0
+gravity = 0.08
+fall_speed = 1.73
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Dair"
+has_projectile = true
+zoner = true
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 4
+escape_frame = 1
+escape_option = "grenade"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [16.0, 26.0, 52.0, 53.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 0
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "DGF > fsmash : Peut être un peu chargé.",
+    "dragon uppercut au rebord : 2-frame possible sur son airdodge s'il remonte tout droit. Sinon : dsmash.",
+]
+
+[plan]
+danger = [
+    "Explosifs (grenade, C4, Nikita), utilt et ftilt qui tuent ; lourd.",
+    "Hors bouclier : Dair (frame 6).",
+]
+neutral = [
+    "Ne pas rester à distance : l'approcher par crouch dash.",
+    "Zoner : avancer par crouch dash (hurtbox basse), ne pas sauter dans ses projectiles.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : grenade frame 1 (airdodge intangible frame 4) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 16 à 53 % (régulier dès 26 % ; max 52 % en saut complet, 53 % en short hop).",
+]
+edgeguard = [
+    "Cypher (up B) sans hitbox : le frapper dessous ; attention au C4.",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : ça dépend. 2-frame possible sur son airdodge s'il remonte tout droit. Sinon : dsmash.",
+]

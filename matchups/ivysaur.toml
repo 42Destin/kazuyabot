@@ -1,0 +1,82 @@
+name = "Ivysaur"
+
+weight = 96.0
+gravity = 0.082
+fall_speed = 1.38
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 10
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Tether"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 1
+escape_option = "changement de Pokémon"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [14.0, 24.0, 50.0, 52.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = true
+rapid_jab_armor_until = 126.0
+notes = [
+    "DGF > fsmash : Peut être un peu chargé au rebord.",
+]
+
+[plan]
+danger = [
+    "Razor leaf, uair très puissant, bullet seed.",
+    "Hors bouclier : Nair (frame 10).",
+]
+neutral = [
+    "Crouch dash sous les razor leaf.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : changement de Pokémon frame 1 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 126 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 14 à 52 % (régulier dès 24 % ; max 50 % en saut complet, 52 % en short hop).",
+]
+edgeguard = [
+    "Grappin (up B) : le 2-frame au rebord (fiche).",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON.",
+    "Grappin : le 2-frame est facile quand il s'accroche par le grappin.",
+]

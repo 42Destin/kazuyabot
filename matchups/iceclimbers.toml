@@ -1,0 +1,82 @@
+name = "Ice Climbers"
+
+weight = 92.0
+gravity = 0.082
+fall_speed = 1.3
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 9
+fastest_oos_move = "Nair"
+has_projectile = false
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 2
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 2
+ewgf_nair_dgf = [14.0, 24.0, 46.0, 48.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "trip (dbtilt) > suite : Le partenaire peut interrompre.",
+    "DGF > fsmash : Tipper chargé 5 à 7 frames.",
+    "dragon uppercut au rebord : Nana esquive souvent par l'axe Z au rebord. 2-frame seulement sur l'up B d'un grimpeur seul.",
+]
+
+[plan]
+danger = [
+    "Grabs et desyncs qui font très mal ; Nana séparée attaque à part.",
+    "Hors bouclier : Nair (frame 9).",
+]
+neutral = [
+    "Séparer Nana de Popo : frapper Nana, punir Popo seul.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : ça dépend ; > utilt : NON. Le partenaire peut interrompre.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : ça dépend. Tipper chargé 5 à 7 frames.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 14 à 48 % (régulier dès 24 % ; max 46 % en saut complet, 48 % en short hop).",
+]
+edgeguard = [
+    "Popo seul n'a presque plus de recovery : edgeguard.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. Nana esquive souvent par l'axe Z au rebord. 2-frame seulement sur l'up B d'un grimpeur seul.",
+]

@@ -1,0 +1,83 @@
+name = "Toon Link"
+
+weight = 91.0
+gravity = 0.081
+fall_speed = 1.38
+fastfaller = false
+
+threat_range = 27.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = true
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 2
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 2
+nair_utilt = 2
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 2
+tsunami_ewgf = 0
+dgf_fsmash = 2
+dgf_tipper = 1
+ewgf_nair_dgf = [17.0, 26.0, 46.0, 47.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "nair > suite : L'electric et l'utilt peuvent rater si Link Cartoon atterrit dos à toi.",
+    "crouch jab > EWGF : S'il est dos à toi : 4 à 5 frames de dash puis EWGF.",
+    "DGF > fsmash : Touche seulement en tipper. Tipper chargé 0 frame. Touche aussi contre un rebord.",
+    "dragon uppercut au rebord : 2-frame seulement si Link Cartoon remonte tout droit ; échange ou passe à travers s'il tient bas pour ne pas prendre le rebord. Pas de 2-frame sur son zair.",
+]
+
+[plan]
+danger = [
+    "Bombes, flèches, boomerang ; zair.",
+    "Hors bouclier : Up B (frame 6).",
+]
+neutral = [
+    "Crouch dash sous les projectiles.",
+    "Zoner : avancer par crouch dash (hurtbox basse), ne pas sauter dans ses projectiles.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 2 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : ça dépend ; > utilt : ça dépend ; > crouch jab : oui. L'electric et l'utilt peuvent rater si Link Cartoon atterrit dos à toi.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : ça dépend. S'il est dos à toi : 4 à 5 frames de dash puis EWGF.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : ça dépend ; tipper : oui. Touche seulement en tipper. Tipper chargé 0 frame. Touche aussi contre un rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 17 à 47 % (régulier dès 26 % ; max 46 % en saut complet, 47 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Up B court : edgeguard au rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. 2-frame seulement si Link Cartoon remonte tout droit ; échange ou passe à travers s'il tient bas pour ne pas prendre le rebord. Pas de 2-frame sur son zair.",
+]

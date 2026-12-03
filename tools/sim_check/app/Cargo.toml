@@ -1,0 +1,10 @@
+[package]
+name="check"
+version="0.1.0"
+edition="2021"
+[dependencies]
+skyline = { path="../stubs/skyline" }
+smash = { package="skyline_smash", path="../stubs/smash" }
+smashline = { path="../stubs/smashline" }
+serde = { path="../stubs/serde" }
+toml = { path="../stubs/toml" }

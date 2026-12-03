@@ -1,0 +1,87 @@
+name = "Lucas"
+
+weight = 94.0
+gravity = 0.09
+fall_speed = 1.37
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 10
+fastest_oos_move = "Nair/Uair"
+has_projectile = true
+zoner = false
+
+recovery = "Tether"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 2
+cjab_ewgf = 2
+tsunami_ewgf = 2
+dgf_fsmash = 1
+dgf_tipper = 1
+ewgf_nair_dgf = [13.0, 23.0, 47.0, 49.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Trop loin pour l'electric bufferisé. Le dthrow l'envoie sur la plateforme de Battlefield à partir de 3 %.",
+    "trip (dbtilt) > suite : Utilt irrégulier.",
+    "crouch jab > EWGF : Ne marche pas s'il atterrit dos à toi.",
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : Peut être un peu chargé au rebord.",
+    "dragon uppercut au rebord : Pas de 2-frame quand son up B part en diagonale (sans coller au stage). Pas de 2-frame sur son zair.",
+]
+
+[plan]
+danger = [
+    "PK Freeze, bair et usmash puissants, grappin.",
+    "Hors bouclier : Nair/Uair (frame 10).",
+]
+neutral = [
+    "Ne pas se faire grab près du bord.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Trop loin pour l'electric bufferisé. Le dthrow l'envoie sur la plateforme de Battlefield à partir de 3 %.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : ça dépend. Utilt irrégulier.",
+    "Crouch jab > EWGF : ça dépend. Ne marche pas s'il atterrit dos à toi.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : oui ; tipper : oui. Peut être un peu chargé au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 13 à 49 % (régulier dès 23 % ; max 47 % en saut complet, 49 % en short hop).",
+]
+edgeguard = [
+    "PK Thunder : frapper la boule ou Lucas annule son retour.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. Pas de 2-frame quand son up B part en diagonale (sans coller au stage). Pas de 2-frame sur son zair.",
+    "Grappin : le 2-frame est facile quand il s'accroche par le grappin.",
+]

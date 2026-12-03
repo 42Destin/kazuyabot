@@ -1,0 +1,86 @@
+name = "Pichu"
+
+weight = 62.0
+gravity = 0.14
+fall_speed = 1.9
+fastfaller = true
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 2
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 2
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 2
+tsunami_ewgf = 0
+dgf_fsmash = 0
+dgf_tipper = 0
+ewgf_nair_dgf = [11.0, 19.0, 34.0, 36.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 7
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 1
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Trop loin pour l'electric bufferisé. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "nair > suite : L'electric rate s'il atterrit dos à toi.",
+    "crouch jab > EWGF : Ne marche pas s'il atterrit dos à toi.",
+    "dragon uppercut au rebord : Très facile.",
+]
+
+[plan]
+danger = [
+    "Minuscule et très rapide ; ses coups électriques le blessent ; meurt très tôt.",
+    "Hors bouclier : Nair (frame 6).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "EWGF bas (il est petit) ; un seul coup fort le tue.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Léger (62) : il meurt tôt, EWGF > suite qui tue dès le milieu de %.",
+    "Chute rapide (1.9) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +7 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 2 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Trop loin pour l'electric bufferisé. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "Nair > EWGF : ça dépend ; > utilt : oui ; > crouch jab : oui. L'electric rate s'il atterrit dos à toi.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : ça dépend. Ne marche pas s'il atterrit dos à toi.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : NON ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 11 à 36 % (régulier dès 19 % ; max 34 % en saut complet, 36 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Quick attack : se placer au rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : oui. Très facile.",
+]

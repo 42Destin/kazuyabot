@@ -1,0 +1,80 @@
+name = "Pac-Man"
+
+weight = 95.0
+gravity = 0.072
+fall_speed = 1.35
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 4
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = true
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 1
+escape_option = "trampoline"
+combo_food = 0
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [14.0, 24.0, 47.0, 49.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "tsunami kick > EWGF : Son trampoline sort frame 1, mais l'electric l'efface.",
+]
+
+[plan]
+danger = [
+    "Bouche d'incendie, fruits ; trampoline.",
+    "Hors bouclier : Up B (frame 4).",
+]
+neutral = [
+    "Récupérer ou éviter la bouche d'incendie.",
+    "Zoner : avancer par crouch dash (hurtbox basse), ne pas sauter dans ses projectiles.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : trampoline frame 1 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : certaines ne marchent pas, voir dessous.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui. Son trampoline sort frame 1, mais l'electric l'efface.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 14 à 49 % (régulier dès 24 % ; max 47 % en saut complet, 49 % en short hop).",
+]
+edgeguard = [
+    "Trampoline (up B) : le casser ou couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON.",
+]

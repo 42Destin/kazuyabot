@@ -1,0 +1,83 @@
+name = "Samus"
+
+weight = 108.0
+gravity = 0.075
+fall_speed = 1.33
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 4
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = true
+
+recovery = "Tether"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [16.0, 26.0, 52.0, 54.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : Peut être un peu chargé.",
+    "dragon uppercut au rebord : 2-frame seulement s'il fait son up B du plus loin possible du rebord.",
+]
+
+[plan]
+danger = [
+    "Zoning (charge shot, missiles), zair et nair pour garder la distance.",
+    "Hors bouclier : Up B (frame 4).",
+]
+neutral = [
+    "Avancer par crouch dash (passe sous les missiles) ; punir un charge shot raté.",
+    "Zoner : avancer par crouch dash (hurtbox basse), ne pas sauter dans ses projectiles.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 16 à 54 % (régulier dès 26 % ; max 52 % en saut complet, 54 % en short hop).",
+]
+edgeguard = [
+    "Grappin et bombes pour gagner du temps : patience au rebord, punir sa remontée.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. 2-frame seulement s'il fait son up B du plus loin possible du rebord.",
+    "Grappin : le 2-frame est facile quand il s'accroche par le grappin.",
+]

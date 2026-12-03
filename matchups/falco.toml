@@ -1,0 +1,84 @@
+name = "Falco"
+
+weight = 82.0
+gravity = 0.13
+fall_speed = 1.8
+fastfaller = true
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 2
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [15.0, 23.0, 42.0, 44.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 4
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = true
+rapid_jab_armor_until = 228.0
+notes = [
+    "DGF > fsmash : Peut être un peu chargé.",
+]
+
+[plan]
+danger = [
+    "Laser qui arrête l'approche, dair qui spike, combos uair.",
+    "Hors bouclier : Nair (frame 6).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Crouch dash sous les lasers ; punir ses atterrissages.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+    "Chute rapide (1.8) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +4 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 2 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 228 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 15 à 44 % (régulier dès 23 % ; max 42 % en saut complet, 44 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Fire Bird lent et prévisible : DU au rebord, nair hors scène.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON.",
+]

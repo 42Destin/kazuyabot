@@ -1,0 +1,6 @@
+[package]
+name="smashline"
+version="0.1.0"
+edition="2021"
+[dependencies]
+smash = { package="skyline_smash", path="../smash" }

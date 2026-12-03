@@ -1,0 +1,85 @@
+name = "Kirby"
+
+weight = 79.0
+gravity = 0.064
+fall_speed = 1.23
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 9
+fastest_oos_move = "Bair"
+has_projectile = false
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = true
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 0
+nair_utilt = 2
+nair_cjab = 2
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 0
+tsunami_ewgf = 2
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [10.0, 20.0, 41.0, 43.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 5
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 1
+rapid_jab = true
+rapid_jab_armor_until = 9.0
+notes = [
+    "dthrow > EWGF : Trop loin pour l'electric bufferisé à partir de 8 %. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "nair > suite : Utilt et crouch jab irréguliers.",
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : Peut être un peu chargé.",
+]
+
+[plan]
+danger = [
+    "Petit et bas ; inhale (copie) ; plusieurs sauts.",
+    "Hors bouclier : Bair (frame 9).",
+    "Prise spéciale : rester en bouclier est puni.",
+]
+neutral = [
+    "Ses coups ont peu de portée : rester juste hors de portée et whiff punish.",
+    "Léger (79) : il meurt tôt, EWGF > suite qui tue dès le milieu de %.",
+]
+punish = [
+    "EWGF sur son bouclier : +5 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 9 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Trop loin pour l'electric bufferisé à partir de 8 %. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "Nair > EWGF : NON ; > utilt : ça dépend ; > crouch jab : ça dépend. Utilt et crouch jab irréguliers.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : NON.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 10 à 43 % (régulier dès 20 % ; max 41 % en saut complet, 43 % en short hop).",
+]
+edgeguard = [
+    "Final Cutter (up B) prévisible : le couvrir au rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : oui.",
+]

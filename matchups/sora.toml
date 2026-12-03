@@ -1,0 +1,82 @@
+name = "Sora"
+
+weight = 85.0
+gravity = 0.064
+fall_speed = 1.44
+fastfaller = false
+
+threat_range = 28.0
+fastest_oos_frame = 9
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = true
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [15.0, 25.0, 43.0, 45.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 4
+ewgf_block_trip = 0
+du_ledge_hits = 0
+du_ledge_2frame = -1
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+]
+
+[plan]
+danger = [
+    "Léger, recovery excellente, combos aériens.",
+    "Hors bouclier : Up B (frame 9).",
+    "Contre : on ne frappe pas dedans (le bot grab ou attend la fin).",
+]
+neutral = [
+    "Le prendre au sol ; il tue tard.",
+    "Grande portée (28 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +4 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 15 à 45 % (régulier dès 25 % ; max 43 % en saut complet, 45 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Recovery très longue : ledge trap.",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : pas de donnée.",
+]

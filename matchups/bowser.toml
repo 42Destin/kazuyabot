@@ -1,0 +1,83 @@
+name = "Bowser"
+
+weight = 135.0
+gravity = 0.125
+fall_speed = 1.77
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up B"
+has_projectile = false
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = true
+weak_hit_armor = true
+can_tech_footstool = true
+
+airdodge_frame = 4
+escape_frame = 4
+escape_option = "airdodge"
+combo_food = 1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [22.0, 32.0, 62.0, 65.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = -1
+ewgf_block_trip = 1
+du_ledge_hits = 1
+du_ledge_2frame = 1
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "DGF > fsmash : Peut être un peu chargé au rebord.",
+]
+
+[plan]
+danger = [
+    "Encaisse les petits coups (Tough Guy) ; side B (prise) ; up B hors bouclier frame 6.",
+    "Hors bouclier : Up B (frame 6).",
+    "Prise spéciale : rester en bouclier est puni.",
+    "Encaisse les petits coups sans broncher : coups lourds seulement.",
+]
+neutral = [
+    "Pas de jab ni de petits coups : EWGF et coups lourds ; l'EWGF au bouclier est -1 (fiche).",
+    "Lourd (135) : combos plus longs, kill plus tard.",
+]
+punish = [
+    "EWGF sur son bouclier : -1 (punissable par une option hors bouclier rapide) ; peut le faire trébucher.",
+    "Fuite la plus rapide en hitstun : airdodge frame 4 (airdodge intangible frame 4) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : toutes marchent comme prévu (kazuyamishima).",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 22 à 65 % (régulier dès 32 % ; max 62 % en saut complet, 65 % en short hop).",
+]
+edgeguard = [
+    "Whirling Fortress (up B) horizontale : DU au rebord, coups par dessous.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : oui.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

@@ -1,0 +1,82 @@
+name = "Bayonetta"
+
+weight = 81.0
+gravity = 0.12
+fall_speed = 1.77
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = true
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 5
+escape_frame = 1
+escape_option = "chauves-souris (esquive)"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [11.0, 21.0, 42.0, 43.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 4
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = true
+rapid_jab_armor_until = 7.0
+notes = [
+    "dragon uppercut au rebord : Timings très précis pour coincer Bayonetta dans une animation 2-frame ; bien plus probable de la toucher pendant son up B.",
+]
+
+[plan]
+danger = [
+    "Combos très longs (witch twist, afterburner kick), Witch Time (contre), chauves-souris.",
+    "Hors bouclier : Up B (frame 6).",
+    "Contre : on ne frappe pas dedans (le bot grab ou attend la fin).",
+]
+neutral = [
+    "Ne pas frapper dans son Witch Time ; punir ses fins de combo.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +4 (sûr).",
+    "Fuite la plus rapide en hitstun : chauves-souris (esquive) frame 1 (airdodge intangible frame 5) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 7 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 11 à 43 % (régulier dès 21 % ; max 42 % en saut complet, 43 % en short hop).",
+]
+edgeguard = [
+    "Plusieurs witch twists : recovery longue, ledge trap.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. Timings très précis pour coincer Bayonetta dans une animation 2-frame ; bien plus probable de la toucher pendant son up B.",
+]

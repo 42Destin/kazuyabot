@@ -1,0 +1,84 @@
+name = "Simon"
+
+weight = 107.0
+gravity = 0.085
+fall_speed = 1.85
+fastfaller = true
+
+threat_range = 34.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = true
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 2
+dgf_tipper = 2
+ewgf_nair_dgf = [16.0, 26.0, 52.0, 54.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 0
+du_ledge_2frame = 1
+rapid_jab = true
+rapid_jab_armor_until = 247.0
+notes = [
+    "DGF > fsmash : Touche seulement en tipper. Pas de tipper contre un rebord. Tipper chargé 3 à 8 frames.",
+    "dragon uppercut au rebord : 2-frame seulement sur son grappin. Échange ou passe à travers son up B.",
+]
+
+[plan]
+danger = [
+    "Zoning (croix, hache, eau bénite), fouet à longue portée.",
+    "Hors bouclier : Up B (frame 6).",
+]
+neutral = [
+    "Avancer par crouch dash ; il est faible de près.",
+    "Grande portée (34 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+    "Zoner : avancer par crouch dash (hurtbox basse), ne pas sauter dans ses projectiles.",
+    "Chute rapide (1.85) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 247 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : ça dépend ; tipper : ça dépend. Touche seulement en tipper. Pas de tipper contre un rebord. Tipper chargé 3 à 8 frames.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 16 à 54 % (régulier dès 26 % ; max 52 % en saut complet, 54 % en short hop).",
+]
+edgeguard = [
+    "Up B (uppercut) court : edgeguard agressif.",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : oui. 2-frame seulement sur son grappin. Échange ou passe à travers son up B.",
+]

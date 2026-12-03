@@ -1,0 +1,83 @@
+name = "King K. Rool"
+
+weight = 133.0
+gravity = 0.105
+fall_speed = 1.7
+fastfaller = false
+
+threat_range = 27.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up smash"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = true
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = true
+can_tech_footstool = true
+
+airdodge_frame = 4
+escape_frame = 4
+escape_option = "airdodge"
+combo_food = 1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [22.0, 32.0, 62.0, 64.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = -1
+ewgf_block_trip = 1
+du_ledge_hits = 0
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+]
+
+[plan]
+danger = [
+    "Ventre (armure sur ses coups), couronne, blunderbuss (aspire et renvoie).",
+    "Hors bouclier : Up smash (frame 6).",
+    "Contre : on ne frappe pas dedans (le bot grab ou attend la fin).",
+    "Encaisse les petits coups sans broncher : coups lourds seulement.",
+]
+neutral = [
+    "Pas de petits coups dans son ventre ; pas de Devil Blaster (blunderbuss).",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+    "Lourd (133) : combos plus longs, kill plus tard.",
+]
+punish = [
+    "EWGF sur son bouclier : -1 (punissable par une option hors bouclier rapide) ; peut le faire trébucher.",
+    "Fuite la plus rapide en hitstun : airdodge frame 4 (airdodge intangible frame 4) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : toutes marchent comme prévu (kazuyamishima).",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 22 à 64 % (régulier dès 32 % ; max 62 % en saut complet, 64 % en short hop).",
+]
+edgeguard = [
+    "Propellerpack lent : edgeguard possible.",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : NON.",
+]

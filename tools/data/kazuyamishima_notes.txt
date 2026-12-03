@@ -1,0 +1,224 @@
+mario.trip: EWGF must be buffered
+donkey_kong.dgf: Tippers when charged 6-9 frames
+donkey_kong.dragonUpperOnLedge: DK's Ledge Grab animation varies greatly on how he Up-B's to ledge.
+link.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+link.dgf: Can charge slightly
+link.dragonUpperOnLedge: Only 2-frames if Link recovers straight up; will either trade or go through if they opt to hold down to not grab ledge
+samus.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+samus.dgf: Can charge slightly
+samus.dragonUpperOnLedge: Only 2-frames if doing up b from as far from ledge as possible
+dark_samus.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+dark_samus.dgf: Can charge slightly
+dark_samus.dragonUpperOnLedge: Only 2-frames if doing up b from as far from ledge as possible
+yoshi.dthrow: Dthrow sends onto the BF plat even at 0
+yoshi.nair: Electric whiffs if they face away when they land
+yoshi.cjab: Does not work if they face away when they land
+yoshi.dgf: Can charge slightly
+yoshi.dragonUpperOnLedge: There's a small window in Yoshi's ledge hang animation where they can't be hit
+kirby.dthrow: Too far to hit with buffered electric starting at 8%. Dthrow sends onto the BF plat even at 0.
+kirby.nair: Utilt and Crouch Jab are inconsistent
+kirby.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+kirby.dgf: Can charge slightly
+fox.cjab: Does not work if they face away when they land
+fox.dragonUpperOnLedge: 2-Frames both Up- and Side-B.  Only safe Up-B angle is stage hug.
+pikachu.dthrow: Dthrow sends onto the BF plat starting at 9%
+pikachu.nair: Electric, Utilt, and Crouch Jab all inconsistent
+pikachu.trip: EWGF must be buffered. If Kazuya is on the left, facing right, and Pikachu is facing away, then EWGF will whiff
+pikachu.cjab: Does not work if they face in when they land
+pikachu.dgf: Can charge slightly. Only tippers when up against a ledge and charged 6-9 frames.
+pikachu.dragonUpperOnLedge: Can't be 2-framed with Side-B, or when doing Up-B horizontally.
+luigi.dgf: Can charge slightly at ledge
+luigi.dragonUpperOnLedge: Might be possible to 2-frame on very specific Up-B ledge snap distances, but seems very unlikely.
+ness.dthrow: Too far to hit with buffered electric. Dthrow sends onto the BF plat starting at 3%.
+ness.cjab: Does not work if they face away when they land
+ness.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+ness.dgf: Tippers when charged 0-3 frames
+ness.dragonUpperOnLedge: Some angles going straight up or straight to the side can't be 2-framed; hyperspecific.
+captain_falcon.dragonUpperOnLedge: Phantom sparks ledge hang unless you're exactly 1 extra pixel away from ledge.  2-Frame possible only if Falcon grabs ledge from an ultraspecific distance that results in his knuckle just barely touching the ledge in a way that Kazuya's left big toe grazes him slightly.
+jigglypuff.dthrow: Dthrow sends onto the BF plat even at 0
+jigglypuff.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing. Rest technically avoids the electric, but also whiffs leaving Puff vulnerable.
+jigglypuff.dgf: Can charge slightly
+jigglypuff.dragonUpperOnLedge: Also goes through pound at ledge, unless they do it too far below stage to not hit you
+peach.cjab: If they face away you need to dash for 3-5 frames then EWGF
+peach.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+peach.dgf: Tippers when charged 0-3 frames
+peach.dragonUpperOnLedge: Can 2-Frame Side-B, but not Up-B
+daisy.cjab: If they face away you need to dash for 3-5 frames then EWGF
+daisy.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+daisy.dgf: Tippers when charged 0-3 frames
+daisy.dragonUpperOnLedge: Can 2-Frame Side-B, but not Up-B
+bowser.dgf: Can charge slightly at ledge
+ice_climbers.dthrow: Dthrow sends onto the BF plat even at 0
+ice_climbers.trip: Partner can interrupt
+ice_climbers.dgf: Tippers when charged 5-7 frames
+ice_climbers.dragonUpperOnLedge: Nana usually dodges via Z Axis during ledge hang.  Can only 2-frame the solo climber Up-B.
+sheik.cjab: If they face away you need to dash for 3-6 frames then EWGF
+sheik.dgf: Can charge slightly
+sheik.dragonUpperOnLedge: Doesn't get 2 framed recovering straight up
+zelda.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+zelda.dgf: Only hits when up against a ledge. Can charge slightly.
+zelda.dragonUpperOnLedge: Pixel perfect positioning needed to hit ledge hang.
+dr_mario.trip: EWGF must be buffered. Utilt only hits from the right.
+dr_mario.dgf: Can charge slightly at ledge
+pichu.dthrow: Too far to hit with buffered electric. Dthrow sends onto the BF plat even at 0.
+pichu.nair: Electric whiffs if they face away when they land
+pichu.cjab: Does not work if they face away when they land
+pichu.dragonUpperOnLedge: Very easy
+falco.dgf: Can charge slightly
+marth.dgf: Can charge slightly at ledge
+marth.dragonUpperOnLedge: Pixel perfect positioning needed to hit ledge hang. 2-Frame depends on Up-B Distance.  Can trade with Up-B as well.
+lucina.dgf: Can charge slightly at ledge
+lucina.dragonUpperOnLedge: Pixel perfect positioning needed to hit ledge hang. 2-Frame depends on Up-B Distance.  Can trade with Up-B as well.
+young_link.cjab: If they face away you need to dash for 3-5 frames then EWGF
+young_link.dgf: Only hits when up against a ledge. Can charge slightly.
+young_link.dragonUpperOnLedge: 2-Frame possibility depends on the animation frame of Up-B during ledge snap. Can trade with Uppercut.
+ganondorf.dgf: Can charge slightly
+mewtwo.trip: Must dash electric, cannot buffer. Utilt hits if timed instead of buffered, but can still whiff at max range.
+mewtwo.dgf: Tippers when charged 1-3 Frames or 0-9 frames when up against a ledge
+mewtwo.dragonUpperOnLedge: Doesn't 2-frame vs max distance vertical teleport.
+roy.dgf: Can charge slightly at ledge
+roy.dragonUpperOnLedge: Pixel perfect positioning needed to hit ledge hang. Likely to trade when going for 2-frame.
+chrom.dgf: Can charge slightly at ledge
+chrom.dragonUpperOnLedge: Pixel perfect positioning needed to hit ledge hang. Likely to trade when going for 2-frame.
+gnw.dthrow: Dthrow sends onto the BF plat starting at 17%
+gnw.cjab: Need to dash exactly 3 frames then EWGF
+gnw.dgf: Can charge slightly
+gnw.dragonUpperOnLedge: Doesn't 2-frame when G&W recovers at a diagonal
+meta_knight.dthrow: Dthrow sends onto the BF plat even at 0
+meta_knight.dragonUpperOnLedge: Side-B never gets 2-framed, and Up-B is animation frame dependant.
+pit.dgf: Can charge slightly
+dark_pit.dgf: Can charge slightly
+zss.dgf: Can charge slightly at ledge
+zss.dragonUpperOnLedge: 2-frames Zair/Side-B and Down-B.  Whiffs vs Up-B when she hugs the stage.
+wario.cjab: Does not work on the left side if facing in
+wario.dgf: Can charge slightly
+snake.dgf: Can charge slightly
+snake.dragonUpperOnLedge: You can 2 frame airdodge if he goes straight up. Just Down Smash instead.
+ike.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+ike.dragonUpperOnLedge: Can't 2 frame, but you can Dragon Uppercut trade with aether.
+squirtle.dthrow: Dthrow sends onto the BF plat even at 0
+squirtle.nair: Electric and Utilt can whiff if Squirtle lands facing away
+squirtle.trip: Utilt is inconsistent
+squirtle.dgf: Can charge slightly at ledge
+ivysaur.dgf: Can charge slightly at ledge
+charizard.nair: Electric and Utilt can whiff if Charizard lands facing away
+charizard.cjab: Does not work if they face away when they land
+charizard.dgf: Tippers when charged 6-9 frames
+charizard.dragonUpperOnLedge: Doesn't 2-frame if they Up-B straight up.  Flare Blitz can be 2 framed.  Can whiff vs ledge hang if their head is down.
+diddy_kong.dthrow: Too far to hit with buffered electric starting at 1%
+diddy_kong.cjab: Does not work on the right side if they land facing away unless you dash for 5 frames
+diddy_kong.dgf: Only tippers when up against a ledge and charged 4-6 frames
+lucas.dthrow: Too far to hit with buffered electric. Dthrow sends onto the BF plat starting at 3%.
+lucas.trip: Utilt is inconsistent
+lucas.cjab: Does not work if they face away when they land
+lucas.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+lucas.dgf: Can charge slightly at ledge
+lucas.dragonUpperOnLedge: Can't be 2-framed when Up-B sends at a diagonal (No stage hug). Zair can't be 2 framed.
+sonic.dthrow: Too far to hit with buffered electric
+sonic.dgf: Only hits when it tippers. When up against a ledge it does not tipper. Tippers when charged 3-6 frames.
+king_dedede.dgf: Can charge slightly at ledge
+olimar.dthrow: Dthrow sends onto the BF plat even at 0
+olimar.nair: Electric and Utilt can whiff if Olimar lands facing away
+olimar.trip: Utilt is inconsistent
+olimar.cjab: Does not work if they face away when they land
+olimar.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+olimar.dgf: Tippers when charged 0-3 frames. Does not tipper at ledge. Can charge slightly at ledge.
+olimar.dragonUpperOnLedge: Up-B -> ledge snap angle for 2-frame is hyperspecific.
+lucario.dthrow: Too far to hit with buffered electric
+lucario.nair: Electric and Utilt can whiff if Lucario lands facing away
+lucario.cjab: Does not work if they face away when they land
+lucario.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+lucario.dgf: Can charge slightly at ledge
+lucario.dragonUpperOnLedge: Stage hug Up-B can sometimes avoid being 2-frameable
+rob.dthrow: Dthrow sends onto the BF plat even at 0
+rob.dgf: Can charge slightly
+rob.dragonUpperOnLedge: Only hits ledge hang while they're in the animation cycle with their head raised. Only 2-frames on stage hug. Uppercut also goes through/trades with Rob Up Air.
+toon_link.nair: Electric and Utilt can whiff if Toon Link lands facing away
+toon_link.cjab: If they face away you need to dash for 4-5 frames then EWGF
+toon_link.dgf: Only hits when it tippers. Tippers when charged 0 frames. Also hits when up against a ledge.
+toon_link.dragonUpperOnLedge: Only 2 frames if Toon Link recovers straight up; will either trade or go through if they opt to hold down to not grab ledge. Zair can't be 2-framed.
+wolf.nair: Electric whiffs if Wolf lands facing in. Utilt can whiff if Wolf lands facing in.
+wolf.trip: Have a 3 frame window to walk then EWGF
+wolf.cjab: Does not work if they face in when they land
+wolf.dragonUpperOnLedge: Uppercut can go through and/or trade with Side-B if it doesn't ledge snap.
+villager.dthrow: Too far to hit with buffered electric. Dthrow sends onto the plat starting at 8%.
+villager.nair: Electric and Utilt whiff if Villager lands facing away
+villager.cjab: Does not work if they face away when they land
+villager.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing. Lloid Rocket technically comes out frame 1, but Kazuya can still convert without being hit.
+villager.dgf: Only hits when up against a ledge
+mega_man.trip: Have a 3 frame window to walk then EWGF. Utilt is inconsistent.
+mega_man.dragonUpperOnLedge: Doesn't get 2-framed when recovering from far away.
+wii_fit_trainer.trip: Utilt must be slightly delayed
+wii_fit_trainer.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing. Header technically comes out frame 1, but Kazuya can still convert.
+wii_fit_trainer.dgf: Does not tipper at ledge
+wii_fit_trainer.dragonUpperOnLedge: Only gets hit during ledge hang while at the top of their pull up.  Only gets 2-framed if grabbing ledge with Side-B.
+rosalina.trip: Partner can interrupt. Have a 3 frame window to walk then EWGF
+rosalina.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+rosalina.dgf: Only hits when it tippers. Tippers when charged 0-2 frames or 1-2 frames when up against a ledge.
+rosalina.rapidJabArmor: Cannot armor Luma's rapid jab
+little_mac.dragonUpperOnLedge: Going for 2-frame can go though/trade with both Mac Side-B and Up-B.
+greninja.nair: Utilt whiffs if Greninja lands facing away
+greninja.dgf: Only hits when it tippers. Tippers when up against a ledge and charged 0 frames.
+mii_brawler.tsunami: Feint Jump technically comes out frame 2 but the lingering hit of electric connects when its intangibility runs out.
+mii_brawler.dragonUpperOnLedge: Side-B 3 is the only special that can't be 2-framed.
+mii_sword.trip: Have a 3 frame window to walk then EWGF
+mii_sword.dragonUpperOnLedge: Up-B 2, Side B-2, and Down-B 2 can't be 2-framed.  Side-B 1 can avoid being 2-framed if done from far away.  Up-B 3 can only be 2-framed if recovering from a diagonal far from ledge.
+mii_gunner.trip: Utilt is inconsistent
+mii_gunner.dragonUpperOnLedge: Up-B 1/3 can avoid 2-frame when recovering from as far from ledge as possible.  Up-B 3 can dodge 2-frame by doing a stage hug.
+palutena.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+palutena.dgf: Only tippers when up against a ledge and charged 0 frames
+pac_man.tsunami: Trampoline technically comes out frame 1, but gets deleted by electric
+robin.trip: Due to a bug, Robin cannot be tripped if they use a fully charged neutral B
+robin.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+robin.dragonUpperOnLedge: I don't think they can be 2-framed by uppercut, but there might be an ultra specific recovery angle that allows for it.  Not worth going for.
+shulk.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+shulk.dragonUpperOnLedge: Always goes through and hits/trades with Shulk Up-B if they don't ledge snap.  If they snap ledge from far away without doing the second hit of Up-B, they don't get 2-framed.
+bowser_jr.dgf: Tippers when charged 2-9 frames on the left side and 8-9 frames on the right side
+bowser_jr.dragonUpperOnLedge: Hits top half of body.  Only gets 2-framed if they hug the stage with Up-B.
+duck_hunt.cjab: Does not work if they face in when they land
+duck_hunt.dragonUpperOnLedge: Can 2 frame air dodge.
+ryu.tsunami: Will do less damage due to focus
+ryu.dragonUpperOnLedge: Trades with Shoryu when it hits through ledge.
+ken.tsunami: Will do less damage due to focus
+ken.dragonUpperOnLedge: Trades with Shoryu when it hits through ledge.
+cloud.dragonUpperOnLedge: Only 2-frames Limit Up-B
+corrin.cjab: If they face in you need to dash for 3-5 frames then EWGF
+corrin.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+bayonetta.dragonUpperOnLedge: Very specific timings for Bayo to be stuck in 2-frame animations at all, much more likely that they'll be hit during Up-B.
+inkling.nair: Electric whiffs if Inkling lands facing in
+inkling.trip: Utilt is inconsistent
+inkling.cjab: Does not work if they face away when they land
+inkling.dragonUpperOnLedge: Sometimes can't be 2 framed during stage hug.
+ridley.dgf: Tippers when charged 7-9 frames on the left side and 6-9 frames on the right side
+ridley.dragonUpperOnLedge: Only 2-framed when doing side b very close to ledge.
+simon.dgf: Only hits when it tippers. Does not tipper when up against ledge. Tippers when charged 3-8 frames.
+simon.dragonUpperOnLedge: Only 2-frames tether.  Can trade/go through Up-B.
+richter.dgf: Only hits when it tippers. Does not tipper when up against ledge. Tippers when charged 3-8 frames.
+richter.dragonUpperOnLedge: Only 2-frames tether.  Can trade/go through Up-B.
+isabelle.dthrow: Too far to hit with buffered electric starting at 6%. Dthrow sends onto the BF plat even at 0.
+isabelle.nair: Electric whiffs if Isabelle lands facing in
+isabelle.cjab: Does not work if they face away when they land
+isabelle.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+isabelle.dgf: Only hits when up against a ledge
+incineroar.dgf: Tippers when charged 4-5 frames on the left side and 3-4 frames on the right side
+incineroar.dragonUpperOnLedge: Only 2-frames Side-B at an ultra specific height value only while doing the move super close to ledge. More likely to hit Side-B outright. Maybe possible to hit ledge hang.
+piranha_plant.dthrow: Dthrow sends onto the BF plat starting at 11%.
+piranha_plant.dgf: Tippers when charged 0-1 frames
+joker.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+joker.dragonUpperOnLedge: Only hits ledge hang during Joker's pullup animation.  Can only 2-frame Arsene Up-B and can't if Arsene flies straight up.
+hero.dragonUpperOnLedge: Small chance to whiff vs ledge hang if you're too close. Animation specific.
+banjo.tsunami: Up-b technically comes out Frame 1, but does not affect conversion
+banjo.dgf: Only hits when it tippers. Does not tipper when up against ledge. Tippers when charged 4-9 frames.
+banjo.dragonUpperOnLedge: Only hits ledge hang at the top of Banjo's pullup. Wonderwing only gets 2-framed if Banjo smacks the wall before grabbing the ledge.
+terry.dragonUpperOnLedge: Although none of his specials directly snap ledge from below, they'll all lose out to dragon uppercut, barring moves with intangibility frames.
+byleth.dgf: Only hits when charged 2-5 frames or 0-9 frames when up against a ledge
+min_min.cjab: Does not work if they face away when they land
+min_min.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+min_min.dgf: Only hits when charged 0-1 frames
+steve.dthrow: Too far to hit with buffered electric starting at 5%
+steve.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.
+steve.dgf: Tippers when charged 1-4 frames on the left side and 0-4 frames on the right side
+sephiroth.dthrow: Too far to hit with buffered electric starting at 9%
+kazuya.nair: Electric can whiff if Kazuya turns around to face away during hard landing lag
+kazuya.dragonUpperOnLedge: Doesn't get 2-framed when grabbing ledge from as far as possible (Both Up- and Side-B).
+sora.tsunami: Can SDI in and air dodge away/down and away. Possible to hit with specific spacing.

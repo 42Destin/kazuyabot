@@ -1,0 +1,86 @@
+name = "Zelda"
+
+weight = 85.0
+gravity = 0.071
+fall_speed = 1.35
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = false
+
+recovery = "Teleport"
+recovery_has_hitbox = false
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 2
+dgf_tipper = 0
+ewgf_nair_dgf = [12.0, 21.0, 43.0, 45.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 4
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 0
+rapid_jab = true
+rapid_jab_armor_until = 109.0
+notes = [
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : Touche seulement contre un rebord. Peut être un peu chargé.",
+    "dragon uppercut au rebord : Placement au pixel près pour le toucher au rebord.",
+]
+
+[plan]
+danger = [
+    "Nayru's Love (réflecteur, hors bouclier), Phantom, smashs et lightning kick qui tuent tôt.",
+    "Hors bouclier : Up B (frame 6).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Pas de Devil Blaster (réflecteur) ; la presser au sol.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+]
+punish = [
+    "EWGF sur son bouclier : +4 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 109 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : ça dépend ; tipper : NON. Touche seulement contre un rebord. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 12 à 45 % (régulier dès 21 % ; max 43 % en saut complet, 45 % en short hop).",
+]
+edgeguard = [
+    "Farore's Wind (téléport) imprévisible : rester au centre du rebord.",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : NON. Placement au pixel près pour le toucher au rebord.",
+    "Téléport : il peut viser n'importe où, ne pas se mettre trop près du rebord.",
+]

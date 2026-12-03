@@ -1,0 +1,9 @@
+.switch_ftp
+.switch_ip
+live/
+target/
+tools/__pycache__/
+*.log
+.switch_mtp
+.publish_names
+etude_vods_kazuya.md

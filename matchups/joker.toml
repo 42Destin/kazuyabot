@@ -1,0 +1,85 @@
+name = "Joker"
+
+weight = 93.0
+gravity = 0.127
+fall_speed = 1.63
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 8
+fastest_oos_move = "Uair"
+has_projectile = true
+zoner = false
+
+recovery = "Tether"
+recovery_has_hitbox = false
+strong_juggle = true
+counter = true
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [18.0, 28.0, 46.0, 48.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "dragon uppercut au rebord : Touche Joker au rebord seulement pendant son animation de remontée. 2-frame seulement sur l'up B avec Arsène, et pas s'il monte tout droit.",
+]
+
+[plan]
+danger = [
+    "Arsène (plus fort), pistolet, Rebel's Guard (contre).",
+    "Hors bouclier : Uair (frame 8).",
+    "Contre : on ne frappe pas dedans (le bot grab ou attend la fin).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Ne pas frapper son contre ; respecter Arsène.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 18 à 48 % (régulier dès 28 % ; max 46 % en saut complet, 48 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Grappin ou up B avec Arsène : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : ça dépend. Touche Joker au rebord seulement pendant son animation de remontée. 2-frame seulement sur l'up B avec Arsène, et pas s'il monte tout droit.",
+    "Grappin : le 2-frame est facile quand il s'accroche par le grappin.",
+]

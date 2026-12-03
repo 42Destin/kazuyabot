@@ -1,0 +1,82 @@
+name = "Shulk"
+
+weight = 97.0
+gravity = 0.098
+fall_speed = 1.58
+fastfaller = false
+
+threat_range = 34.0
+fastest_oos_frame = 10
+fastest_oos_move = "Up B"
+has_projectile = false
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = true
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [15.0, 25.0, 48.0, 50.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "dragon uppercut au rebord : Passe toujours à travers son up B (touche ou échange) s'il ne s'accroche pas. S'il s'accroche de loin sans le 2e coup de l'up B, pas de 2-frame.",
+]
+
+[plan]
+danger = [
+    "Monado Arts : vitesse, saut, bouclier (encaisse), buster (dégâts), smash (éjecte loin) ; contre (Vision).",
+    "Hors bouclier : Up B (frame 10).",
+    "Contre : on ne frappe pas dedans (le bot grab ou attend la fin).",
+]
+neutral = [
+    "S'adapter à l'art actif : prudence en Smash, combos plus courts en Bouclier ; ne pas frapper sa Vision.",
+    "Grande portée (34 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 15 à 50 % (régulier dès 25 % ; max 48 % en saut complet, 50 % en short hop).",
+]
+edgeguard = [
+    "Air Slash (up B) : le DU passe à travers s'il ne s'accroche pas (fiche).",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. Passe toujours à travers son up B (touche ou échange) s'il ne s'accroche pas. S'il s'accroche de loin sans le 2e coup de l'up B, pas de 2-frame.",
+]

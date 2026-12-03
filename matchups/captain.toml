@@ -1,0 +1,82 @@
+name = "Captain Falcon"
+
+weight = 104.0
+gravity = 0.12
+fall_speed = 1.865
+fastfaller = true
+
+threat_range = 22.0
+fastest_oos_frame = 10
+fastest_oos_move = "Nair/Uair"
+has_projectile = false
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 0
+dgf_tipper = 0
+ewgf_nair_dgf = [15.0, 27.0, 51.0, 52.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 2
+rapid_jab = true
+rapid_jab_armor_until = 120.0
+notes = [
+    "dragon uppercut au rebord : Phantom au rebord sauf à exactement 1 pixel de plus du rebord. 2-frame seulement si Falcon prend le rebord d'une distance hyper précise : pas la peine.",
+]
+
+[plan]
+danger = [
+    "Très rapide au sol, knee (fair) qui tue, combos au dthrow.",
+    "Hors bouclier : Nair/Uair (frame 10).",
+]
+neutral = [
+    "Il approche vite : bouclier puis punir ses aerials mal espacés.",
+    "Chute rapide (1.865) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 120 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : NON ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 15 à 52 % (régulier dès 27 % ; max 51 % en saut complet, 52 % en short hop).",
+]
+edgeguard = [
+    "Up B (grab) prévisible et lent : couvrir le rebord ; le DU au rebord fait souvent phantom (fiche).",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : ça dépend. Phantom au rebord sauf à exactement 1 pixel de plus du rebord. 2-frame seulement si Falcon prend le rebord d'une distance hyper précise : pas la peine.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

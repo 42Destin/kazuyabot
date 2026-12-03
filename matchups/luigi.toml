@@ -1,0 +1,83 @@
+name = "Luigi"
+
+weight = 97.0
+gravity = 0.083
+fall_speed = 1.32
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 1
+escape_option = "cyclone (down B)"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [16.0, 25.0, 48.0, 50.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "DGF > fsmash : Peut être un peu chargé au rebord.",
+    "dragon uppercut au rebord : 2-frame peut-être possible à des distances d'up B très précises, mais très peu probable.",
+]
+
+[plan]
+danger = [
+    "Grab tether (zair) et dthrow > up B qui tue ; cyclone hors bouclier.",
+    "Hors bouclier : Nair (frame 6).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Ne pas se faire grab : il convertit tout depuis son grab ; il est lent horizontalement.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : cyclone (down B) frame 1 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 16 à 50 % (régulier dès 25 % ; max 48 % en saut complet, 50 % en short hop).",
+]
+edgeguard = [
+    "Recovery courte et lente (cyclone, up B) : edgeguard agressif.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON. 2-frame peut-être possible à des distances d'up B très précises, mais très peu probable.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

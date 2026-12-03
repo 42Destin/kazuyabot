@@ -1,0 +1,83 @@
+name = "Mario"
+
+weight = 98.0
+gravity = 0.087
+fall_speed = 1.5
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 3
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = 1
+
+notes = "Respecter le up B OOS. La cape renvoie les ice shots."
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 2
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [14.0, 25.0, 48.0, 50.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "trip (dbtilt) > suite : L'EWGF doit être bufferisé.",
+]
+
+[plan]
+danger = [
+    "Combos très rapides (utilt, uair) et up B hors bouclier frame 3 ; la cape renvoie le Devil Blaster et retourne Kazuya au bord.",
+    "Hors bouclier : Up B (frame 3).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Rester juste hors de son dash attack / fair et punir ses atterrissages : de près, il gagne les échanges de frames.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : toutes marchent comme prévu (kazuyamishima).",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : ça dépend ; > utilt : NON. L'EWGF doit être bufferisé.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 14 à 50 % (régulier dès 25 % ; max 48 % en saut complet, 50 % en short hop).",
+]
+edgeguard = [
+    "Up B prévisible mais avec hitbox : couvrir le rebord ; le FLUDD peut te repousser hors scène.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

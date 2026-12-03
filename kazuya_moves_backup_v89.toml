@@ -1,0 +1,104 @@
+air_gap = -0.10369503498077393
+dx = [["btilt", 9.539965629577637, 79], ["dash attack", 21.6741943359375, 42], ["spinning demon", 4.589015483856201, 9], ["dragon uppercut", 8.933244705200195, 67], ["EWGF", 6.2811079025268555, 395], ["devil wings", 0.2436649650335312, 26], ["usmash", 1.679782748222351, 53], ["WGF", 6.7836079597473145, 3], ["jab", 3.4076905250549316, 11], ["dftilt", 5.911673545837402, 38], ["ftilt", 6.216230392456055, 2], ["crouch jab", 0.016827238723635674, 87], ["utilt", 2.1341311931610107, 29], ["fsmash", 18.07050895690918, 11], ["flash punch combo", 3.719588279724121, 18], ["dftilt 1-2", 7.918608665466309, 18], ["uftilt complet", 7.957810401916504, 17], ["jab 1-2", 3.916053295135498, 17], ["left splits kick", 14.16981315612793, 6], ["dsmash", 2.357574462890625, 5], ["devil blaster", -0.0, 1], ["utilt 1-2", 5.195882797241211, 2]]
+wings_rise = 56.517765045166016
+wings_samples = 155
+landing = [1664, 16]
+throws = [["dthrow", 51]]
+reach = []
+low = [["ryu", 31, 6.5], ["byleth", 29, 7.5], ["metaknight", 55, 6.5], ["pyra", 53, 6.5]]
+para_shift48 = 0
+
+[foot]
+ok = 0
+miss = 2
+gap_sum = 0.0
+
+[book]
+rows = [["terry", "crouch jab", "EWGF", 0, 6, 6], ["terry", "crouch jab", "EWGF", 1, 11, 11], ["terry", "crouch jab", "EWGF", 3, 6, 6], ["terry", "crouch jab", "EWGF", 4, 3, 3], ["terry", "crouch jab", "crouch jab", 0, 9, 8], ["terry", "crouch jab", "crouch jab", 1, 4, 3], ["terry", "crouch jab", "crouch jab", 3, 3, 3], ["terry", "jab 1-2", "EWGF", 0, 10, 0], ["terry", "jab 1-2", "EWGF", 1, 10, 0], ["terry", "jab 1-2", "EWGF", 3, 10, 0], ["terry", "dftilt", "EWGF", 0, 10, 0], ["terry", "dftilt", "EWGF", 2, 10, 0], ["terry", "dftilt", "EWGF", 4, 10, 0], ["terry", "utilt", "EWGF", 0, 3, 3], ["terry", "utilt", "EWGF", 2, 3, 3], ["terry", "utilt", "EWGF", 4, 3, 3], ["terry", "EWGF", "nair", 0, 12, 7], ["terry", "EWGF", "nair", 1, 12, 6], ["terry", "EWGF", "nair", 2, 12, 10], ["terry", "EWGF", "nair", 3, 12, 11], ["terry", "nair", "EWGF", 0, 9, 0], ["terry", "nair", "EWGF", 1, 4, 0], ["terry", "nair", "EWGF", 2, 5, 0], ["terry", "nair", "EWGF", 3, 10, 0], ["terry", "nair", "EWGF", 4, 5, 0], ["terry", "EWGF", "crouch jab", 0, 7, 6], ["terry", "EWGF", "crouch jab", 1, 4, 1], ["mario", "crouch jab", "EWGF", 0, 6, 6], ["mario", "crouch jab", "EWGF", 1, 6, 6], ["mario", "crouch jab", "EWGF", 3, 6, 6], ["mario", "crouch jab", "EWGF", 4, 3, 3], ["mario", "crouch jab", "crouch jab", 0, 3, 3], ["mario", "crouch jab", "crouch jab", 1, 3, 3], ["mario", "crouch jab", "crouch jab", 3, 3, 3], ["mario", "jab 1-2", "EWGF", 0, 10, 0], ["mario", "jab 1-2", "EWGF", 1, 6, 0], ["metaknight", "crouch jab", "EWGF", 0, 12, 4], ["metaknight", "crouch jab", "EWGF", 1, 6, 5], ["metaknight", "crouch jab", "EWGF", 3, 6, 4], ["metaknight", "crouch jab", "EWGF", 4, 12, 5], ["metaknight", "crouch jab", "crouch jab", 0, 12, 12], ["metaknight", "EWGF", "nair", 0, 12, 7], ["metaknight", "EWGF", "nair", 1, 12, 7], ["metaknight", "EWGF", "nair", 2, 12, 7], ["metaknight", "EWGF", "nair", 3, 12, 7], ["metaknight", "nair", "EWGF", 1, 12, 0], ["metaknight", "nair", "EWGF", 2, 12, 0], ["metaknight", "nair", "EWGF", 3, 12, 1], ["lucas", "crouch jab", "EWGF", 0, 4, 2], ["lucas", "crouch jab", "EWGF", 1, 2, 2], ["lucas", "crouch jab", "EWGF", 3, 2, 2], ["lucas", "crouch jab", "EWGF", 4, 2, 2], ["lucas", "crouch jab", "crouch jab", 0, 2, 2], ["luigi", "crouch jab", "EWGF", 0, 2, 2], ["luigi", "crouch jab", "EWGF", 1, 2, 2], ["luigi", "crouch jab", "EWGF", 3, 2, 2], ["luigi", "crouch jab", "EWGF", 4, 1, 1], ["metaknight", "nair", "EWGF", 0, 3, 0], ["metaknight", "nair", "EWGF", 4, 12, 0], ["pyra", "crouch jab", "EWGF", 0, 2, 2], ["pyra", "crouch jab", "EWGF", 1, 2, 2], ["pyra", "crouch jab", "EWGF", 3, 2, 2]]
+mastered = [["mario", "crouch jab > EWGF à 0 %"], ["mario", "crouch jab > EWGF à 30 %"], ["mario", "crouch jab > EWGF à 60 %"], ["mario", "crouch jab > EWGF à 90 %"], ["mario", "crouch jab > crouch jab > EWGF à 0 %"], ["mario", "crouch jab > crouch jab > EWGF à 30 %"], ["mario", "crouch jab > crouch jab > EWGF à 60 %"], ["metaknight", "crouch jab > EWGF à 0 %"], ["metaknight", "crouch jab > EWGF à 30 %"], ["metaknight", "crouch jab > EWGF à 60 %"], ["metaknight", "EWGF > nair à 0 %"], ["metaknight", "EWGF > nair à 20 %"], ["metaknight", "EWGF > nair à 40 %"], ["metaknight", "EWGF > nair à 60 %"], ["lucas", "crouch jab > EWGF à 0 %"], ["lucas", "crouch jab > EWGF à 30 %"], ["lucas", "crouch jab > EWGF à 60 %"], ["lucas", "crouch jab > EWGF à 90 %"], ["luigi", "crouch jab > EWGF à 0 %"], ["luigi", "crouch jab > EWGF à 30 %"], ["luigi", "crouch jab > EWGF à 60 %"], ["pyra", "crouch jab > EWGF à 0 %"], ["pyra", "crouch jab > EWGF à 30 %"], ["pyra", "crouch jab > EWGF à 60 %"]]
+bodies = [["mario", 98.0, 0.08699999749660492, 1.5], ["metaknight", 80.0, 0.10999999940395355, 1.659999966621399], ["pit", 96.0, 0.08100000023841858, 1.4800000190734863], ["lucas", 94.0, 0.09000000357627869, 1.3700000047683716], ["duckhunt", 86.0, 0.07599999755620956, 1.649999976158142], ["luigi", 97.0, 0.08299999684095383, 1.3200000524520874], ["pyra", 98.0, 0.07800000160932541, 1.6200000047683716]]
+failed = [["metaknight", "crouch jab > EWGF à 90 %", 4, 5], ["metaknight", "EWGF > nair > EWGF à 0 %", 3, 0], ["metaknight", "EWGF > nair > EWGF à 20 %", 3, 0], ["metaknight", "EWGF > nair > EWGF à 40 %", 3, 1], ["metaknight", "EWGF > nair > EWGF à 60 %", 3, 0]]
+
+[wave]
+ok = [709, 1]
+fail = [0, 1]
+
+[cd_loop]
+ok = [991, 251, 175, 693]
+fail = [7, 10, 0, 0]
+no_start = 42
+resent = 34
+swapped = 9
+fast = [693, 24]
+seen = [[3, 3], [8, 6], [3, 2], [0, 0]]
+on_time = 1395
+late = 22
+late_frames = 68
+
+[cd]
+disp = [0.0, 0.0, 1.844153881072998, 1.2748255729675293, 1.2607572078704834, 1.293582558631897, 0.9626998901367188, 0.8565337061882019, 0.9177803993225098, 1.0390706062316895, 1.1718950271606445, 1.0818524360656738, 0.8969402313232422, 0.6181584000587463, 0.4086495041847229, 0.1645696759223938, 0.004981527104973793, -0.012299936264753342, -0.00183232338167727, -0.0009409055928699672, -0.0019296356476843357, 0.0, 0.0, 0.0, 0.0]
+disp_n = [0, 0, 3313, 2816, 2508, 1511, 1372, 1102, 926, 771, 654, 585, 525, 492, 471, 465, 455, 450, 446, 439, 255, 1, 1, 0, 0]
+chain_at = 19
+chain_ok = 126
+chain_fail = 23
+best_ok = 16
+worst_fail = 23
+game_cancel = 8
+v = 32
+
+[reflect]
+kinds = []
+early = 0
+
+[cdc38]
+wait = 6
+ok = 15
+fail = 0
+from_cj = 0
+cd_ok = 15
+soft = 4
+pairs = true
+dash = 4
+pat = 0
+v68 = true
+v88 = true
+v89 = true
+best_links = 910
+center = 864
+tested = [864, 880, 1120, 2912, 17248, 896, 1136, 1376, 2928, 3168, 4960, 17264, 17504, 19296, 33632, 912, 1152, 1392, 1632, 2944, 3184, 3424, 4976, 5216, 7008, 17280, 17520, 17760, 19312, 19552, 21344, 33648, 33888, 35680, 50016, 928, 1168, 1408, 1648, 1888, 2960, 3200, 3440, 3680, 4992, 5232, 5472, 7024, 7264, 9056, 17296, 17536, 17776, 18016, 19328, 19568, 19808, 21360, 21600, 23392, 33664, 33904, 34144, 35696, 35936, 37728, 50032, 50272, 52064, 944, 1184, 1424, 1664, 1904, 2976, 3216, 3456, 3696, 3936, 5008, 5248, 5488, 5728, 7040, 7280, 7520, 9072]
+target = 7
+grid_rounds = 0
+
+[early4]
+counts = [[[0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0], [2, 151, 0, 0, 0, 7], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 64, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1]], [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1]], [[0, 0, 1, 6, 2, 0], [0, 0, 0, 29, 0, 0], [0, 0, 0, 1017, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[5, 0, 324, 0, 3, 7], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0], [14, 0, 0, 0, 1, 4], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]]
+
+[calib48]
+rows = [["EWGF", false, 69, 1.0792869329452515], ["WGF", false, 2, 1.0027445554733276], ["dragon uppercut", false, 4, 0.9798861742019653], ["fsmash", false, 2, 0.9076170325279236], ["dftilt", true, 11, 1.036245346069336], ["dash attack", true, 12, 0.9264137148857117], ["fsmash", true, 1, 0.8952548503875732], ["jab", false, 6, 0.6719561219215393], ["uftilt", true, 8, 1.2430098056793213], ["jab", true, 1, 0.7263043522834778], ["left splits kick", false, 2, 1.000320315361023], ["usmash", false, 6, 0.9845255613327026], ["devil blaster", false, 2, 1.2722402811050415], ["left splits kick", true, 2, 1.0049344301223755], ["dftilt", false, 3, 0.9900000095367432], ["btilt", true, 3, 0.9791368246078491], ["dash attack", false, 2, 0.9090330004692078], ["uftilt", false, 1, 0.9800000190734863], ["usmash", true, 6, 0.9786831140518188], ["ftilt", false, 1, 1.0051250457763672], ["WGF", true, 7, 1.0095237493515015], ["btilt", false, 1, 0.9974801540374756], ["utilt", true, 1, 1.0], ["crouch jab", true, 34, 0.9962586760520935], ["dsmash", true, 2, 1.041537880897522], ["dtilt", true, 1, 0.996707558631897], ["ftilt", true, 1, 0.9807692170143127], ["spinning demon", true, 3, 0.8160713911056519]]
+
+[loops]
+tries = 2
+links = 1
+
+[para2]
+n = 515
+release = 32.21166229248047
+act = 26.906347274780273
+
+[dj2]
+n = 99
+delay = 9.727209091186523
+height = 58.337646484375
+cn = 61
+c_delay = 2.1168429851531982
+c_height = 20.5332088470459
+xn = 56
+c_vx = 0.6518341302871704
+
+[jump]
+apex = 19.812034606933594
+n = 4
+lift_sum = [-0.133963942527771, 2.050236225128174, 23.633394241333008, 36.91716003417969, 44.91277313232422]
+lift_n = [4, 12, 12, 12, 12]
+
+[links51]
+rows = [["cloud", "EWGF", "nair", 8, 5], ["olimar", "EWGF", "nair", 1, 1], ["krool", "EWGF", "nair", 3, 3], ["ryu", "jab", "grab", 1, 1], ["ryu", "grab", "EWGF", 1, 1], ["ryu", "EWGF", "nair", 1, 1], ["ryu", "EWGF", "jab 1-2", 1, 1], ["ryu", "dftilt", "EWGF", 1, 1], ["ryu", "EWGF", "jab", 1, 0], ["daisy", "EWGF", "nair", 3, 3], ["daisy", "grab", "EWGF", 1, 1], ["daisy", "EWGF", "jab 1-2", 1, 1], ["banjo", "EWGF", "jab", 1, 1], ["banjo", "EWGF", "nair", 1, 1], ["banjo", "WGF", "EWGF", 1, 1], ["banjo", "EWGF", "usmash", 1, 0], ["snake", "grab", "EWGF", 1, 1], ["snake", "EWGF", "nair", 2, 2], ["byleth", "grab", "EWGF", 3, 3], ["byleth", "EWGF", "nair", 8, 5], ["byleth", "nair", "nair", 3, 1], ["captain", "grab", "EWGF", 1, 1], ["captain", "EWGF", "nair", 1, 1], ["terry", "crouch jab", "EWGF", 12, 12], ["terry", "crouch jab", "crouch jab", 12, 12], ["terry", "dftilt", "EWGF", 12, 12], ["terry", "utilt", "EWGF", 9, 8], ["terry", "EWGF", "nair", 12, 7], ["terry", "nair", "EWGF", 2, 2], ["terry", "EWGF", "crouch jab", 7, 7], ["mario", "grab", "EWGF", 1, 1], ["mario", "crouch jab", "EWGF", 12, 12], ["mario", "crouch jab", "crouch jab", 9, 9], ["metaknight", "crouch jab", "EWGF", 12, 9], ["metaknight", "crouch jab", "crouch jab", 12, 12], ["pit", "EWGF", "jab", 1, 1], ["pit", "EWGF", "devil wings (air)", 1, 1], ["metaknight", "EWGF", "nair", 12, 7], ["metaknight", "EWGF", "crouch jab", 3, 2], ["metaknight", "WGF", "usmash", 1, 1], ["metaknight", "crouch jab", "spinning demon", 3, 3], ["lucas", "WGF", "EWGF", 1, 1], ["lucas", "crouch jab", "EWGF", 11, 9], ["lucas", "EWGF", "jab 1-2", 3, 2], ["lucas", "EWGF", "crouch jab", 1, 1], ["lucas", "EWGF", "nair", 2, 1], ["lucas", "nair", "dftilt", 1, 1], ["lucas", "dftilt", "dragon uppercut", 1, 1], ["lucas", "EWGF", "bair", 2, 2], ["lucas", "crouch jab", "crouch jab", 2, 2], ["duckhunt", "EWGF", "nair", 1, 0], ["luigi", "crouch jab", "EWGF", 10, 10], ["luigi", "EWGF", "jab 1-2", 1, 1], ["luigi", "jab 1-2", "grab", 1, 1], ["luigi", "EWGF", "nair", 6, 2], ["luigi", "EWGF", "crouch jab", 2, 2], ["luigi", "EWGF", "usmash", 1, 0], ["luigi", "EWGF", "bair", 1, 1], ["metaknight", "nair", "EWGF", 2, 2], ["metaknight", "EWGF", "usmash", 4, 1], ["metaknight", "EWGF", "dragon uppercut", 2, 0], ["metaknight", "EWGF", "dsmash", 2, 2], ["metaknight", "EWGF", "jab", 1, 1], ["byleth", "EWGF", "jab", 1, 0], ["byleth", "EWGF", "jab 1-2", 2, 1], ["byleth", "EWGF", "devil wings (air)", 1, 1], ["mythra", "grab", "EWGF", 1, 0], ["mythra", "EWGF", "nair", 1, 1], ["mythra", "EWGF", "jab", 1, 0], ["pyra", "grab", "EWGF", 2, 1], ["pyra", "EWGF", "nair", 6, 3], ["mythra", "EWGF", "jab 1-2", 1, 0], ["pyra", "crouch jab", "EWGF", 8, 8], ["pyra", "EWGF", "jab 1-2", 2, 0], ["pyra", "EWGF", "usmash", 1, 0], ["pyra", "crouch jab", "crouch jab", 1, 1], ["pyra", "crouch jab", "spinning demon", 1, 1]]

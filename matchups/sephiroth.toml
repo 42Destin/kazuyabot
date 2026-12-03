@@ -1,0 +1,84 @@
+name = "Sephiroth"
+
+weight = 79.0
+gravity = 0.108
+fall_speed = 1.84
+fastfaller = true
+
+threat_range = 40.0
+fastest_oos_frame = 12
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [17.0, 27.0, 41.0, 43.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 5
+ewgf_block_trip = 0
+du_ledge_hits = 0
+du_ledge_2frame = -1
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Trop loin pour l'electric bufferisé à partir de 9 %.",
+]
+
+[plan]
+danger = [
+    "Épée très longue, Shadow Flare, aile à haut %.",
+    "Hors bouclier : Nair (frame 12).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Rester hors de portée de son épée et punir ses aerials.",
+    "Grande portée (40 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Léger (79) : il meurt tôt, EWGF > suite qui tue dès le milieu de %.",
+    "Chute rapide (1.84) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +5 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Trop loin pour l'electric bufferisé à partir de 9 %.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 17 à 43 % (régulier dès 27 % ; max 41 % en saut complet, 43 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Octaslash et up B : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : pas de donnée.",
+]

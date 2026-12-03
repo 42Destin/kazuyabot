@@ -1,0 +1,85 @@
+name = "Yoshi"
+
+weight = 104.0
+gravity = 0.08
+fall_speed = 1.29
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = true
+weak_hit_armor = false
+can_tech_footstool = false
+
+airdodge_frame = 3
+escape_frame = 1
+escape_option = "double saut (armure)"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 2
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 2
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [18.0, 26.0, 51.0, 52.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 1
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "nair > suite : L'electric rate s'il atterrit dos à toi.",
+    "crouch jab > EWGF : Ne marche pas s'il atterrit dos à toi.",
+    "DGF > fsmash : Peut être un peu chargé.",
+    "dragon uppercut au rebord : Petite fenêtre dans l'animation de Yoshi au rebord où il ne peut pas être touché.",
+]
+
+[plan]
+danger = [
+    "Double saut avec armure, egg lay (prise), nair rapide ; dthrow > EWGF l'envoie sur la plateforme.",
+    "Hors bouclier : Nair (frame 6).",
+    "Prise spéciale : rester en bouclier est puni.",
+]
+neutral = [
+    "Ne pas frapper dans son double saut armé : le punir à l'atterrissage.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : double saut (armure) frame 1 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "Nair > EWGF : ça dépend ; > utilt : oui ; > crouch jab : oui. L'electric rate s'il atterrit dos à toi.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : ça dépend. Ne marche pas s'il atterrit dos à toi.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 18 à 52 % (régulier dès 26 % ; max 51 % en saut complet, 52 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Pas d'up B pour remonter : un seul double saut ; s'il le grille, il est perdu.",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : oui. Petite fenêtre dans l'animation de Yoshi au rebord où il ne peut pas être touché.",
+]

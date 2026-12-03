@@ -1,0 +1,83 @@
+name = "Mii Brawler"
+
+weight = 94.0
+gravity = 0.192
+fall_speed = 1.91
+fastfaller = true
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Nair (scripts du jeu ; up B non mesuré)"
+has_projectile = false
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 2
+escape_option = "feint jump"
+combo_food = 0
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [13.0, 23.0, 47.0, 49.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 1
+rapid_jab = true
+rapid_jab_armor_until = 98.0
+notes = [
+    "tsunami kick > EWGF : Son feint jump sort frame 2, mais la fin de l'electric le touche quand son intangibilité s'arrête.",
+    "dragon uppercut au rebord : Le side B 3 est le seul spécial sans 2-frame.",
+]
+
+[plan]
+danger = [
+    "Spéciaux variables selon l'équipement ; très rapide.",
+    "Hors bouclier : Nair (scripts du jeu ; up B non mesuré) (frame 6).",
+]
+neutral = [
+    "Repérer ses spéciaux dès le début.",
+    "Chute rapide (1.91) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : feint jump frame 2 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 98 %.",
+]
+combos = [
+    "Suites classiques : certaines ne marchent pas, voir dessous.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Son feint jump sort frame 2, mais la fin de l'electric le touche quand son intangibilité s'arrête.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 13 à 49 % (régulier dès 23 % ; max 47 % en saut complet, 49 % en short hop).",
+]
+edgeguard = [
+    "Selon son up B : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : oui. Le side B 3 est le seul spécial sans 2-frame.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

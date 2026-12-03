@@ -1,0 +1,82 @@
+name = "R.O.B."
+
+weight = 106.0
+gravity = 0.09
+fall_speed = 1.6
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 9
+fastest_oos_move = "Fair"
+has_projectile = false
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 1
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [16.0, 26.0, 52.0, 53.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 2
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "DGF > fsmash : Peut être un peu chargé.",
+    "dragon uppercut au rebord : Touche au rebord seulement quand sa tête est levée. 2-frame seulement s'il colle au stage. Le dragon uppercut passe aussi à travers l'uair de R.O.B. (ou échange).",
+]
+
+[plan]
+danger = [
+    "Lourd ; gyro, laser ; recovery très longue ; uair.",
+    "Hors bouclier : Fair (frame 9).",
+]
+neutral = [
+    "Éviter ou récupérer le gyro.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : oui.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 16 à 53 % (régulier dès 26 % ; max 52 % en saut complet, 53 % en short hop).",
+]
+edgeguard = [
+    "Recovery très longue : pas d'edgeguard loin, ledge trap.",
+    "Dragon uppercut sur lui pendu au rebord : ça dépend ; 2-frame : ça dépend. Touche au rebord seulement quand sa tête est levée. 2-frame seulement s'il colle au stage. Le dragon uppercut passe aussi à travers l'uair de R.O.B. (ou échange).",
+]

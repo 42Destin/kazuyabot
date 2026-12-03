@@ -1,0 +1,83 @@
+name = "Byleth"
+
+weight = 97.0
+gravity = 0.089
+fall_speed = 1.6
+fastfaller = false
+
+threat_range = 36.0
+fastest_oos_frame = 9
+fastest_oos_move = "Nair/Up B"
+has_projectile = true
+zoner = false
+
+recovery = "Tether"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 2
+dgf_tipper = 0
+ewgf_nair_dgf = [14.0, 24.0, 48.0, 50.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 0
+du_ledge_2frame = 0
+rapid_jab = true
+rapid_jab_armor_until = 7.0
+notes = [
+    "DGF > fsmash : Touche seulement chargé 2 à 5 frames, ou 0 à 9 frames contre un rebord.",
+]
+
+[plan]
+danger = [
+    "Armes très longues mais lentes (lance, arc, hache).",
+    "Hors bouclier : Nair/Up B (frame 9).",
+]
+neutral = [
+    "Punir ses aerials lentes au crouch dash.",
+    "Grande portée (36 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 7 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : ça dépend ; tipper : NON. Touche seulement chargé 2 à 5 frames, ou 0 à 9 frames contre un rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 14 à 50 % (régulier dès 24 % ; max 48 % en saut complet, 50 % en short hop).",
+]
+edgeguard = [
+    "Grappin (up B) : le 2-frame au rebord (fiche).",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : NON.",
+    "Grappin : le 2-frame est facile quand il s'accroche par le grappin.",
+]

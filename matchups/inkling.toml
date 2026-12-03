@@ -1,0 +1,84 @@
+name = "Inkling"
+
+weight = 94.0
+gravity = 0.087
+fall_speed = 1.58
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 9
+fastest_oos_move = "Nair/Up smash"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 2
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 2
+cjab_ewgf = 2
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [13.0, 23.0, 47.0, 49.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = true
+rapid_jab_armor_until = 300.0
+notes = [
+    "nair > suite : L'electric rate si Inkling atterrit face à toi.",
+    "trip (dbtilt) > suite : Utilt irrégulier.",
+    "crouch jab > EWGF : Ne marche pas s'il atterrit dos à toi.",
+    "dragon uppercut au rebord : Parfois pas de 2-frame quand il colle au stage.",
+]
+
+[plan]
+danger = [
+    "Encre (plus de dégâts reçus), roller, splat bomb.",
+    "Hors bouclier : Nair/Up smash (frame 9).",
+]
+neutral = [
+    "Punir ses rechargements d'encre.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 300 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : ça dépend ; > utilt : oui ; > crouch jab : oui. L'electric rate si Inkling atterrit face à toi.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : ça dépend. Utilt irrégulier.",
+    "Crouch jab > EWGF : ça dépend. Ne marche pas s'il atterrit dos à toi.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 13 à 49 % (régulier dès 23 % ; max 47 % en saut complet, 49 % en short hop).",
+]
+edgeguard = [
+    "Super Jump : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. Parfois pas de 2-frame quand il colle au stage.",
+]

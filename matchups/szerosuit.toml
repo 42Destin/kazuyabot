@@ -1,0 +1,82 @@
+name = "Zero Suit Samus"
+
+weight = 80.0
+gravity = 0.12
+fall_speed = 1.7
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 6
+fastest_oos_move = "Up B"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 2
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [10.0, 21.0, 41.0, 43.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 5
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "DGF > fsmash : Peut être un peu chargé au rebord.",
+    "dragon uppercut au rebord : 2-frame son zair / side B et son down B. Rate son up B quand elle colle au stage.",
+]
+
+[plan]
+danger = [
+    "Très mobile (flip jump), combos aériens, paralyseur.",
+    "Hors bouclier : Up B (frame 6).",
+]
+neutral = [
+    "Ne pas rester en l'air face à elle ; la punir au sol.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Léger (80) : il meurt tôt, EWGF > suite qui tue dès le milieu de %.",
+]
+punish = [
+    "EWGF sur son bouclier : +5 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 2 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 10 à 43 % (régulier dès 21 % ; max 41 % en saut complet, 43 % en short hop).",
+]
+edgeguard = [
+    "Grappin, flip et up B : plusieurs options, attendre au rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. 2-frame son zair / side B et son down B. Rate son up B quand elle colle au stage.",
+]

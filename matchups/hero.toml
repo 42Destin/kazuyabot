@@ -1,0 +1,81 @@
+name = "Hero"
+
+weight = 101.0
+gravity = 0.094
+fall_speed = 1.57
+fastfaller = false
+
+threat_range = 30.0
+fastest_oos_frame = 9
+fastest_oos_move = "Uair (scripts du jeu ; up B non mesuré)"
+has_projectile = true
+zoner = true
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = 1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [19.0, 29.0, 50.0, 51.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dragon uppercut au rebord : Petit risque de rater au rebord si tu es trop près (selon l'animation).",
+]
+
+[plan]
+danger = [
+    "Sorts (Kazap, Thwack qui peut tuer d'un coup), Kamikaze ; sorts aléatoires.",
+    "Hors bouclier : Uair (scripts du jeu ; up B non mesuré) (frame 9).",
+]
+neutral = [
+    "Le presser pendant son menu de sorts.",
+    "Grande portée (30 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+    "Zoner : avancer par crouch dash (hurtbox basse), ne pas sauter dans ses projectiles.",
+]
+punish = [
+    "EWGF sur son bouclier : +2 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : toutes marchent comme prévu (kazuyamishima).",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 19 à 51 % (régulier dès 29 % ; max 50 % en saut complet, 51 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Recovery bonne : ledge trap.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON. Petit risque de rater au rebord si tu es trop près (selon l'animation).",
+]

@@ -1,0 +1,86 @@
+name = "Wolf"
+
+weight = 92.0
+gravity = 0.13
+fall_speed = 1.8
+fastfaller = true
+
+threat_range = 22.0
+fastest_oos_frame = 9
+fastest_oos_move = "Down B (air)"
+has_projectile = true
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = true
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 2
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 2
+nair_utilt = 2
+nair_cjab = 1
+trip_ewgf = 2
+trip_utilt = 0
+cjab_ewgf = 2
+tsunami_ewgf = 0
+dgf_fsmash = 0
+dgf_tipper = 0
+ewgf_nair_dgf = [17.0, 27.0, 46.0, 48.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 0
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "nair > suite : L'electric rate si Wolf atterrit face à toi, l'utilt peut rater aussi.",
+    "trip (dbtilt) > suite : 3 frames pour marcher puis EWGF.",
+    "crouch jab > EWGF : Ne marche pas s'il atterrit face à toi.",
+    "dragon uppercut au rebord : Le dragon uppercut peut passer à travers son side B (ou échanger) s'il ne s'accroche pas.",
+]
+
+[plan]
+danger = [
+    "Laser puissant, bair qui tue, réflecteur.",
+    "Hors bouclier : Down B (air) (frame 9).",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Pas de Devil Blaster (réflecteur) ; punir ses atterrissages.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Réflecteur / absorbeur : jamais de Devil Blaster.",
+    "Chute rapide (1.8) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 2 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : ça dépend ; > utilt : ça dépend ; > crouch jab : oui. L'electric rate si Wolf atterrit face à toi, l'utilt peut rater aussi.",
+    "Trip (dbtilt) > EWGF : ça dépend ; > utilt : NON. 3 frames pour marcher puis EWGF.",
+    "Crouch jab > EWGF : ça dépend. Ne marche pas s'il atterrit face à toi.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : NON ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 17 à 48 % (régulier dès 27 % ; max 46 % en saut complet, 48 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Fire Wolf prévisible : edgeguard.",
+    "Dragon uppercut sur lui pendu au rebord : NON ; 2-frame : NON. Le dragon uppercut peut passer à travers son side B (ou échanger) s'il ne s'accroche pas.",
+]

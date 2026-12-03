@@ -1,0 +1,89 @@
+name = "Terry"
+
+weight = 108.0
+gravity = 0.09
+fall_speed = 1.48
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 7
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = true
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = 1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 1
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [16.0, 26.0, 52.0, 54.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 2
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dragon uppercut au rebord : Aucun de ses spéciaux ne s'accroche directement au rebord par en dessous : tous perdent contre le dragon uppercut, sauf ceux qui ont de l'intangibilité.",
+]
+
+[plan]
+danger = [
+    "Go! (Power Geyser, Buster Wolf) à 100 %, Burn Knuckle, Crack Shoot.",
+    "Power Dunk hors de la scène (3 morts sur 3 en ligne) : airdodge sur place calé sur sa descente, jamais de double saut dedans.",
+    "Hors bouclier : Nair (frame 7).",
+    "Collé à lui (moins de 17) quand il est libre : son jab sort en 3 frames, son coup bas et son grab en 6 : aucun coup de Kazuya ne passe avant (6 engagements contrés sur 10) : bouclier d'avance, puis parry / esquive / grab hors bouclier.",
+    "Juggle fort : se poser au rebord ou mixer l'atterrissage.",
+]
+neutral = [
+    "Le tuer avant 100 % ; respecter le Power Geyser.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "Burn Knuckle bloqué (-26 à -34), Power Geyser (-29), Buster Wolf (-45, ne se déclenche pas sur un bouclier) : lâcher le bouclier > EWGF > combo.",
+    "Dsmash (-23), fsmash / usmash (-20), dash attack (-18 / -15), attaque d'esquive (-17) : up smash hors bouclier (12), EWGF dès -19.",
+    "Power Dunk : NE PAS le bloquer (fait en l'air à la bonne hauteur, il a l'avantage sur le bouclier) : sortir de sa zone pendant la montée, punir l'atterrissage (20 à 24 frames), ou EWGF dedans.",
+    "Jab, dtilt, ftilt, nair, uair, bair, fair : RIEN au bouclier (ils s'annulent en spécial) : garder le bouclier pour le spécial, ou parry > EWGF.",
+    "Ses spéciaux se voient venir (13 à 21 frames de préparation) : pas d'approche dedans, bouclier.",
+    "EWGF sur son bouclier : sûr seulement du bout de sa portée ; de près, mesuré 2 fois sur 2 : Terry libre 5 frames avant Kazuya, son grab touche à 14 d'écart.",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : toutes marchent comme prévu (kazuyamishima).",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : oui.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 16 à 54 % (régulier dès 26 % ; max 52 % en saut complet, 54 % en short hop).",
+]
+edgeguard = [
+    "Rising Tackle : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON. Aucun de ses spéciaux ne s'accroche directement au rebord par en dessous : tous perdent contre le dragon uppercut, sauf ceux qui ont de l'intangibilité.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

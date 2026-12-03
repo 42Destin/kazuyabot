@@ -1,0 +1,84 @@
+name = "Young Link"
+
+weight = 88.0
+gravity = 0.096
+fall_speed = 1.8
+fastfaller = true
+
+threat_range = 27.0
+fastest_oos_frame = 7
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = true
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 2
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 2
+tsunami_ewgf = 0
+dgf_fsmash = 2
+dgf_tipper = 0
+ewgf_nair_dgf = [12.0, 21.0, 44.0, 46.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 4
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 2
+rapid_jab = true
+rapid_jab_armor_until = 139.0
+notes = [
+    "crouch jab > EWGF : S'il est dos à toi : 3 à 5 frames de dash puis EWGF.",
+    "DGF > fsmash : Touche seulement contre un rebord. Peut être un peu chargé.",
+    "dragon uppercut au rebord : Le 2-frame dépend de la frame d'animation de son up B quand il s'accroche. Peut échanger avec le dragon uppercut.",
+]
+
+[plan]
+danger = [
+    "Flèches enflammées, bombes, boomerang ; nair rapide.",
+    "Hors bouclier : Nair (frame 7).",
+]
+neutral = [
+    "Crouch dash sous ses projectiles, ne pas sauter dedans.",
+    "Zoner : avancer par crouch dash (hurtbox basse), ne pas sauter dans ses projectiles.",
+    "Chute rapide (1.8) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +4 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 2 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 139 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : ça dépend. S'il est dos à toi : 3 à 5 frames de dash puis EWGF.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : ça dépend ; tipper : NON. Touche seulement contre un rebord. Peut être un peu chargé.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 12 à 46 % (régulier dès 21 % ; max 44 % en saut complet, 46 % en short hop).",
+]
+edgeguard = [
+    "Up B court : edgeguard au rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : ça dépend. Le 2-frame dépend de la frame d'animation de son up B quand il s'accroche. Peut échanger avec le dragon uppercut.",
+]

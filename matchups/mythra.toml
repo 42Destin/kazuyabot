@@ -1,0 +1,82 @@
+name = "Mythra"
+
+weight = 92.0
+gravity = 0.137
+fall_speed = 1.87
+fastfaller = true
+
+threat_range = 30.0
+fastest_oos_frame = 9
+fastest_oos_move = "Up smash"
+has_projectile = false
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = true
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 6
+escape_frame = 2
+escape_option = "Foresight (contre)"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 0
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [15.0, 25.0, 46.0, 48.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 3
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = -1
+rapid_jab = true
+rapid_jab_armor_until = 7.0
+notes = [
+]
+
+[plan]
+danger = [
+    "Très rapide ; Foresight (esquive-contre) ; Photon Edge.",
+    "Hors bouclier : Up smash (frame 9).",
+]
+neutral = [
+    "Ne pas frapper dans son Foresight.",
+    "Grande portée (30 unités) : rester juste dehors, whiff punish au crouch dash > EWGF.",
+    "Chute rapide (1.87) : retombe vite, suites au sol plus faciles, juggle plus court.",
+]
+punish = [
+    "EWGF sur son bouclier : +3 (sûr).",
+    "Fuite la plus rapide en hitstun : Foresight (contre) frame 2 (airdodge intangible frame 6) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 7 %.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : NON ; > utilt : NON.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 15 à 48 % (régulier dès 25 % ; max 46 % en saut complet, 48 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Ray of Punishment : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : pas de donnée.",
+    "Recovery avec hitbox : ne pas challenger de face, viser par dessous ou par derrière.",
+]

@@ -1,0 +1,84 @@
+name = "Rosalina"
+
+weight = 82.0
+gravity = 0.062
+fall_speed = 1.2
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 8
+fastest_oos_move = "Up smash"
+has_projectile = true
+zoner = false
+
+recovery = "Flexible"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 3
+escape_frame = 3
+escape_option = "airdodge"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 1
+nair_ewgf = 1
+nair_utilt = 1
+nair_cjab = 1
+trip_ewgf = 2
+trip_utilt = 0
+cjab_ewgf = 1
+tsunami_ewgf = 2
+dgf_fsmash = 2
+dgf_tipper = 1
+ewgf_nair_dgf = [12.0, 22.0, 42.0, 44.0]
+ewgf_nair_dgf_fh_low = false
+ewgf_block_adv = 4
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = true
+rapid_jab_armor_until = 204.0
+notes = [
+    "trip (dbtilt) > suite : Le partenaire peut interrompre. 3 frames pour marcher puis EWGF.",
+    "tsunami kick > EWGF : Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : Touche seulement en tipper. Tipper chargé 0 à 2 frames, ou 1 à 2 frames contre un rebord.",
+    "rapid jab : L'armure ne passe pas le rapid jab de Luma.",
+]
+
+[plan]
+danger = [
+    "Luma (deux corps à la fois) ; gravité (absorbe les projectiles).",
+    "Hors bouclier : Up smash (frame 8).",
+]
+neutral = [
+    "Séparer ou tuer Luma, puis punir Rosalina seule.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+]
+punish = [
+    "EWGF sur son bouclier : +4 (sûr).",
+    "Fuite la plus rapide en hitstun : airdodge frame 3 (airdodge intangible frame 3) : chaque suite doit toucher avant.",
+    "Rapid jab : l'armure de Kazuya le traverse jusqu'à 204 %. L'armure ne passe pas le rapid jab de Luma.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : oui.",
+    "Nair > EWGF : oui ; > utilt : oui ; > crouch jab : oui.",
+    "Trip (dbtilt) > EWGF : ça dépend ; > utilt : NON. Le partenaire peut interrompre. 3 frames pour marcher puis EWGF.",
+    "Crouch jab > EWGF : oui.",
+    "Tsunami kick (dftilt) > EWGF : ça dépend. Il peut SDI vers toi puis airdodge loin / bas-loin. Touche avec un espacement précis.",
+    "DGF > fsmash : ça dépend ; tipper : oui. Touche seulement en tipper. Tipper chargé 0 à 2 frames, ou 1 à 2 frames contre un rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 12 à 44 % (régulier dès 22 % ; max 42 % en saut complet, 44 % en short hop).",
+]
+edgeguard = [
+    "Launch Star sans hitbox : la frapper pendant.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON.",
+]

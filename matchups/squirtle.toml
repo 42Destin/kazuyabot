@@ -1,0 +1,84 @@
+name = "Squirtle"
+
+weight = 75.0
+gravity = 0.128
+fall_speed = 1.35
+fastfaller = false
+
+threat_range = 22.0
+fastest_oos_frame = 7
+fastest_oos_move = "Nair"
+has_projectile = true
+zoner = false
+
+recovery = "Linear"
+recovery_has_hitbox = false
+strong_juggle = false
+counter = false
+counter_on_neutral_b = false
+reflects_projectiles = false
+command_grab = false
+weak_hit_armor = false
+can_tech_footstool = true
+
+airdodge_frame = 2
+escape_frame = 1
+escape_option = "changement de Pokémon"
+combo_food = -1
+
+notes = ""
+
+[kazuyamishima]
+dthrow_ewgf = 0
+nair_ewgf = 2
+nair_utilt = 2
+nair_cjab = 1
+trip_ewgf = 1
+trip_utilt = 2
+cjab_ewgf = 0
+tsunami_ewgf = 0
+dgf_fsmash = 1
+dgf_tipper = 0
+ewgf_nair_dgf = [17.0, 22.0, 39.0, 41.0]
+ewgf_nair_dgf_fh_low = true
+ewgf_block_adv = 5
+ewgf_block_trip = 0
+du_ledge_hits = 1
+du_ledge_2frame = 0
+rapid_jab = false
+rapid_jab_armor_until = -1.0
+notes = [
+    "dthrow > EWGF : Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "nair > suite : L'electric et l'utilt peuvent rater si Carapuce atterrit dos à toi.",
+    "trip (dbtilt) > suite : Utilt irrégulier.",
+    "DGF > fsmash : Peut être un peu chargé au rebord.",
+]
+
+[plan]
+danger = [
+    "Petit et très rapide ; withdraw (side B) ; change de Pokémon.",
+    "Hors bouclier : Nair (frame 7).",
+]
+neutral = [
+    "EWGF bas ; ne pas rester en bouclier contre ses multi-hits.",
+    "Projectiles : crouch dash dessous ; LSK les renvoie.",
+    "Léger (75) : il meurt tôt, EWGF > suite qui tue dès le milieu de %.",
+]
+punish = [
+    "EWGF sur son bouclier : +5 (sûr).",
+    "Fuite la plus rapide en hitstun : changement de Pokémon frame 1 (airdodge intangible frame 2) : chaque suite doit toucher avant.",
+]
+combos = [
+    "Suites classiques : pas d'avis global.",
+    "Dthrow > EWGF : NON. Le dthrow l'envoie sur la plateforme de Battlefield dès 0 %.",
+    "Nair > EWGF : ça dépend ; > utilt : ça dépend ; > crouch jab : oui. L'electric et l'utilt peuvent rater si Carapuce atterrit dos à toi.",
+    "Trip (dbtilt) > EWGF : oui ; > utilt : ça dépend. Utilt irrégulier.",
+    "Crouch jab > EWGF : NON.",
+    "Tsunami kick (dftilt) > EWGF : NON.",
+    "DGF > fsmash : oui ; tipper : NON. Peut être un peu chargé au rebord.",
+    "EWGF > nair (à la retombée) > DGF / EWGF : de 17 à 41 % (régulier dès 22 % ; max 39 % en saut complet, 41 % en short hop), au plus bas % seulement en saut complet.",
+]
+edgeguard = [
+    "Recovery correcte : couvrir le rebord.",
+    "Dragon uppercut sur lui pendu au rebord : oui ; 2-frame : NON.",
+]
