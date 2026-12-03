@@ -5616,3 +5616,15 @@ Corrigé :
 Ce que ça coûte : contre une vague lente, Kazuya peut l'attendre accroupi puis en bouclier jusqu'à une vingtaine de frames de trop.
 
 Banc : 355 réussis, les 20 échecs connus, aucun nouveau (nouveau test : l'arrivée prévue jamais plus tard qu'en vrai sur 8 vagues réelles de la partie 288 ; les tests du bouclier à temps sur la vague, en ligne et hors ligne, passent).
+
+## v437
+
+Première brique de l'apprentissage en jouant pour le neutral (« il faut une partie dont il apprend lui-même en jouant »).
+
+Ce qui existait : les situations de jeu sont déjà classées et jugées (neutral par distance et par ce que fait l'adversaire, bouclier, juggle, rebord, recovery, tech chase), chaque option jouée y est notée avec son résultat (Kazuya touche le premier ou se fait toucher) et son gain (dégâts donnés moins reçus dans les 2,5 s qui suivent, ± 40 pour une vie). Mais un seul choix s'en servait (la sortie de juggle) ; dans le neutral, la façon d'approcher était tirée à poids fixes (contre Terry : CDC enchaînés 52 %, replacement en dansant 30 %, dash arrière 12 %, fair en atterrissage 6 %), quoi qu'il arrive.
+
+Maintenant : ces poids ne sont plus que le point de départ. Chaque façon d'approcher est jugée sur ce qu'elle a donné dans cette micro-situation contre cet adversaire, et le choix se fait par tirage de Thompson : ce qui marche revient plus souvent, ce qu'il a appris à punir redescend, rien ne devient fixe. La partie en cours compte double : s'il commence à punir une approche, elle recule dès cette partie. Le journal dit à chaque choix ce qui a été appris (« approche : … (appris dans « neutral mi-distance / Terry au sol » : CDC 5/9, danse 2/6 (cette partie 1/3)…) »).
+
+Les poids de départ viendront ensuite des VODs (les bases contre chaque type de perso) ; ils ne diront jamais « il fait ça, donc fais pareil », seulement par où commencer.
+
+Banc : 356 réussis, les 20 échecs connus, aucun nouveau (nouveau test : sans résultat le choix suit les poids de départ ; quand ses CDC se font punir et que la danse marche, la danse passe devant, le CDC garde une chance ; une autre micro-situation n'est pas touchée).

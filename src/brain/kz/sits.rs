@@ -30,6 +30,8 @@ pub struct SitLearn {
     #[serde(skip)] pub cur_pct: (f32, f32),
     #[serde(skip)] pub now_pct: (f32, f32),
     #[serde(skip)] pub alive_pct: (f32, f32),
+
+    #[serde(skip)] pub game_rows: Vec<(String, String, u32, u32)>,
 }
 
 #[derive(Clone, Default)]
@@ -65,6 +67,9 @@ impl SitLearn {
             if *prior <= 0.0 { w.push(0.0); continue; }
             let key: String = name.chars().take(40).collect();
             let (ok, n) = micro.and_then(|m| self.rows.iter().find(|r| r.0 == m && r.1 == key)).map_or((0, 0), |r| (r.3.min(r.2), r.2));
+
+            let (gok, gn) = micro.and_then(|m| self.game_rows.iter().find(|r| r.0 == m && r.1 == key)).map_or((0, 0), |r| (r.3.min(r.2), r.2));
+            let (ok, n) = (ok + gok, n + gn);
             let v = beta(ok + 1, n - ok + 1, rng);
             w.push(prior * v * v * v);
         }
@@ -150,6 +155,12 @@ impl SitLearn {
             match self.rows.iter_mut().find(|r| r.0 == micro && &r.1 == o) {
                 Some(r) => { if r.2 >= 30 { r.3 = (r.3 as f32 * 29.0 / 30.0).round() as u32; r.2 = 29; } r.2 += 1; if ok { r.3 += 1; } }
                 None => if self.rows.len() < 1500 { self.rows.push((micro.clone(), o.clone(), 1, ok as u32)); },
+            }
+        }
+        for o in opts.iter() {
+            match self.game_rows.iter_mut().find(|r| r.0 == micro && &r.1 == o) {
+                Some(r) => { r.2 += 1; if ok { r.3 += 1; } }
+                None => if self.game_rows.len() < 400 { self.game_rows.push((micro.clone(), o.clone(), 1, ok as u32)); },
             }
         }
         for v in [&mut self.tot, &mut self.game] {
@@ -240,5 +251,14 @@ impl SitLearn {
                         if good.is_empty() { "rien encore".into() } else { good.join(", ") });
         }
         self.game.clear();
+        self.game_rows.clear();
+    }
+
+    pub fn seen_now(&self, opt: &str) -> (u32, u32, u32, u32) {
+        let Some(m) = self.cur.as_ref().map(|c| c.1.as_str()) else { return (0, 0, 0, 0) };
+        let key: String = opt.chars().take(40).collect();
+        let (ok, n) = self.rows.iter().find(|r| r.0 == m && r.1 == key).map_or((0, 0), |r| (r.3, r.2));
+        let (gok, gn) = self.game_rows.iter().find(|r| r.0 == m && r.1 == key).map_or((0, 0), |r| (r.3, r.2));
+        (ok, n, gok, gn)
     }
 }

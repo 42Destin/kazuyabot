@@ -7461,14 +7461,26 @@ fn neutral(c: &Ctx, kz: &mut KzBrain, op: &OpponentModel, plan: &mut Plan, rng: 
         if frame >= kz.approach_until {
             let r = rng.f32();
 
-            kz.approach_mode = if r < 0.74 { 5 } else if r < 0.88 { 7 } else { 6 };
+            let _ = r;
+            let terry = c.mu.name.to_lowercase().contains("terry") && kz.camp_frames <= 120;
+            let cornered = opp_cornered(c) || me_cornered(c);
 
-            if c.mu.name.to_lowercase().contains("terry") && kz.camp_frames <= 120 { kz.approach_mode = if r < 0.52 { 5 } else if r < 0.58 && op.mode != 1 { 7 } else if r < 0.88 { 4 } else { 6 }; }
-
-            if opp_cornered(c) || me_cornered(c) { kz.approach_mode = if r < 0.75 { 4 } else { 5 }; }
-            else if op.mode == 2 { kz.approach_mode = if r < 0.65 { 5 } else if r < 0.8 { 7 } else { 4 }; }
+            let prior: [f32; 4] = if cornered { [0.25, 0.0, 0.75, 0.0] }
+                else if op.mode == 2 { [0.65, 0.15, 0.20, 0.0] }
+                else if terry { [0.52, if op.mode != 1 { 0.06 } else { 0.0 }, 0.30, 0.12] }
+                else { [0.74, 0.14, 0.0, 0.12] };
+            const ANAME: [&str; 4] = ["approche : CDC enchaînés", "approche : fair en atterrissage", "approche : replacement en dansant", "approche : dash arrière"];
+            const AMODE: [u8; 4] = [5, 7, 4, 6];
+            let opts: Vec<(&str, f32)> = ANAME.iter().zip(prior.iter()).map(|(n, p)| (*n, *p)).collect();
+            let k = kz.sits.pick(&opts, rng);
+            kz.approach_mode = AMODE[k];
+            kz.sits.note(ANAME[k]);
+            let seen: Vec<String> = ANAME.iter().zip(prior.iter()).filter(|(_, p)| **p > 0.0).map(|(n, _)| {
+                let (ok, t, gok, gt) = kz.sits.seen_now(n);
+                format!("{} {}/{}{}", n.trim_start_matches("approche : "), ok, t, if gt > 0 { format!(" (cette partie {}/{})", gok, gt) } else { String::new() })
+            }).collect();
             kz.approach_until = frame + 45 + (rng.f32() * 30.0) as u64;
-            crate::log!("[kazuyabot] f{} approche : {}", frame, match kz.approach_mode { 5 => "CDC enchaînés", 6 => "dash arrière", 4 => "replacement en dansant (je joue en second)", 7 => "fair en atterrissage", _ => "j'attends qu'il vienne" });
+            crate::log!("[kazuyabot] f{} {} (appris dans « {} » : {})", frame, ANAME[k], kz.sits.cur.as_ref().map_or("-", |c| c.1.as_str()), seen.join(", "));
         }
         match kz.approach_mode {
             5 if dx * toward(c) > 0.0 => { let need = dx.abs(); return cd_move(c, kz, plan, need, "approche : CDC enchaînés"); }

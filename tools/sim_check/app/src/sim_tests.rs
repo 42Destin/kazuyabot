@@ -5901,3 +5901,41 @@ mod v436 {
 
     }
 }
+
+mod v437 {
+
+    use crate::brain::kz::sits::{SitLearn, NEUTRAL};
+    use crate::brain::rng::Rng;
+    const M: &str = "neutral mi-distance / Terry au sol";
+    const O: [&str; 4] = ["approche : CDC enchaînés", "approche : fair en atterrissage", "approche : replacement en dansant", "approche : dash arrière"];
+    fn share(s: &SitLearn, prior: [f32; 4]) -> [f32; 4] {
+        let mut rng = Rng::new(11);
+        let opts: Vec<(&str, f32)> = O.iter().zip(prior.iter()).map(|(n, p)| (*n, *p)).collect();
+        let mut c = [0u32; 4];
+        for _ in 0..4000 { c[s.pick(&opts, &mut rng)] += 1; }
+        c.map(|x| x as f32 / 4000.0)
+    }
+    #[test] fn the_approach_follows_what_works_against_him() {
+        let prior = [0.52, 0.06, 0.30, 0.12];
+        let mut s = SitLearn::default();
+        s.cur = Some((NEUTRAL, M.into(), 0, Vec::new()));
+        let p0 = share(&s, prior);
+        println!("sans résultat : {:?}", p0);
+
+        assert!(p0[0] > p0[2] && p0[2] > p0[3]);
+
+        s.rows.push((M.into(), O[0].into(), 10, 1));
+        s.rows.push((M.into(), O[2].into(), 10, 6));
+        s.game_rows.push((M.into(), O[0].into(), 6, 0));
+        let p1 = share(&s, prior);
+        println!("CDC punis, danse qui marche : {:?}", p1);
+        assert!(p1[2] > p1[0], "la danse passe devant le CDC ({:?})", p1);
+        assert!(p1[0] < p0[0] / 3.0, "le CDC puni revient beaucoup moins ({:?} contre {:?})", p1, p0);
+
+        assert!(p1[0] > 0.0);
+
+        s.cur = Some((NEUTRAL, "neutral loin / Terry au sol".into(), 0, Vec::new()));
+        let p2 = share(&s, prior);
+        assert!(p2[0] > p2[2]);
+    }
+}
