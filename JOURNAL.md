@@ -5558,3 +5558,21 @@ Mesuré, pas corrigé :
 - « Trop de temps à lâcher le bouclier hors ligne » : pas encore mesuré sur une session sans délai.
 
 Banc : 352 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : confirm selon le perso, DI du down throw, portée du down B). Pas encore joué en jeu.
+
+## v434
+
+La Ferps, après la partie en ligne 288 : « il a réussi 0 Ferps ; s'il touche avec le nair ça ne marche pas, ça doit être compté comme faux ; des fois il ne capte même pas qu'il doit Ferps ». (J'avais compté 1 réussie sur 2 parce que le nair avait touché : à tort.)
+
+Mesuré dans la trace :
+
+- f7120 : l'adversaire se pose sur la plateforme et tech sur place à f7166 ; le nair le touche à f7175, à la fin de son tech, du poing : il est éjecté loin de la plateforme et plus rien ne suit. Le journal disait « le nair a touché », rien n'était compté.
+- f6630 : au moment du nair il est « déjà posé ». La Ferps avait été décidée pendant sa paralysie (les trois DI le posent sur la plateforme), mais toute la séquence était envoyée aux frames de la démo, donc lue 5 frames plus tard par le jeu.
+- f9786 : pas tentée. Aucune des trois DI prévues ne le posait sur la plateforme (x-26 au mieux, la plateforme commence à -24) ; il s'y est posé à x-19.
+
+Corrigé :
+
+- Chaque Ferps lancée en match est comptée : RATÉE si le nair le touche sans le plaquer (poing) ou si rien de Kazuya ne le touche dans les 150 frames ; RÉUSSIE seulement si un coup de la suite le touche. Le résultat va dans le même tableau que le labo (par map, % et DI), qui interdit la Ferps là où elle rate (20 essais, moins de 20 %), et le journal le dit.
+- Avec du délai, l'attente de 6 frames avant le demi-tour (qui sert à voir sa DI) est réduite du délai quand la Ferps part pendant sa paralysie : c'est que toutes les DI le posent dessus, il n'y a rien à attendre, et la séquence est lue par le jeu aux frames de la démo. Hors ligne rien ne change.
+- À sa sortie de paralysie (2 frames), sa vraie trajectoire est lue : si elle le pose sur une plateforme alors que la prévision disait non, la Ferps part. Seulement sans délai (avec du délai elle arriverait après lui).
+
+Banc : 352 réussis, les 20 échecs connus, aucun nouveau. Pas de test dédié à la Ferps (elle dépend du vrai jeu) : à vérifier en jeu, les lignes « Ferps en match : RÉUSSIE / RATÉE » du journal le diront.

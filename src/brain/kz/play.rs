@@ -3854,6 +3854,7 @@ pub fn para_followup_only(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan, only: Opti
                 kz.last_reason = Some("ferps tech");
                 kz.ferps_run = Some((kz.last_hit_at, j)); kz.ferps_hold = 0;
                 kz.ferps_land = Some(kz.last_hit_at);
+                kz.ferps_try = Some((frame, if kz.di_seen == 3 && kz.di_strong { 4 } else { kz.di_seen.clamp(1, 3) }));
                 *plan = p;
                 return Some(phases::run_plan(plan, c.f).unwrap_or_default());
             }
@@ -3919,6 +3920,7 @@ pub fn para_followup_only(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan, only: Opti
                     kz.last_reason = Some("ferps tech");
                     kz.ferps_run = Some((kz.last_hit_at, j)); kz.ferps_hold = 0;
                     kz.ferps_land = Some(kz.last_hit_at);
+                    kz.ferps_try = Some((frame, if kz.di_seen == 3 && kz.di_strong { 4 } else { kz.di_seen.clamp(1, 3) }));
                     *plan = p;
                     return Some(phases::run_plan(plan, c.f).unwrap_or_default());
                 }
@@ -5605,7 +5607,9 @@ pub fn ferps_demo_plan(c: &Ctx, contact: u64, fwd: f32) -> Option<(Plan, u32)> {
     let held = (o.stick_x * o.stick_x + o.stick_y * o.stick_y).sqrt() > 0.3;
 
     let _ = held;
-    let shift = rel.saturating_sub(27).max(6);
+
+    let lx = (crate::input::LAT_NOW.load(std::sync::atomic::Ordering::Relaxed).max(1) - 1).min(6);
+    let shift = rel.saturating_sub(27).max(6u32.saturating_sub(lx));
     if shift > 8 { return None; }
 
     let mut steps = Vec::new();
@@ -6967,6 +6971,14 @@ pub fn ewgf_to_plat(c: &Ctx, kz: &KzBrain) -> bool {
 
     if let Some((go, _)) = ewgf_ferps_decision(c, kz) { return go; }
     let (me, o) = (&c.now.me, &c.now.opponent);
+
+    if let Some(rel_at) = kz.para_watch.and_then(|w| w.release) {
+        if kz.last_hit_mv == Some(K::Ewgf) && me.grounded && kz.ferps_ok_now() && kz.lat_extra() <= 1 && c.now.frame_count <= rel_at + 2 && !o.grounded && o.in_hitstun() {
+            let wd = c.world();
+            let plats: Vec<(f32, f32, f32)> = wd.plats[..wd.n_plats.min(4)].iter().copied().filter(|&(py, _, _)| py > 3.0 && py - me.pos_y >= 8.0 && py - me.pos_y <= 45.0).collect();
+            if !plats.is_empty() { return ferps_cross(c, kz, &combo_state(c, kz), &wd, &plats).0; }
+        }
+    }
     if kz.last_hit_mv != Some(K::Ewgf) || !me.grounded || !kz.ferps_ok_now() { return false; }
     let wd = c.world();
     let rise = if o.frozen || kz.paralysis_elapsed(c.now.frame_count).is_some() { 38.0 } else { 0.0 };
