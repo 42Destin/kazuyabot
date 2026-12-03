@@ -602,7 +602,8 @@ fn chain_ok(c: &Ctx, kz: &KzBrain, r: &Run, lat: u32) -> bool {
     let behind = if fwd > 0.0 { me.pos_x - c.stage.edge_left } else { c.stage.edge_right - me.pos_x };
     kz.lat.measured() && lat >= CHAIN_LAT && r.chained < CHAIN_MAX && room >= CD_ROOM + 8.0 && behind > 18.0
 
-        && o.valid && o.grounded && o.lag_left == 0 && !o.in_hitstun() && c.now.distance_x() >= 26.0
+        && o.valid && !o.in_hitstun()
+        && (if lat >= 3 { (!o.grounded || o.lag_left == 0) && c.now.distance_x() >= 16.0 } else { o.grounded && o.lag_left == 0 && c.now.distance_x() >= 26.0 })
         && (o.pos_x - me.pos_x) * fwd > 0.0
         && kz.cmd.cmd_reliability(Cmd::Cd, ICtx::Crouch) >= 0.5
 

@@ -5537,3 +5537,24 @@ Limite : le code est public, quelqu'un qui sait compiler peut remettre le régla
 Banc : un test du verrou (coupé contre un joueur avec du délai ; jamais hors ligne, contre le CPU, en entraînement, ni quand le jeu en ligne est permis).
 
 L'historique publié repart de la v432 : les versions d'avant, sans le verrou du jeu en ligne, ne sont plus publiées (le script de publication commence à ce commit). Le README prévient en tête que le bot ne marche pas en ligne.
+
+## v433
+
+Session 288 : deux parties en ligne en v432 contre un joueur (Terry), 5 à 6 frames de délai, gagnées toutes les deux (445 % donnés / 78 % reçus, puis 435 % / 241 %). Retours : « les CDC c'est pas encore trop ça, les punitions on shield non plus, il a loupé un infini ; il a du mal à viser avec le down B pour EWGF > down B ; il doit toujours DI in la down throw de Terry ; les Ferps il n'arrive pas ; même en off il prend trop de temps à lâcher le shield ; contre les persos qui ont un airdodge frame 2 il fait le confirm de base alors que tsunami > EWGF n'est pas true ; il prend trop de temps pour DGF après le nair, il faut le buffer ».
+
+Corrigé :
+
+- Punition après le bouclier (f2222, f4033, f10737 : dash attack bloqué 3 fois, 15 à 16 frames de lag à la fin du shieldstun, le grab hors bouclier en demande 10 : « PAS DE PUNITION à temps », puis roll). La recherche de punition attendait que sa hitbox soit finie à l'écran, ce qui tombait à la fin du shieldstun de Kazuya : elle partait sans les 5 frames d'avance du délai. Sa hitbox compte maintenant à la frame où l'input décidé sera lu.
+- DGF après le nair (f521, f2582 : « 2 frames trop tard », side B à la place). Mesuré sur le DGF que le bot a sorti hors ligne (trace 244 : atterrissage 7 frames, accroupi 2, relevé 1, DGF) : il part 3 frames après la fin du lag, pas 5 ; et avec du délai rien n'était envoyé d'avance (trace 288 f12664 : accroupi 7 frames, DGF 9 frames après le lag). Le calcul compte 3 frames, le neutre dure 1 frame, et chaque input part en avance du délai.
+- Down throw de Terry (f1142, f6129) : pendant le lancer Kazuya passe de l'autre côté de Terry ; la DI « vers lui » calculée sur les positions pointait vers l'extérieur pendant le hitlag, puis le stick revenait au neutre 3 frames avant le décollage : parti tout droit. La DI est maintenant à l'opposé du regard de Terry, tenue pendant tout le lancer.
+- Confirm par perso : le tableau des 89 persos disait déjà « tsunami > EWGF : non » sur 13 des 16 persos à airdodge frame 2 (et 11 à sortie frame 1), mais la macro du confirm ne le lisait pas. Sur ces persos : après le sature, l'EWGF direct si le tableau le donne, sinon l'up tilt, sinon le tsunami ; après le tsunami, plus d'EWGF forcé.
+- EWGF > saut > down B (f3776) : lancé avec Terry à 33 de Kazuya à l'horizontale ; Kazuya avance de 8 pendant l'élan du down B puis de 0,6 par frame : resté à 20, dans le vide. Il n'est plus tenté que si Kazuya peut y être (12, plus 0,8 par frame de dérive).
+- CDC : le crouch dash dure bien 4 frames (60 sur 101) et il y en a autant qu'hors ligne (7,1 pour 1000 frames, 8,2 sans délai), mais 11 frames entre deux au lieu de 6 à 7, et aucun enchaîné : l'adversaire était en l'air ou à moins de 26 presque tout le temps, et chaque CDC était redécidé une fois l'accroupi affiché (7 frames accroupi au lieu de 2). À 3 frames de délai et plus, le CDC accroupi suivant est enchaîné aussi quand l'adversaire est en l'air, et jusqu'à 16 de lui.
+
+Mesuré, pas corrigé :
+
+- L'infini raté (f1764) : mêmes inputs aux mêmes frames que les cycles réussis, mais le crouch dash est resté 2 frames au lieu de 1 : le délai de la connexion venait de passer de 5 à 6 frames. Cycle de 35 frames au lieu de 34 ; à 31 % il n'y a qu'une frame de marge, il a bouclier.
+- Ferps : 2 tentées, 1 réussie ; l'autre : au moment du nair il était déjà posé sur la plateforme (elle part trop tard avec du délai).
+- « Trop de temps à lâcher le bouclier hors ligne » : pas encore mesuré sur une session sans délai.
+
+Banc : 352 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : confirm selon le perso, DI du down throw, portée du down B). Pas encore joué en jeu.

@@ -5794,3 +5794,34 @@ mod v431 {
         for (d, y) in [(4usize, 32.4f32), (6, 35.2)] { assert!(y <= play::EWGF_CJ_MAX_Y[d - 4]); }
     }
 }
+
+mod v433 {
+
+    use crate::brain::kz::{KzBrain, play, data::K};
+    fn kz(name: &str) -> KzBrain { let mut k = KzBrain::new(); k.opp_name = name.into(); k }
+    #[test] fn the_confirm_follows_the_character_table() {
+
+        let t = kz("terry");
+        assert_eq!(play::confirm_next(&t, K::Dgf), Some(K::DBtilt));
+        assert_eq!(play::confirm_next(&t, K::DBtilt), Some(K::DFtilt1));
+        assert_eq!(play::confirm_next(&t, K::DFtilt1), Some(K::Ewgf));
+
+        assert_eq!(play::confirm_next(&kz("fox"), K::DFtilt1), Some(K::Ewgf));
+
+        for n in ["sheik", "falco", "diddy"] { assert_eq!(play::confirm_next(&kz(n), K::DBtilt), Some(K::Ewgf), "{n}"); }
+
+        for n in ["sonic", "mythra", "metaknight"] {
+            assert_eq!(play::confirm_next(&kz(n), K::DBtilt), Some(K::DFtilt1), "{n}");
+            assert_eq!(play::confirm_next(&kz(n), K::DFtilt1), None, "{n}");
+            assert!(play::tsunami_ewgf_no(&kz(n)));
+        }
+
+        assert_eq!(play::confirm_next(&kz("inconnu"), K::DFtilt1), Some(K::Ewgf));
+    }
+
+    #[test] fn the_down_b_after_ewgf_needs_a_reachable_target() {
+        assert!(33.0 > play::hd_reach(37));
+        assert!(10.0 < play::hd_reach(21));
+        assert!(play::hd_reach(60) < 45.0);
+    }
+}

@@ -1684,7 +1684,8 @@ fn decide_inner(c: &Ctx, kz: &mut KzBrain, op: &mut OpponentModel, me_mix: &mut 
     let still_moving = (dodging && o.speed_x.abs() > 0.25)
         || (o.status == *FIGHTER_STATUS_KIND_ESCAPE_AIR && o.speed_x.abs() + o.speed_y.abs() > 0.5);
     let hitbox_live = match crate::brain::movedb::lookup(c.opp_moves, o.motion) {
-        Some(m) => o.motion_frame <= m.last as f32 + 1.0,
+
+        Some(m) => o.motion_frame + kz.lat_extra() as f32 <= m.last as f32 + 1.0,
         None => !o.grounded && o.lag_left > 0 && (o.pos_x - me.pos_x).abs() < 20.0 && o.pos_y > me.pos_y - 2.0,
     } && now.distance_x() < 25.0;
 
@@ -2185,7 +2186,7 @@ pub fn demo_forced_followup(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan, prev: K,
     let why = format!("ta suite (démos) : {} {} frames après {} (bufferisé)", nn, g, pn);
     let i = launch(c, kz, plan, &cand, &why, None);
 
-    kz.macro_next = confirm_next(kz, next).or(if next == K::DFtilt1 { Some(K::Ewgf) } else { None })
+    kz.macro_next = confirm_next(kz, next).or(if next == K::DFtilt1 && !tsunami_ewgf_no(kz) { Some(K::Ewgf) } else { None })
         .filter(|nx| *nx != next).map(|nx| (next, nx, frame));
     Some((i, true))
 }
@@ -2471,11 +2472,12 @@ pub fn macro_step(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput
 
     kz.macro_pending = Some((cand, frame + if buffer_now { 45 } else { 20 }));
     if buffer_now { crate::log!("[kazuyabot] f{} MACRO du confirm : sature touché -> tsunami bufferisé tout de suite", frame); }
-    kz.macro_next = confirm_next(kz, next).or(if next == K::DFtilt1 { Some(K::Ewgf) } else if next == K::Ewgf { Some(K::Usmash) } else { None })
+    kz.macro_next = confirm_next(kz, next).or(if next == K::DFtilt1 && !tsunami_ewgf_no(kz) { Some(K::Ewgf) } else if next == K::Ewgf { Some(K::Usmash) } else { None })
         .filter(|nx| *nx != next).map(|nx| (next, nx, frame));
     Some(i)
 }
 
+pub fn hd_reach(t: usize) -> f32 { 12.0 + 0.8 * (t as f32 - 21.0).max(0.0) }
 pub fn ewgf_hd_suicide(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput> {
     let (me, o) = (&c.now.me, &c.now.opponent);
     if c.stance.stock_lead < 1 || kz.in_bench || crate::input::LAB_ON.load(std::sync::atomic::Ordering::Relaxed) { return None; }
@@ -2493,7 +2495,8 @@ pub fn ewgf_hd_suicide(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<Bot
     const HD_START: usize = 14;
 
     let over_void = |x: f32| x < c.stage.edge_left + 4.0 || x > c.stage.edge_right - 4.0;
-    let t = (20..path.len().min(60)).find(|&t| { let dy = path[t].1 - me.pos_y; (8.0..=24.0).contains(&dy) && (path[t].0 - me.pos_x).abs() < 34.0 && over_void(path[t].0) })?;
+
+    let t = (20..path.len().min(60)).find(|&t| { let dy = path[t].1 - me.pos_y; (8.0..=24.0).contains(&dy) && (path[t].0 - me.pos_x).abs() < hd_reach(t) && over_void(path[t].0) })?;
     let tx = path[t].0;
     let dir = if tx >= me.pos_x { 1.0 } else { -1.0 };
     let drift = (t.saturating_sub(HD_START + 4)) as u32;
@@ -3386,10 +3389,19 @@ pub fn confirm_macro_on(kz: &KzBrain) -> bool {
     kz.book.mastered.iter().any(|m| m.1.contains("demon god fist > dbtilt > dftilt") || m.1.contains("devil fist > dbtilt > dftilt"))
 }
 
+pub fn tsunami_ewgf_no(kz: &KzBrain) -> bool {
+    crate::brain::kz::chars::of(&kz.opp_name).map_or(false, |r| r.tsunami_ewgf == crate::brain::kz::chars::Tri::N)
+}
 pub fn confirm_next(kz: &KzBrain, prev: K) -> Option<K> {
 
-    let _ = kz;
-    return match prev { K::Dgf | K::DevilFist => Some(K::DBtilt), K::DBtilt => Some(K::DFtilt1), K::DFtilt1 => Some(K::Ewgf), _ => None };
+    use crate::brain::kz::chars::{self, Tri};
+    let r = chars::of(&kz.opp_name).filter(|r| r.tsunami_ewgf == Tri::N);
+    return match prev {
+        K::Dgf | K::DevilFist => Some(K::DBtilt),
+        K::DBtilt => Some(match r { Some(r) if r.trip_ewgf == Tri::Y => K::Ewgf, Some(r) if r.trip_utilt == Tri::Y => K::Utilt1, _ => K::DFtilt1 }),
+        K::DFtilt1 => if r.is_some() { None } else { Some(K::Ewgf) },
+        _ => None,
+    };
     #[allow(unreachable_code)]
     if !matches!(prev, K::Dgf | K::DevilFist | K::DBtilt | K::DFtilt1) { return None; }
     let pn = data::get(prev).name;
@@ -3466,7 +3478,7 @@ pub fn finisher_plats(c: &Ctx) -> (bool, bool) {
 pub const FIN_FWD_ZONE: f32 = 18.0;
 pub const FIN_BACK_ZONE: f32 = 14.0;
 
-pub const DGF_FROM_LANDING: u32 = 5;
+pub const DGF_FROM_LANDING: u32 = 3;
 
 pub fn finisher_try_with(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan, moves: &[K]) -> Option<(BotInput, bool)> {
     if kz.combo_hist.last() != Some(&K::Nair) { return None; }
@@ -3523,9 +3535,9 @@ pub fn finisher_try_with(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan, moves: &[K]
     let m = data::get(nx);
     if nx == K::Dgf {
 
-        if frame < free_at + 2 { return Some((st(0.0, -1.0), false)); }
+        if frame + kz.lat_extra() as u64 <= free_at { return Some((st(0.0, -1.0), false)); }
         let a = BotInput { attack: true, ..n() };
-        *plan = Plan::absolute(vec![Step::Hold(2, n()), Step::Hold(2, a), Step::Hold(1, n())], true);
+        *plan = Plan::absolute(vec![Step::Hold(1, n()), Step::Hold(2, a), Step::Hold(1, n())], true);
         kz.commit = None; kz.watch = None; kz.cmd.cancel();
         kz.fin_pending = true;
         kz.fin_nair = kz.nair_hit_at;

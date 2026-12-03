@@ -109,6 +109,10 @@ pub fn terry_answer(motion: u64, away: f32, grounded: bool, go: bool, to_edge: f
     })
 }
 
+pub fn terry_throw_di(motion: u64, attacker_facing: f32) -> Option<(f32, f32)> {
+    (motion == 0x83ec83f4b).then(|| (if attacker_facing >= 0.0 { -1.0 } else { 1.0 }, 0.0))
+}
+
 pub fn sdi_partner(di: (f32, f32), away: f32) -> (f32, f32) {
     let a = di.1.atan2(di.0);
 
@@ -268,6 +272,10 @@ mod tests {
         assert_eq!(terry_answer(0x10d0840804, 1.0, true, false, 140.0).unwrap().0, Some((0.0, -1.0)), "à travers la scène : DI vers le bas");
         assert_eq!(terry_answer(0xdfe1bd74f, 1.0, true, true, 20.0).unwrap().0, Some((0.0, -1.0)), "Power Geyser près du rebord : DI vers le bas");
         assert_eq!(terry_answer(0x83ec83f4b, 1.0, true, false, 80.0).unwrap().0, Some((-1.0, 0.0)), "down throw : DI vers lui");
+
+        assert_eq!(terry_throw_di(0x83ec83f4b, 1.0), Some((-1.0, 0.0)));
+        assert_eq!(terry_throw_di(0x83ec83f4b, -1.0), Some((1.0, 0.0)));
+        assert_eq!(terry_throw_di(0x8a0abc72c, 1.0), None);
         assert_eq!(terry_answer(0x8a0abc72c, 1.0, true, false, 80.0).unwrap().0, Some((1.0, 0.0)), "up throw : DI vers l'extérieur");
         assert!(terry_answer(0x1054ce06fe, 1.0, true, false, 80.0).is_none(), "Crack Shoot : pas de règle sourcée, la DI calculée");
     }

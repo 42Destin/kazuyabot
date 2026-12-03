@@ -341,6 +341,12 @@ pub fn survival(c: &Ctx, op: &OpponentModel, me_mix: &mut SelfModel, plan: &mut 
 
     if me.in_hitstun() { *plan = Plan::Idle; }
 
+    if me.status == *FIGHTER_STATUS_KIND_THROWN && c.mu.name.to_lowercase().contains("terry") {
+        if let Some((x, y)) = crate::brain::di::terry_throw_di(c.now.opponent.motion, c.now.opponent.facing) {
+            *plan = Plan::Idle;
+            return Some(st(x, y));
+        }
+    }
     let captured = me.is_held() && !me.frozen;
     if me.in_hitstun() && me.in_hitlag && !captured {
         let mut i = hit_reaction(c, me_mix);
