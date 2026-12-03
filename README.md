@@ -6,6 +6,10 @@ C'est un plugin [Skyline](https://github.com/skyline-dev/skyline) écrit en Rust
 (positions, vitesses, animations, hitstun, % des deux joueurs) et répond par des **inputs de manette**, comme un joueur :
 il ne modifie ni les coups, ni les dégâts, ni la physique du jeu.
 
+> **Ce bot ne marche pas en ligne.** Si tu lances une partie en ligne contre un joueur, il le voit au délai des inputs
+> (mesuré pendant le décompte) et il n'envoie plus rien : tu te retrouves avec la manette, à jouer toi-même. Inutile
+> d'essayer, ce n'est pas un bug. Il joue seulement hors ligne, contre le CPU et en entraînement.
+
 > **État du projet : expérimental.** Le bot est développé et mesuré surtout contre Terry. Il sait faire les combos de
 > Kazuya au labo, mais il perd encore contre un bon joueur. Rien ici n'est un produit fini.
 

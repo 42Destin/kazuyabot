@@ -5535,3 +5535,5 @@ La version publiée ne joue plus en ligne contre des joueurs. Un réglage (`conf
 Limite : le code est public, quelqu'un qui sait compiler peut remettre le réglage ; et les commits publiés avant celui-ci gardent l'ancienne version dans l'historique.
 
 Banc : un test du verrou (coupé contre un joueur avec du délai ; jamais hors ligne, contre le CPU, en entraînement, ni quand le jeu en ligne est permis).
+
+L'historique publié repart de la v432 : les versions d'avant, sans le verrou du jeu en ligne, ne sont plus publiées (le script de publication commence à ce commit). Le README prévient en tête que le bot ne marche pas en ligne.

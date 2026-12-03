@@ -99,6 +99,7 @@ def strip_hash(s, keep_first=False):
     return "\n".join(res)
 
 
+FIRST_PUBLIC = "d4c35618f045d6d0f6c29d076445a75d4a60f792"
 ONLINE_ON = "pub const ONLINE_PLAY: bool = true;"
 ONLINE_OFF = "pub const ONLINE_PLAY: bool = false;"
 
@@ -160,6 +161,10 @@ def main():
             a, b = l.split()
             done[a] = b
     commits = git("rev-list", "--reverse", "main").split()
+    # L'historique publie commence a la premiere version qui ne joue pas en ligne (v432) : les versions d'avant, sans ce
+    # verrou, ne sont pas publiees.
+    if FIRST_PUBLIC in commits: commits = commits[commits.index(FIRST_PUBLIC):]
+    else: raise SystemExit("commit de depart de la publication introuvable")
     parent = None
     for c in commits:
         if c in done: parent = done[c]; continue
