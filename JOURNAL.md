@@ -5628,3 +5628,24 @@ Maintenant : ces poids ne sont plus que le point de départ. Chaque façon d'app
 Les poids de départ viendront ensuite des VODs (les bases contre chaque type de perso) ; ils ne diront jamais « il fait ça, donc fais pareil », seulement par où commencer.
 
 Banc : 356 réussis, les 20 échecs connus, aucun nouveau (nouveau test : sans résultat le choix suit les poids de départ ; quand ses CDC se font punir et que la danse marche, la danse passe devant, le CDC garde une chance ; une autre micro-situation n'est pas touchée).
+
+## v438
+
+Deux changements tirés de l'étude : 22 vidéos d'analyse de joueurs de haut niveau (neutral, désavantage, punitions) et 16 sets d'un joueur pro au Kazuya contre d'autres persos (Roy, Little Mac, Joker, Mario, Byleth, Wario, Sheik, Kazuya, Diddy Kong, Captain Falcon, King K. Rool, Ness, Cloud, Samus).
+
+**1. Les bases de l'approche selon le type de perso en face.** Le choix d'approche appris (v437) partait, contre tout autre perso que Terry, de CDC 74 %, fair 14 %, dash arrière 12 % et danse 0 : la danse (replacement à la limite de sa portée) ne pouvait jamais sortir, donc jamais être apprise. Ce que disent les sets : contre les épées et coups longs, le joueur pro est touché 1,6 à 2,3 fois plus souvent qu'il ne touche, et ses ouvertures y viennent du bouclier puis de la punition (prise, Gates of Hell, pose punie), pas de l'entrée dans leur portée ; contre les persos de corps à corps sans portée (Captain Falcon, Little Mac), il touche autant ou plus qu'eux et y va franchement. Les types viennent des fiches déjà présentes (portée de menace, zoner) :
+
+| Type | CDC | fair | danse | dash arrière |
+|---|---|---|---|---|
+| Épée / coups longs (portée de menace 27 et plus) | 30 % | 4 % (0 s'il est offensif) | 42 % | 24 % |
+| Zoner | 45 % | 10 % | 30 % | 15 % |
+| Corps à corps (les autres) | 60 % | 12 % | 16 % | 12 % |
+| Terry, coin, adversaire défensif | inchangés | | | |
+
+Ce ne sont que des points de départ : dans la partie, le tirage appris suit ce qui marche contre ce joueur (test : contre une épée, si ses CDC passent 7 fois sur 9 cette partie, le CDC repasse devant). Le journal le dit : « approche : … (base : épée / coups longs ; appris dans … ) ».
+
+**2. Plus de nair en sortie de hitstun juste au-dessus de lui.** Mesuré dans les traces 280 à 288 (désavantage sur la scène) : airdodge 0 retouché sur 13, nair 3 retouchés sur 6. Les 3 retouchés au même endroit : Terry vient de lancer Kazuya en l'air, il est juste en dessous (4 à 11 unités de côté) et saute ; le nair bufferisé en fin de hitstun se fait battre par son up-air 6 frames plus tard. Quand il est juste en dessous (moins de 16 de côté, Kazuya plus de 6 au-dessus), le nair ne garde qu'un petit poids dans le mélange de sortie (0,1 au lieu de 0,8) ; l'airdodge, la dérive et le fastfall prennent sa place. Ailleurs, rien ne change.
+
+Mesuré aussi et laissé tel quel : les retours qui commencent par le double saut sont retouchés 8 fois sur 20, mais ce sont tous des retours de très loin (x 100 à 209, sous le niveau du sol) où le double saut est obligatoire : c'est l'edgeguard au rebord, pas un mauvais choix.
+
+Banc : 358 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : les bases suivent le type de perso, la danse peut sortir contre tous, l'apprentissage repasse devant les bases ; le nair de sortie sur les trois cas réels des traces 286 et 287).

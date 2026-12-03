@@ -7465,10 +7465,7 @@ fn neutral(c: &Ctx, kz: &mut KzBrain, op: &OpponentModel, plan: &mut Plan, rng: 
             let terry = c.mu.name.to_lowercase().contains("terry") && kz.camp_frames <= 120;
             let cornered = opp_cornered(c) || me_cornered(c);
 
-            let prior: [f32; 4] = if cornered { [0.25, 0.0, 0.75, 0.0] }
-                else if op.mode == 2 { [0.65, 0.15, 0.20, 0.0] }
-                else if terry { [0.52, if op.mode != 1 { 0.06 } else { 0.0 }, 0.30, 0.12] }
-                else { [0.74, 0.14, 0.0, 0.12] };
+            let (prior, base) = approach_prior(terry, cornered, op.mode, c.mu.threat_range, c.mu.zoner);
             const ANAME: [&str; 4] = ["approche : CDC enchaînés", "approche : fair en atterrissage", "approche : replacement en dansant", "approche : dash arrière"];
             const AMODE: [u8; 4] = [5, 7, 4, 6];
             let opts: Vec<(&str, f32)> = ANAME.iter().zip(prior.iter()).map(|(n, p)| (*n, *p)).collect();
@@ -7480,7 +7477,7 @@ fn neutral(c: &Ctx, kz: &mut KzBrain, op: &OpponentModel, plan: &mut Plan, rng: 
                 format!("{} {}/{}{}", n.trim_start_matches("approche : "), ok, t, if gt > 0 { format!(" (cette partie {}/{})", gok, gt) } else { String::new() })
             }).collect();
             kz.approach_until = frame + 45 + (rng.f32() * 30.0) as u64;
-            crate::log!("[kazuyabot] f{} {} (appris dans « {} » : {})", frame, ANAME[k], kz.sits.cur.as_ref().map_or("-", |c| c.1.as_str()), seen.join(", "));
+            crate::log!("[kazuyabot] f{} {} (base : {} ; appris dans « {} » : {})", frame, ANAME[k], base, kz.sits.cur.as_ref().map_or("-", |c| c.1.as_str()), seen.join(", "));
         }
         match kz.approach_mode {
             5 if dx * toward(c) > 0.0 => { let need = dx.abs(); return cd_move(c, kz, plan, need, "approche : CDC enchaînés"); }
@@ -8438,8 +8435,22 @@ fn air_defense(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput> {
 }
 
 fn landing_prior(c: &Ctx) -> [f32; 6] {
-    let me = &c.f.me;
-    [1.0, if c.mu.strong_juggle { 1.3 } else { 0.9 }, 1.0, 0.6, 0.8, if me.speed_y < 0.0 && me.jumps_left > 0 { 0.6 } else { 0.0 }]
+    let (me, o) = (&c.f.me, &c.f.opponent);
+    [1.0, if c.mu.strong_juggle { 1.3 } else { 0.9 }, 1.0, 0.6, nair_exit_prior(o.pos_x - me.pos_x, me.pos_y - o.pos_y),
+     if me.speed_y < 0.0 && me.jumps_left > 0 { 0.6 } else { 0.0 }]
+}
+
+pub(crate) fn nair_exit_prior(dx: f32, above: f32) -> f32 {
+    if dx.abs() < 16.0 && above > 6.0 { 0.1 } else { 0.8 }
+}
+
+pub(crate) fn approach_prior(terry: bool, cornered: bool, op_mode: u8, threat_range: f32, zoner: bool) -> ([f32; 4], &'static str) {
+    if cornered { return ([0.25, 0.0, 0.75, 0.0], "coin"); }
+    if op_mode == 2 { return ([0.65, 0.15, 0.20, 0.0], "adversaire défensif"); }
+    if terry { return ([0.52, if op_mode != 1 { 0.06 } else { 0.0 }, 0.30, 0.12], "Terry"); }
+    if threat_range >= 27.0 { return ([0.30, if op_mode != 1 { 0.04 } else { 0.0 }, 0.42, 0.24], "épée / coups longs"); }
+    if zoner { return ([0.45, 0.10, 0.30, 0.15], "zoner"); }
+    ([0.60, 0.12, 0.16, 0.12], "corps à corps")
 }
 
 fn hitstun_exit(c: &Ctx, kz: &KzBrain, op: &OpponentModel, me_mix: &mut SelfModel, rng: &mut Rng) -> Option<BotInput> {

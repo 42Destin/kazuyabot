@@ -5939,3 +5939,63 @@ mod v437 {
         assert!(p2[0] > p2[2]);
     }
 }
+
+mod v438 {
+
+    use crate::brain::kz::play;
+    use crate::brain::kz::sits::{SitLearn, NEUTRAL};
+    use crate::brain::rng::Rng;
+    const O: [&str; 4] = ["approche : CDC enchaînés", "approche : fair en atterrissage", "approche : replacement en dansant", "approche : dash arrière"];
+    fn share(s: &SitLearn, prior: [f32; 4]) -> [f32; 4] {
+        let mut rng = Rng::new(7);
+        let opts: Vec<(&str, f32)> = O.iter().zip(prior.iter()).map(|(n, p)| (*n, *p)).collect();
+        let mut c = [0u32; 4];
+        for _ in 0..4000 { c[s.pick(&opts, &mut rng)] += 1; }
+        c.map(|x| x as f32 / 4000.0)
+    }
+    #[test] fn the_approach_bases_follow_the_character_type() {
+
+        let (sword, n) = play::approach_prior(false, false, 0, 31.0, false);
+        println!("{} : {:?}", n, sword);
+        assert!(sword[2] > sword[0] && sword[3] > sword[1] && sword[0] > 0.0);
+
+        let (zon, n) = play::approach_prior(false, false, 0, 22.0, true);
+        println!("{} : {:?}", n, zon);
+        assert!(zon[0] > zon[2] && zon[2] > 0.0);
+
+        let (close, n) = play::approach_prior(false, false, 0, 22.0, false);
+        println!("{} : {:?}", n, close);
+        assert!(close[0] > 0.5 && close[2] > 0.0);
+
+        assert!(sword[2] > close[2] && sword[0] < close[0]);
+
+        assert_eq!(play::approach_prior(true, false, 0, 22.0, false).0, [0.52, 0.06, 0.30, 0.12]);
+        assert_eq!(play::approach_prior(false, true, 0, 31.0, false).0, [0.25, 0.0, 0.75, 0.0]);
+        assert_eq!(play::approach_prior(false, false, 2, 31.0, false).0, [0.65, 0.15, 0.20, 0.0]);
+
+        assert_eq!(play::approach_prior(false, false, 1, 31.0, false).0[1], 0.0);
+
+        let mut s = SitLearn::default();
+        s.cur = Some((NEUTRAL, "neutral mi-distance / adversaire au sol".into(), 0, Vec::new()));
+        let p0 = share(&s, sword);
+        println!("épée, sans résultat : {:?}", p0);
+        assert!(p0[2] > p0[0]);
+
+        s.game_rows.push(("neutral mi-distance / adversaire au sol".into(), O[0].into(), 9, 7));
+        s.game_rows.push(("neutral mi-distance / adversaire au sol".into(), O[2].into(), 8, 1));
+        let p1 = share(&s, sword);
+        println!("épée, CDC qui marchent : {:?}", p1);
+        assert!(p1[0] > p1[2]);
+    }
+    #[test] fn no_nair_out_of_hitstun_right_above_him() {
+
+        for (dx, above) in [(-55.1f32 + 45.6, 43.3f32 - 14.9), (-60.7 + 69.3, 38.7 - 14.0), (-7.2 + 9.2, 43.3 - 10.4)] {
+            assert!(play::nair_exit_prior(dx, above) < 0.2, "dx {} au-dessus {}", dx, above);
+        }
+
+        assert_eq!(play::nair_exit_prior(30.0, 25.0), 0.8);
+        assert_eq!(play::nair_exit_prior(5.0, -10.0), 0.8);
+
+        assert!(play::nair_exit_prior(0.0, 30.0) > 0.0);
+    }
+}
