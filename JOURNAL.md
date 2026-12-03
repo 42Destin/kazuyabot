@@ -5576,3 +5576,23 @@ Corrigé :
 - À sa sortie de paralysie (2 frames), sa vraie trajectoire est lue : si elle le pose sur une plateforme alors que la prévision disait non, la Ferps part. Seulement sans délai (avec du délai elle arriverait après lui).
 
 Banc : 352 réussis, les 20 échecs connus, aucun nouveau. Pas de test dédié à la Ferps (elle dépend du vrai jeu) : à vérifier en jeu, les lignes « Ferps en match : RÉUSSIE / RATÉE » du journal le diront.
+
+## v435
+
+La Ferps tech, reprise de zéro. Ce qu'elle est (wikis de la communauté, et ta remarque « s'il touche avec le nair, ça ne marche pas ») : RAR, double saut retardé, nair qui ANNULE le double saut (Kazuya garde peu de sa montée et retombe vite), pour se poser vite sur une plateforme et tech chase l'adversaire qu'un EWGF (ou un lancer bas) y envoie. Le nair n'a pas à le toucher : touché, il est éjecté loin de la plateforme.
+
+Mesuré sur les 21 Ferps lancées dans les traces 241, 283, 285, 287, 288 (outil local `ferps2.py`) et sur tes démos :
+
+- La v367 visait un spike : Kazuya dérivait jusqu'à 9,5 au-delà de lui, et le nair attendait qu'il entre dans sa hitbox. Résultat : 7 Ferps sur 13 retombées au SOL (Kazuya passé au-delà du bord de la plateforme), 6 nairs qui l'ont touché (éjecté).
+- Le bot se posait à +74..+87 frames du contact, tes démos réussies à +69..+74 : il attendait 6 frames de plus sa DI avant le RAR, et prolongeait son dash tant qu'il était figé.
+- Une fois posé, rien ne suivait : sur 6 techs ratés (il reste 25 frames à terre avant de se relever, mesuré 7 fois sur 7), Kazuya restait au neutre : son animation d'atterrissage du nair le comptait « pas libre » alors que le jeu le disait libre ; puis un side B partait dans son roll de relevé encore intangible (la fin de l'intangibilité n'était comptée que sur place).
+
+Corrigé :
+
+- La place visée est SUR la plateforme, à 10 de là où il se pose, du côté d'où Kazuya arrive (dans la plateforme, à 3 du bord). Le RAR tourne Kazuya dos à lui : son nair, qui frappe devant (206 touches d'aerial relevées : toutes avec l'adversaire devant), ne peut pas l'atteindre tant que Kazuya ne l'a pas dépassé. Le nair part au temps de ta démo ; la sécurité qui le retarde s'il le toucherait ne compte plus que l'adversaire devant Kazuya.
+- Le stick de dérive n'est jamais penché sur l'appui du nair (penché, ce serait un fair ou un bair).
+- Fastfall jusqu'à la plateforme dès que Kazuya redescend au-dessus d'elle (avant : seulement si le nair avait touché).
+- Décidée pendant sa paralysie sur ses trois DI (toutes le posent sur la plateforme) : plus d'attente de sa DI ni de dash prolongé tant qu'il est figé ; le RAR part au temps de ta démo (la vérification sur sa vraie trajectoire reste, avant le double saut).
+- Après la pose : Kazuya est libre dès que le jeu le dit. Sur un tech raté, le coup doit toucher AVANT son relevé (25 frames, délai des inputs compris) : DGF s'il y arrive, sinon crouch jab ou dftilt (les coups qui touchent un adversaire à terre). Sur un roll ou un relevé, la fin de son intangibilité est comptée aussi pour les rolls.
+
+Banc : 354 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : la place visée sur la plateforme, la fenêtre du tech raté). Le mouvement lui-même dépend du vrai jeu : à vérifier en jeu (journal : « Ferps : je vise x… », « Ferps en match : RÉUSSIE / RATÉE »).

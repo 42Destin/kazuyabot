@@ -5825,3 +5825,45 @@ mod v433 {
         assert!(play::hd_reach(60) < 45.0);
     }
 }
+
+mod v435 {
+
+    use crate::brain::kz::{KzBrain, play};
+    use crate::brain::{phases::*, stage::Stage, matchup::Matchup, situation::Stance, physics::Body};
+    use crate::game_state::{Frame, FighterSnapshot};
+    use smash::lib::lua_const::*;
+    fn terry() -> Body { Body { weight: 108.0, gravity: 0.1, fall_speed: 1.6, rage: 1.0, can_tech_footstool: true, weak_hit_armor: false, escape: 3 } }
+    fn stage() -> Stage {
+        let mut st = Stage::new(1);
+        st.edge_left = -80.0; st.edge_right = 80.0; st.n_platforms = 1;
+        st.platforms[0].y = 26.0; st.platforms[0].x0 = -24.0; st.platforms[0].x1 = 24.0;
+        st
+    }
+    fn spot(ox: f32, travel: f32) -> Option<f32> {
+        let st = stage();
+        let mu = Matchup { name: "Terry".into(), threat_range: 22.0, ..Default::default() };
+        let kz = KzBrain::new();
+        let me = FighterSnapshot { pos_x: ox - travel * 20.0, pos_y: 10.0, grounded: false, valid: true, facing: -travel, can_act: true, shield_hp: 50.0, status: *FIGHTER_STATUS_KIND_JUMP_AERIAL, ..Default::default() };
+        let o = FighterSnapshot { pos_x: ox, pos_y: 26.0, grounded: true, valid: true, facing: 1.0, shield_hp: 50.0, status: *FIGHTER_STATUS_KIND_PASSIVE, ..Default::default() };
+        let f = Frame { me, opponent: o, frame_count: 1000 };
+        let c = Ctx { stance: Stance::default(), f: &f, now: &f, mu: &mu, stage: &st, body: terry(), opp_airdodge_used: false, parried: false, opp_moves: crate::brain::movedb::moves_of("terry") };
+        play::ferps_spot(&c, &kz, travel).map(|x| x.0)
+    }
+
+    #[test] fn kazuya_aims_a_spot_on_the_platform_short_of_him() {
+        let x = spot(10.0, 1.0).expect("lui sur la plateforme");
+        assert!((x - 0.0).abs() < 0.01, "10 avant lui : {x}");
+        let x = spot(-20.0, 1.0).unwrap();
+        assert!((-21.0..=-20.9).contains(&x), "près du bord : dans la plateforme ({x})");
+        let x = spot(22.0, -1.0).unwrap();
+        assert!((20.9..=21.0).contains(&x), "de l'autre côté : dans la plateforme ({x})");
+        for ox in [-24.0f32, -10.0, 0.0, 15.0, 24.0] { for t in [1.0f32, -1.0] {
+            let x = spot(ox, t).unwrap();
+            assert!(x >= -21.0 && x <= 21.0, "lui x{ox}, sens {t} : x{x} hors de la plateforme");
+        } }
+    }
+
+    #[test] fn the_missed_tech_window_is_measured() {
+        assert_eq!(play::DOWN_GETUP, 25.0);
+    }
+}

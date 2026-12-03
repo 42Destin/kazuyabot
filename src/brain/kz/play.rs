@@ -3848,7 +3848,9 @@ pub fn para_followup_only(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan, only: Opti
         if let Some((lx, _)) = target {
             let side = (lx - me.pos_x).signum();
             let fwd = if side != 0.0 { side } else { me.facing };
-            if let Some((p, j)) = ferps_demo_plan(c, kz.last_hit_at, fwd) {
+            let early = ewgf_ferps_decision(c, kz).map_or(false, |d| d.0);
+            if let Some((p, j)) = ferps_demo_plan_at(c, kz.last_hit_at, fwd, early) {
+                kz.ferps_early = early;
                 if let Some(pw) = kz.para_watch.as_mut() { pw.planned = true; }
                 crate::log!("[kazuyabot] f{} Ferps tech (TA démo : RAR, double saut {} f après le décollage, nair) : l'EWGF l'envoie sur la plateforme", frame, j);
                 kz.last_reason = Some("ferps tech");
@@ -3914,7 +3916,9 @@ pub fn para_followup_only(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan, only: Opti
 
             let fwd = if side != 0.0 { side } else { me.facing };
             if kz.last_hit_mv == Some(K::Ewgf) {
-                if let Some((p, j)) = ferps_demo_plan(c, kz.last_hit_at, fwd) {
+                let early = ewgf_ferps_decision(c, kz).map_or(false, |d| d.0);
+                if let Some((p, j)) = ferps_demo_plan_at(c, kz.last_hit_at, fwd, early) {
+                    kz.ferps_early = early;
                     if let Some(pw) = kz.para_watch.as_mut() { pw.planned = true; }
                     crate::log!("[kazuyabot] f{} Ferps tech (TA démo : RAR, double saut {} f après le décollage, nair) : l'EWGF l'envoie sur la plateforme", frame, j);
                     kz.last_reason = Some("ferps tech");
@@ -5546,11 +5550,36 @@ fn read_cands(c: &Ctx, kz: &KzBrain, only: &[K], stuck: u32, max_wait: u32) -> V
     out
 }
 
+pub const FERPS_SHORT: f32 = 10.0;
+pub fn ferps_spot(c: &Ctx, kz: &KzBrain, travel: f32) -> Option<(f32, &'static str)> {
+    let o = &c.now.opponent;
+    let w = c.world();
+    let plats: Vec<(f32, f32, f32)> = w.plats[..w.n_plats.min(4)].iter().copied().filter(|p| p.0 > 3.0).collect();
+    if plats.is_empty() { return None; }
+    let on_plat = |x: f32, y: f32| plats.iter().copied().find(|p| (y - p.0).abs() < 3.0 && x >= p.1 - 2.0 && x <= p.2 + 2.0);
+    let (lx, plat, why) = if o.grounded {
+        let p = on_plat(o.pos_x, o.pos_y)?;
+        (o.pos_x, p, "il est posé")
+    } else {
+        let (on, x, py, _) = ferps_cross(c, kz, &combo_state(c, kz), &w, &plats);
+        if !on { return None; }
+        let corr = kz.ferps_xerr.iter().find(|r| r.0 == c.stage.id && r.2 >= 3).map_or(0.0, |r| r.1.clamp(-8.0, 8.0));
+        let xc = x + corr;
+        let p = plats.iter().copied().find(|p| (p.0 - py).abs() < 1.0 && xc >= p.1 - 4.0 && xc <= p.2 + 4.0)?;
+        (xc, p, "là où il se pose")
+    };
+    let (_, x0, x1) = plat;
+    if x1 - x0 < 8.0 { return Some(((x0 + x1) / 2.0, why)); }
+    Some(((lx - travel * FERPS_SHORT).clamp(x0 + 3.0, x1 - 3.0), why))
+}
+
 pub const FERPS_PAST: f32 = 9.5;
 
 pub fn ferps_dash_frames(gap: f32) -> u32 { (((gap + FERPS_PAST - 13.0) / 1.2).round() as i32).clamp(1, 6) as u32 }
 
-pub fn ferps_demo_plan(c: &Ctx, contact: u64, fwd: f32) -> Option<(Plan, u32)> {
+pub fn ferps_demo_plan(c: &Ctx, contact: u64, fwd: f32) -> Option<(Plan, u32)> { ferps_demo_plan_at(c, contact, fwd, false) }
+
+pub fn ferps_demo_plan_at(c: &Ctx, contact: u64, fwd: f32, early: bool) -> Option<(Plan, u32)> {
     let (me, o) = (&c.now.me, &c.now.opponent);
     if !me.grounded { return None; }
     let w = c.world();
@@ -5609,7 +5638,8 @@ pub fn ferps_demo_plan(c: &Ctx, contact: u64, fwd: f32) -> Option<(Plan, u32)> {
     let _ = held;
 
     let lx = (crate::input::LAT_NOW.load(std::sync::atomic::Ordering::Relaxed).max(1) - 1).min(6);
-    let shift = rel.saturating_sub(27).max(6u32.saturating_sub(lx));
+    let wait_di = if early { 0 } else { 6u32.saturating_sub(lx) };
+    let shift = rel.saturating_sub(27).max(wait_di);
     if shift > 8 { return None; }
 
     let mut steps = Vec::new();
@@ -5657,11 +5687,14 @@ pub fn ferps_di_check(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> bool {
 
     if let Some(ct) = kz.ferps_land {
         let me = &c.now.me;
-        if !me.grounded && !kz.ferps_ff && !kz.dgf_buffer && kz.nair_hit_at > ct && frame > kz.nair_hit_at + 1 && me.speed_y < 0.3 {
+
+        let over_plat = c.world().plats[..c.world().n_plats.min(4)].iter().any(|p| me.pos_y > p.0 + 0.5 && me.pos_y - p.0 < 14.0 && me.pos_x >= p.1 + 1.0 && me.pos_x <= p.2 - 1.0);
+        let nair_hit = kz.nair_hit_at > ct && frame > kz.nair_hit_at + 1;
+        if !me.grounded && !kz.ferps_ff && !kz.dgf_buffer && (nair_hit || over_plat) && me.speed_y < 0.3 {
             if let Plan::Running { steps, index, .. } = &*plan {
                 if !steps.iter().skip(*index).any(|st| matches!(st, Step::Hold(_, b) if b.attack)) {
                     kz.ferps_ff = true;
-                    crate::log!("[kazuyabot] f{} Ferps : le nair a touché : fastfall jusqu'à la plateforme (EWGF bufferisé à l'atterrissage)", frame);
+                    crate::log!("[kazuyabot] f{} Ferps : {} : fastfall jusqu'à la plateforme", frame, if nair_hit { "le nair l'a touché" } else { "je redescends au-dessus de la plateforme" });
                     *plan = Plan::seq(vec![Step::Hold(2, BotInput::neutral()), Step::Hold(40, BotInput::stick(0.0, -1.0))], me.facing, true);
                 }
             }
@@ -5670,72 +5703,30 @@ pub fn ferps_di_check(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> bool {
 
     if kz.ferps_land.is_none() || c.now.me.grounded { kz.ferps_nair_wait = 0; }
 
-    let mut aimed = false;
-    if kz.ferps_land.is_some() && !c.now.me.grounded && kz.ferps_nair_wait < 16 {
-        if let Plan::Running { steps, index, left, facing: pf, .. } = &mut *plan {
+    let aimed = false;
+    if kz.ferps_land.is_some() && !c.now.me.grounded {
+        if let Plan::Running { steps, index, facing: pf, .. } = &mut *plan {
             let i = *index;
             let nair_at = (i..steps.len()).find(|&k| matches!(&steps[k], Step::Hold(_, b) if b.attack));
-            if let Some(k) = nair_at.filter(|&k| k > i) {
+            if let Some(k) = nair_at.filter(|&k| k >= i) {
                 let (me, o) = (&c.now.me, &c.now.opponent);
-                let until: u32 = *left + (i + 1..k).map(|q| phases::step_len(&steps[q])).sum::<u32>();
-                let jump_ahead = (i..k).any(|q| matches!(&steps[q], Step::Hold(_, b) if b.jump));
                 let w = c.world();
-                let floor_o = w.plats[..w.n_plats.min(4)].iter().map(|p| p.0).filter(|&py| py <= o.pos_y + 0.5).fold(0.0f32, f32::max);
-                let lat = kz.lat_extra() as f32;
+                let travel = if *pf < 0.0 { -1.0 } else { 1.0 };
+                if let Some((tx, why)) = ferps_spot(c, kz, travel) {
 
-                let opp_at = |t: f32| -> (f32, f32, bool) {
-                    if o.grounded { return (o.pos_x, o.pos_y, true); }
-                    let tf = if o.speed_y > -1.7 { ((o.speed_y + 1.7) / 0.05).max(0.0) } else { 0.0 };
-                    let y = if t <= tf { o.pos_y + o.speed_y * t - 0.025 * t * t } else { o.pos_y + o.speed_y * tf - 0.025 * tf * tf - 1.7 * (t - tf) };
-                    (o.pos_x + o.speed_x * t, y.max(floor_o), y <= floor_o + 0.5)
-                };
+                    let until: u32 = (i..k).map(|q| phases::step_len(&steps[q])).sum::<u32>();
+                    let t_land = until as f32 + 20.0;
+                    let err = tx - (me.pos_x + me.speed_x * t_land);
+                    let want = if err.abs() < 1.5 { 0.0 } else { (err / 4.0).clamp(-1.0, 1.0) };
+                    let rel = want * travel;
+                    let sx = BotInput::stick(rel, 0.0).stick_x;
 
-                let dj_wait = if me.status == *FIGHTER_STATUS_KIND_JUMP_AERIAL && me.speed_y < 0.8 { (4.0 - me.motion_frame).clamp(0.0, 4.0) } else { 0.0 };
-                let me_y = |t: f32| -> f32 {
-                    if dj_wait > 0.0 {
-                        if t <= dj_wait { me.pos_y + 0.08 * t } else { let u = t - dj_wait; me.pos_y + 0.08 * dj_wait + 2.13 * u - 0.054 * u * u }
-                    } else { me.pos_y + me.speed_y * t - 0.054 * t * t }
-                };
-
-                let t_c = until as f32 + 8.0 + lat;
-                let ox_c = if t_c > 10.0 && !o.grounded && !o.frozen {
-                    let (path, _) = crate::brain::planner::opp_path(&combo_state(c, kz), &w);
-                    if path.is_empty() { opp_at(t_c).0 } else { path[(t_c as usize).min(path.len() - 1)].0 }
-                } else { opp_at(t_c).0 };
-                let mut tx = ox_c - me.facing * FERPS_PAST;
-                if let Some(&(_, x0, x1)) = w.plats[..w.n_plats.min(4)].iter().filter(|p| p.0 > 3.0 && p.0 < me.pos_y + 45.0)
-                    .min_by(|a, b| { let da = (tx.clamp(a.1, a.2) - tx).abs(); let db = (tx.clamp(b.1, b.2) - tx).abs(); da.partial_cmp(&db).unwrap_or(std::cmp::Ordering::Equal) }) {
-                    if x1 - x0 > 6.0 { tx = tx.clamp(x0 + 2.0, x1 - 2.0); }
-                }
-                let err = tx - (me.pos_x + me.speed_x * t_c);
-                let want = if err.abs() < 1.0 { 0.0 } else { (err / 3.0).clamp(-1.0, 1.0) };
-                let rel = want * if *pf < 0.0 { -1.0 } else { 1.0 };
-                if let Step::Hold(_, b) = &mut steps[i] { let sx = BotInput::stick(rel, 0.0).stick_x; b.stick_x = sx; }
-                for q in i + 1..k { if let Step::Hold(_, b) = &mut steps[q] { let sx = BotInput::stick(rel, 0.0).stick_x; b.stick_x = sx; } }
-
-                if !jump_ahead && until <= 1 {
-                    let rel_at = |wait: f32| -> (f32, f32, bool) {
-                        let t = wait + 8.0 + lat;
-                        let (ox, oy, landed) = opp_at(t);
-                        ((ox - (me.pos_x + me.speed_x * t)) * me.facing, oy - me_y(t), landed)
-                    };
-                    let good = |wait: f32| { let (f, u, landed) = rel_at(wait); !landed && (7.0..=12.5).contains(&f) && (-3.0..=8.5).contains(&u) };
-                    let (f0, u0, landed0) = rel_at(0.0);
-                    if good(0.0) {
-                        aimed = true;
-                        if good(1.0) && u0 > 6.0 {
-                            *left += 1; kz.ferps_nair_wait += 1;
-                        } else {
-                            crate::log!("[kazuyabot] f{} Ferps : nair VISÉ : dans 8 f il sera {:+.1} devant / {:+.1} au-dessus (zone du spike : 7 à 12.5 devant, -3 à +8.5), {} frame(s) d'attente", frame, f0, u0, kz.ferps_nair_wait);
-                            kz.ferps_nair_wait = 16;
-                        }
-                    } else if !landed0 && u0 > 8.5 && (1..=10).any(|x| good(x as f32)) {
-                        aimed = true;
-                        *left += 1; kz.ferps_nair_wait += 1;
-                        if kz.ferps_nair_wait == 1 { crate::log!("[kazuyabot] f{} Ferps : nair retardé : dans 8 f il serait encore {:+.1} au-dessus ({:+.1} devant) : j'attends qu'il descende dans la zone du spike", frame, u0, f0); }
-                    } else if kz.ferps_nair_wait == 0 {
-                        crate::log!("[kazuyabot] f{} Ferps : nair NON visé : dans 8 f il serait {:+.1} devant / {:+.1} au-dessus{} : hors de la zone du spike, nair de ta démo", frame, f0, u0, if landed0 { " (déjà posé)" } else { "" });
+                    for q in i..steps.len() { if let Step::Hold(_, b) = &mut steps[q] { if !b.attack { b.stick_x = sx; } } }
+                    if kz.ferps_aim_logged != kz.last_hit_at {
+                        kz.ferps_aim_logged = kz.last_hit_at;
+                        crate::log!("[kazuyabot] f{} Ferps : je vise x{:.0} sur la plateforme ({}) ; lui à x{:.0} ; nair au temps de ta démo, pas sur lui", c.now.frame_count, tx, why, o.pos_x);
                     }
+                    let _ = &w;
                 }
             }
         }
@@ -5756,7 +5747,9 @@ pub fn ferps_di_check(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> bool {
                     let oy = if o.grounded { o.pos_y } else { oy.max(c.world().plats[..c.world().n_plats.min(4)].iter().map(|p| p.0).filter(|&py| py <= o.pos_y + 0.5).fold(f32::MIN, f32::max)) };
                     let ox = o.pos_x + if o.grounded { 0.0 } else { o.speed_x * t };
                     let dy = oy - my;
-                    (ox - mx).abs() < 17.0 && dy > -13.5 && dy < 12.0
+
+                    let front = (ox - mx) * me.facing;
+                    front > -1.0 && front < 17.0 && dy > -12.0 && dy < 18.0
                 });
                 if touch {
                     *left += 1;
@@ -5801,7 +5794,9 @@ pub fn ferps_di_check(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> bool {
                     let w = c.world();
                     let (path, _) = crate::brain::planner::opp_path(&combo_state(c, kz), &w);
                     let ox_c = if path.is_empty() { o.pos_x } else { path[26.min(path.len() - 1)].0 };
-                    let remaining = (ox_c + fwd * FERPS_PAST - me.pos_x) * fwd;
+
+                    let spot = ferps_spot(c, kz, fwd).map_or(ox_c - fwd * FERPS_SHORT, |x| x.0);
+                    let remaining = (spot - me.pos_x) * fwd;
                     if remaining > 20.0 {
                         *left += 1;
                         kz.ferps_hold = kz.ferps_hold.saturating_add(1);
@@ -5823,7 +5818,8 @@ pub fn ferps_di_check(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> bool {
         let before_rar = c.now.me.grounded && *left <= 1 && i + 1 < steps.len()
             && matches!(&steps[i], Step::Hold(_, b) if !b.jump)
             && matches!(&steps[i + 1], Step::Hold(_, b) if b.jump);
-        if unknown && before_rar {
+
+        if unknown && before_rar && !kz.ferps_early {
             if rel <= 46 { *left += 1; kz.ferps_hold = kz.ferps_hold.saturating_add(1); return false; }
             give_up = Some(rel);
         }
@@ -5917,6 +5913,8 @@ fn roll_end_x(c: &Ctx, kz: &KzBrain) -> Option<f32> {
 }
 
 const COVER_MV: [K; 4] = [K::Dgf, K::DevilFist, K::CrouchJab, K::Utilt1];
+
+pub const DOWN_GETUP: f32 = 25.0;
 const COVER_PRIOR: [(f32, f32); 4] = [(3.0, 4.0), (2.0, 4.0), (2.0, 5.0), (2.0, 5.0)];
 fn cover_pick(kz: &KzBrain, kind: u8, pct: f32, dist: f32) -> usize {
     let bk = (pct / 20.0).clamp(0.0, 7.0) as u8;
@@ -5968,7 +5966,10 @@ pub(crate) fn tech_cover(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<B
                 *FIGHTER_STATUS_KIND_DOWN_STAND_FB, *FIGHTER_STATUS_KIND_DOWN_STAND_ATTACK].contains(&o.status);
     if !tech && !lying { return None; }
     let landing = [*FIGHTER_STATUS_KIND_LANDING, *FIGHTER_STATUS_KIND_LANDING_LIGHT, *FIGHTER_STATUS_KIND_LANDING_ATTACK_AIR].contains(&me.status);
-    let free = busy(me) == 0 && !landing;
+
+    let free = busy(me) == 0 && (!landing || me.can_act);
+
+    let down_left = if lying { o.lag_left.min((DOWN_GETUP - o.motion_frame).max(1.0) as u32) } else { o.lag_left };
     let end_x = roll_end_x(c, kz).unwrap_or(o.pos_x);
     let frame = c.now.frame_count;
 
@@ -5976,7 +5977,7 @@ pub(crate) fn tech_cover(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<B
     let cj_rate = kz.sits.rate_now("crouch jab").unwrap_or(0.5);
     let wait_rate = kz.sits.rate_now("tech raté : j'attends son relevé").unwrap_or(0.5);
     let do_cj = if (cj_rate - wait_rate).abs() > 0.2 { cj_rate > wait_rate } else { coin };
-    if lying && !o.invuln && free && (o.pos_x - me.pos_x).abs() <= 10.0 && !do_cj && kz.jab_reset.map_or(true, |f| frame > f + 120) {
+    if lying && !o.invuln && free && (o.pos_x - me.pos_x).abs() <= 10.0 && !do_cj && me.pos_y <= 8.0 && down_left > 16 && kz.jab_reset.map_or(true, |f| frame > f + 120) {
         if kz.last_reason != Some("tech raté : j'attends son relevé") {
             kz.last_reason = Some("tech raté : j'attends son relevé");
             kz.sits.note("tech raté : j'attends son relevé");
@@ -5984,16 +5985,20 @@ pub(crate) fn tech_cover(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<B
         }
     }
 
-    if lying && !o.invuln && busy(me) <= 4 && (o.pos_x - me.pos_x).abs() <= 17.0 {
-        if let Some(i) = try_now(c, kz, plan, &[K::Dgf], o.lag_left.max(4), 6, "tech raté : DGF instant") {
+    if lying && !o.invuln && (free || busy(me) <= 4) && (o.pos_x - me.pos_x).abs() <= 17.0 {
+        let lx = kz.lat_extra();
+        let in_time = |x: &KCand| x.hit_frame + lx + 2 <= down_left;
+        if let Some(cand) = read_cand(c, kz, &[K::Dgf], down_left.max(2), 6).filter(|x| in_time(x)) {
+            let i = launch(c, kz, plan, &cand, "tech raté : DGF instant", Some(down_left));
             kz.macro_next = Some((K::Dgf, K::DBtilt, frame));
             return Some(i);
         }
-    }
-    if lying && !o.invuln && free && (o.pos_x - me.pos_x).abs() <= 10.0 && do_cj {
-        if let Some(i) = try_now(c, kz, plan, &[K::CrouchJab], o.lag_left.max(4), 3, "tech raté : crouch jab (puis EWGF instant)") {
-            kz.jab_reset = Some(frame);
-            return Some(i);
+        if free && (do_cj || me.pos_y > 8.0 || down_left <= 16) {
+            if let Some(cand) = read_cand(c, kz, &[K::CrouchJab, K::DFtilt1], down_left.max(2), 3).filter(|x| in_time(x)) {
+                let why = format!("tech raté : {} avant son relevé (il se relève dans {} f), puis EWGF", data::get(cand.mv).name, down_left);
+                kz.jab_reset = Some(frame);
+                return Some(launch(c, kz, plan, &cand, &why, Some(down_left)));
+            }
         }
     }
     if lying { return if me.pos_y > 8.0 { Some(n()) } else { None }; }
@@ -6015,10 +6020,11 @@ pub(crate) fn tech_cover(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<B
             let df = data::get(cmv);
 
             let land_left = if landing { busy(me).min(8) } else { busy(me) };
-            let getup_start = [*FIGHTER_STATUS_KIND_DOWN_STAND, *FIGHTER_STATUS_KIND_PASSIVE].contains(&o.status) && o.motion_frame < 4.0;
-            let inv_left = if (o.invuln || getup_start) && in_place {
-                kz.invuln_end.iter().find(|x| x.0 == o.motion).map_or((if o.status == *FIGHTER_STATUS_KIND_PASSIVE { 20.0 } else { 26.0 } - o.motion_frame).max(0.0),
-                    |&(_, e)| (e - o.motion_frame).max(0.0)).ceil() as u32
+            let getup_start = [*FIGHTER_STATUS_KIND_DOWN_STAND, *FIGHTER_STATUS_KIND_PASSIVE, *FIGHTER_STATUS_KIND_DOWN_STAND_FB, *FIGHTER_STATUS_KIND_PASSIVE_FB].contains(&o.status) && o.motion_frame < 4.0;
+
+            let inv_left = if o.invuln || getup_start {
+                kz.invuln_end.iter().find(|x| x.0 == o.motion).map(|&(_, e)| e)
+                    .or(invuln_end_default(o.status)).map_or(0, |e| (e - o.motion_frame).max(0.0).ceil() as u32)
             } else { 0 };
             let hit_at = lead + df.startup.saturating_sub(1);
 

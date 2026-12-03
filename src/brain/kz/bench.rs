@@ -1576,7 +1576,7 @@ impl Bench {
                 if let Some((p, j)) = play::ferps_demo_plan(c, kz.last_hit_at, self.fwd) {
                     crate::log!("[kazuyabot] f{} banc : Ferps tech de ta démo : RAR, double saut {} f après le décollage, nair 3 f après", frame, j);
                     self.plan = p;
-                    kz.ferps_run = Some((kz.last_hit_at, j)); kz.ferps_hold = 0;
+                    kz.ferps_run = Some((kz.last_hit_at, j)); kz.ferps_hold = 0; kz.ferps_early = false;
                     kz.ferps_land = Some(kz.last_hit_at);
                     self.mark(1, rel, o.percent);
                     return phases::run_plan(&mut self.plan, c.f).unwrap_or_default();
