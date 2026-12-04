@@ -5649,3 +5649,29 @@ Ce ne sont que des points de départ : dans la partie, le tirage appris suit ce 
 Mesuré aussi et laissé tel quel : les retours qui commencent par le double saut sont retouchés 8 fois sur 20, mais ce sont tous des retours de très loin (x 100 à 209, sous le niveau du sol) où le double saut est obligatoire : c'est l'edgeguard au rebord, pas un mauvais choix.
 
 Banc : 358 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : les bases suivent le type de perso, la danse peut sortir contre tous, l'apprentissage repasse devant les bases ; le nair de sortie sur les trois cas réels des traces 286 et 287).
+
+## v439
+
+Le bot lit ce que l'adversaire PRÉPARE dans le neutral, et apprend contre chaque intention.
+
+D'où ça vient. Relecture d'échanges d'un joueur pro au Kazuya contre Terry, non plus en comptant les ouvertures mais en se demandant, avant chaque touche, ce que chacun cherchait à provoquer ; même lecture sur des parties contre le bot. Presque chaque action de Terry attend une réponse de Kazuya qu'il a déjà prévu de punir :
+- Power Wave puis course (ou saut) derrière : il attend que Kazuya saute (il le cueille) ou se fige en bouclier (il arrive sur lui sans risque). Quand Kazuya saute, échange perdu ou nul ; quand il reste au sol en bouclier, l'aerial de Terry arrive sur un bouclier et Terry se pose devant lui : prise (Gates of Hell).
+- Immobile ou accroupi à sa distance : il attend que Kazuya bouge dans sa portée pour taper le mouvement (crouch dash au contact, recul vers le bord : Burn Knuckle).
+- Bouclier levé sans être frappé : il invite Kazuya à taper dedans ; deux coups sur ce bouclier, deux punitions hors bouclier.
+- Sous pression ou après un combo, il sort par les airs : il devra se poser ; un pas de côté au moment de son aerial, et la pose se punit.
+- Il vient sur un Kazuya qui retombe pour taper son atterrissage : trop près, c'est lui qui se fait prendre à la pose.
+- Kazuya au bord à haut pourcentage : il vient finir ; un bouclier tenu se fait attraper ; un petit recul AU MOMENT où il s'engage le fait rater (reculer AVANT lui donne une cible).
+Kazuya gagne l'échange quand il ne donne pas la réponse attendue ; ce refus ne rapporte rien tout seul, il oblige Terry à son plan B, un engagement, et c'est cet engagement qui se punit. Même chose contre le bot : une partie de l'utilisateur montre Terry qui sort d'une prise en sautant, monte sur une plateforme, voit Kazuya le suivre pour punir son atterrissage, et redescend en Burn Knuckle sur lui.
+
+Ce que le bot savait déjà lire : les habitudes par situation (rebord, tech, atterrissage, réponse à l'approche...), un « mode » lent (offensif, défensif, bait) et s'il fait semblant de venir. Ce qui manquait : son intention du moment, au moment où Kazuya choisit comment approcher. L'apprentissage de l'approche (v437) rangeait chaque façon d'approcher sous la situation du DÉBUT de la phase de neutral (souvent juste après un reset) et la jugeait sur qui touche le premier, parfois des secondes et plusieurs décisions plus tard.
+
+Maintenant :
+- **Son intention est lue sur son dernier quart de seconde de mouvement**, comme un joueur la lit : il vient, il recule, il danse (allers-retours), il attend (immobile, à sa distance), il saute vers moi, il saute ailleurs, il attend au bouclier. Elle doit tenir quelques frames pour changer.
+- **Chaque façon d'approcher est jugée sur ce qui la suit** (le premier coup qui tombe dans les 100 frames : réussie si Kazuya touche, ratée s'il est touché, rien sinon ; un nouveau choix remplace le précédent) et rangée sous « distance / ce qu'il faisait au moment du choix ». Le tirage apprend donc, contre ce joueur, ce qui marche quand il vient, quand il attend, quand il danse...
+- **Les bases partent de cette lecture** (multipliées aux bases par type de perso de la v438, puis corrigées par l'apprentissage) : quand il vient, ne pas courir dans son coup (moins de CDC, plus de danse et de recul) ; quand il saute vers Kazuya, rester au sol et jamais de fair dans son aerial ; quand il attend au bouclier, pas d'aerial dessus ; quand il recule, prendre le terrain au sol. Le coin garde ses bases ; le CDC et la danse gardent toujours une chance.
+
+Le journal le dit à chaque choix : « approche : replacement en dansant (il vient ; base : Terry ; appris dans « décision neutral mi-distance / il vient » : CDC enchaînés 0/3, replacement en dansant 2/2...) », et en fin de partie : « APPROCHES DE LA PARTIE, PAR CE QU'IL FAISAIT AU MOMENT DU CHOIX ». Les résultats d'approche rangés à l'ancienne restent dans le fichier appris mais ne servent plus à ce choix. Contre le CPU, rangé à part.
+
+Pas encore fait (vu dans la même relecture) : au rebord, le bot attend en bouclier près du bord pendant que l'adversaire est pendu ; le lâcher de rebord + aerial tombe dans le relâchement du bouclier (session 283).
+
+Banc : 362 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : chaque intention lue sur un mouvement simulé, une volte-face n'est pas une danse ; une décision jugée par le coup qui suit, rien hors de la fenêtre, le dernier choix seulement ; les bases selon l'intention ; un CDC puni quand il attend ne touche pas le choix quand il vient).

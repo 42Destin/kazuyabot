@@ -5999,3 +5999,128 @@ mod v438 {
         assert!(play::nair_exit_prior(0.0, 30.0) > 0.0);
     }
 }
+
+mod v439 {
+
+    use crate::brain::kz::play;
+    use crate::brain::kz::sits::{SitLearn, DECIDE_WINDOW};
+    use crate::brain::opponent_model::{intent_label, Intent, OpponentModel};
+    use crate::brain::rng::Rng;
+    use crate::brain::stage::Stage;
+    use crate::game_state::{FighterSnapshot, Frame};
+    use smash::lib::lua_const::*;
+    const O: [&str; 4] = ["approche : CDC enchaînés", "approche : fair en atterrissage", "approche : replacement en dansant", "approche : dash arrière"];
+    fn fr(opp: FighterSnapshot) -> Frame {
+        let me = FighterSnapshot { pos_x: 0.0, grounded: true, valid: true, status: *FIGHTER_STATUS_KIND_WAIT, ..Default::default() };
+        Frame { me, opponent: opp, ..Default::default() }
+    }
+
+    fn him(vx: f32, grounded: bool, shield: bool) -> FighterSnapshot {
+        let status = if shield { *FIGHTER_STATUS_KIND_GUARD } else if !grounded { *FIGHTER_STATUS_KIND_JUMP } else if vx.abs() > 0.3 { *FIGHTER_STATUS_KIND_DASH } else { *FIGHTER_STATUS_KIND_WAIT };
+        FighterSnapshot { pos_x: 30.0, pos_y: if grounded { 0.0 } else { 15.0 }, speed_x: vx, grounded, in_shield: shield, valid: true, status, ..Default::default() }
+    }
+    fn read(seq: &[(f32, bool, bool)], n: usize) -> Intent {
+        let st = Stage::new(1);
+        let mut m = OpponentModel::new();
+        for i in 0..n { let (vx, g, s) = seq[i % seq.len()]; m.observe(&fr(him(vx, g, s)), &st, 1.5); }
+        m.intent
+    }
+    #[test] fn his_intention_is_read_from_his_movement() {
+        assert_eq!(read(&[(-1.2, true, false)], 40), Intent::Comes);
+        assert_eq!(read(&[(1.2, true, false)], 40), Intent::Retreats);
+        assert_eq!(read(&[(0.0, true, false)], 40), Intent::Waits);
+        assert_eq!(read(&[(0.0, true, true)], 40), Intent::ShieldWaits);
+        assert_eq!(read(&[(-1.0, false, false)], 40), Intent::JumpsIn);
+        assert_eq!(read(&[(1.0, false, false)], 40), Intent::Airborne);
+
+        let mut dance = vec![(-1.8, true, false); 8];
+        dance.extend(vec![(1.8, true, false); 8]);
+        assert_eq!(read(&dance, 64), Intent::Dances);
+
+        let mut once = vec![(-1.5, true, false); 30];
+        once.extend(vec![(1.5, true, false); 30]);
+        let st = Stage::new(1);
+        let mut m = OpponentModel::new();
+        for (vx, g, s) in once.iter() { m.observe(&fr(him(*vx, *g, *s)), &st, 1.5); }
+        assert_eq!(m.intent, Intent::Retreats, "{}", intent_label(m.intent));
+
+        let mut m = OpponentModel::new();
+        for _ in 0..40 { m.observe(&fr(him(-1.2, true, false)), &st, 1.5); }
+        m.observe(&fr(him(0.0, true, true)), &st, 1.5);
+        assert_eq!(m.intent, Intent::Comes);
+    }
+    fn tick(s: &mut SitLearn, we_hit: bool, got_hit: bool, frame: u64) { s.tick(None, we_hit, got_hit, false, false, false, false, frame); }
+    #[test] fn each_approach_is_judged_on_what_follows_under_his_intention() {
+        let m = play::approach_micro(35.0, Intent::Comes, false);
+        assert_eq!(m, "décision neutral mi-distance / il vient");
+        let mut s = SitLearn::default();
+
+        s.decide(&m, O[0], 100);
+        for f in 101..130 { tick(&mut s, false, false, f); }
+        tick(&mut s, false, true, 130);
+        tick(&mut s, false, false, 131);
+        assert_eq!(s.seen_at(&m, O[0]), (0, 1, 0, 1));
+
+        s.decide(&m, O[2], 200);
+        tick(&mut s, true, false, 240);
+        assert_eq!(s.seen_at(&m, O[2]), (1, 1, 1, 1));
+
+        s.decide(&m, O[3], 300);
+        for f in 301..=(301 + DECIDE_WINDOW) { tick(&mut s, false, false, f); }
+        tick(&mut s, true, false, 302 + DECIDE_WINDOW);
+        assert_eq!(s.seen_at(&m, O[3]), (0, 0, 0, 0));
+
+        s.decide(&m, O[0], 600);
+        s.decide(&m, O[2], 650);
+        tick(&mut s, true, false, 660);
+        assert_eq!(s.seen_at(&m, O[0]), (0, 1, 0, 1));
+        assert_eq!(s.seen_at(&m, O[2]), (2, 2, 2, 2));
+
+        assert!(play::approach_micro(35.0, Intent::Comes, true).starts_with("cpu : "));
+    }
+    #[test] fn the_bases_follow_his_intention() {
+        let terry = [0.52, 0.06, 0.30, 0.12];
+        let sum = |p: [f32; 4]| p.iter().sum::<f32>();
+        let comes = play::intent_prior(terry, Intent::Comes, false);
+        println!("il vient : {:?}", comes);
+        assert!(comes[2] > comes[0] && comes[3] > comes[0], "il vient : on ne court pas dans son coup ({:?})", comes);
+        let jumps = play::intent_prior(terry, Intent::JumpsIn, false);
+        assert_eq!(jumps[1], 0.0);
+        assert!(jumps[2] > jumps[0] && jumps[3] > jumps[0]);
+        let back = play::intent_prior(terry, Intent::Retreats, false);
+        println!("il recule : {:?}", back);
+        assert!(back[0] > back[2] && back[0] > comes[0]);
+        let sh = play::intent_prior(terry, Intent::ShieldWaits, false);
+        assert_eq!(sh[1], 0.0);
+        let waits = play::intent_prior(terry, Intent::Waits, false);
+        assert!(waits[1] < terry[1]);
+        for p in [comes, jumps, back, sh, waits, play::intent_prior(terry, Intent::Dances, false), play::intent_prior(terry, Intent::Airborne, false)] {
+            assert!((sum(p) - 1.0).abs() < 1e-4);
+            assert!(p[0] > 0.0 && p[2] > 0.0, "le CDC et la danse gardent toujours une chance ({:?})", p);
+        }
+
+        assert_eq!(play::intent_prior([0.25, 0.0, 0.75, 0.0], Intent::Comes, true), [0.25, 0.0, 0.75, 0.0]);
+    }
+    #[test] fn the_draw_learns_intention_by_intention() {
+        let prior = play::intent_prior([0.52, 0.06, 0.30, 0.12], Intent::Waits, false);
+        let share = |s: &SitLearn, m: &str| {
+            let mut rng = Rng::new(5);
+            let opts: Vec<(&str, f32)> = O.iter().zip(prior.iter()).map(|(n, p)| (*n, *p)).collect();
+            let mut c = [0u32; 4];
+            for _ in 0..4000 { c[s.pick_at(m, &opts, &mut rng)] += 1; }
+            c.map(|x| x as f32 / 4000.0)
+        };
+        let waits = play::approach_micro(35.0, Intent::Waits, false);
+        let comes = play::approach_micro(35.0, Intent::Comes, false);
+        let mut s = SitLearn::default();
+        let p0 = share(&s, &waits);
+
+        s.rows.push((waits.clone(), O[0].into(), 8, 0));
+        let p1 = share(&s, &waits);
+        let p2 = share(&s, &comes);
+        println!("il attend, sans résultat : {:?} ; CDC punis : {:?} ; il vient : {:?}", p0, p1, p2);
+        assert!(p1[0] < p0[0] / 3.0);
+        assert!(p1[0] > 0.0);
+        assert!((p2[0] - p0[0]).abs() < 0.05, "l'autre intention n'est pas touchée");
+    }
+}

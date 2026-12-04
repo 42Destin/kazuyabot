@@ -30,6 +30,15 @@ pub enum Initiative { AerialApproach, DashAttack, Grab, Projectile, JumpIn, Grou
 pub enum DiHabit { In, Out, None }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Intent { Waits, Comes, Retreats, Dances, JumpsIn, Airborne, ShieldWaits }
+pub fn intent_label(i: Intent) -> &'static str {
+    match i {
+        Intent::Waits => "il attend", Intent::Comes => "il vient", Intent::Retreats => "il recule", Intent::Dances => "il danse",
+        Intent::JumpsIn => "il saute vers moi", Intent::Airborne => "il saute ailleurs", Intent::ShieldWaits => "il attend au bouclier",
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Escape {
     AirdodgeToward, AirdodgeAway, AirdodgeDown, AirdodgeNeutral,
     JumpToward, JumpAway, Aerial, Drift,
@@ -170,6 +179,15 @@ pub struct OpponentModel {
     pub mode: u8,
     mode_cand: (u8, u32),
 
+    pub i_in: f32,
+    pub i_out: f32,
+    pub i_air: f32,
+    pub i_sh: f32,
+    pub i_rev: f32,
+    i_dir: i8,
+    pub intent: Intent,
+    intent_cand: (Intent, u32),
+
     pub honesty: Habit,
     bait_watch: Option<u32>,
     pub init_rate: [(f32, f32); 4],
@@ -262,6 +280,7 @@ impl OpponentModel {
             pressure: Habit::new(&[1.0, 1.0, 0.6, 0.8]),
             press_watch: None,
             mode_in: 0.0, mode_out: 0.0, mode_atk: 0.0, mode_sh: 0.0, mode: 0, mode_cand: (0, 0),
+            i_in: 0.0, i_out: 0.0, i_air: 0.0, i_sh: 0.0, i_rev: 0.0, i_dir: 0, intent: Intent::Waits, intent_cand: (Intent::Waits, 0),
             honesty: Habit::new(&[1.4, 0.6]),
             bait_watch: None,
             attack_range: 22.0,
@@ -309,6 +328,24 @@ impl OpponentModel {
         }
         if self.was_in_hitstun && !o.in_hitstun() && !o.grounded { self.episode = Episode::Escape(0); }
         self.was_in_hitstun = o.in_hitstun();
+
+        if !o.in_hitstun() && !o.at_ledge {
+            let b = 0.93f32;
+            let v = o.speed_x * toward;
+            self.i_in = b * self.i_in + (1.0 - b) * if v > 0.5 { 1.0 } else { 0.0 };
+            self.i_out = b * self.i_out + (1.0 - b) * if v < -0.5 { 1.0 } else { 0.0 };
+            self.i_air = b * self.i_air + (1.0 - b) * if o.grounded { 0.0 } else { 1.0 };
+            self.i_sh = b * self.i_sh + (1.0 - b) * if o.in_shield { 1.0 } else { 0.0 };
+            self.i_rev *= 0.97;
+            if o.grounded && o.speed_x.abs() > 0.5 {
+                let d = if o.speed_x > 0.0 { 1i8 } else { -1 };
+                if self.i_dir != 0 && d != self.i_dir { self.i_rev += 1.0; }
+                self.i_dir = d;
+            }
+            let cand = self.read_intent();
+            if cand == self.intent_cand.0 { self.intent_cand.1 += 1; } else { self.intent_cand = (cand, 0); }
+            if self.intent_cand.1 >= 6 { self.intent = cand; }
+        }
 
         if s == *FIGHTER_STATUS_KIND_CLIFF_WAIT { self.ledge_frames += 1; }
         if changed && prev == *FIGHTER_STATUS_KIND_CLIFF_WAIT {
@@ -568,6 +605,15 @@ impl OpponentModel {
         let hs = [&self.vs_approach, &self.oos, &self.corner, &self.landing, &self.escape, &self.tech, &self.getup, &self.ledge, &self.initiative];
         let known: Vec<f32> = hs.iter().filter(|h| h.adapt_obs >= 2).map(|h| h.adaptivity()).collect();
         if known.is_empty() { DEFAULT_ADAPTIVITY } else { known.iter().sum::<f32>() / known.len() as f32 }
+    }
+
+    pub fn read_intent(&self) -> Intent {
+        if self.i_sh > 0.5 { Intent::ShieldWaits }
+        else if self.i_air > 0.5 { if self.i_in > 0.3 { Intent::JumpsIn } else { Intent::Airborne } }
+        else if self.i_rev >= 1.5 { Intent::Dances }
+        else if self.i_in > 0.45 { Intent::Comes }
+        else if self.i_out > 0.45 { Intent::Retreats }
+        else { Intent::Waits }
     }
 
     pub fn liar(&self) -> f32 { if self.honesty.samples >= 4 { self.honesty.probabilities()[1] } else { 0.3 } }

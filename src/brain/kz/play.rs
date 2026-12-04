@@ -7466,18 +7466,25 @@ fn neutral(c: &Ctx, kz: &mut KzBrain, op: &OpponentModel, plan: &mut Plan, rng: 
             let cornered = opp_cornered(c) || me_cornered(c);
 
             let (prior, base) = approach_prior(terry, cornered, op.mode, c.mu.threat_range, c.mu.zoner);
+
+            let it = op.intent;
+            let prior = intent_prior(prior, it, cornered);
+            let cpu = crate::input::OPP_IS_CPU.load(std::sync::atomic::Ordering::Relaxed) == 1;
+            let micro = approach_micro(c.now.distance_x(), it, cpu);
             const ANAME: [&str; 4] = ["approche : CDC enchaînés", "approche : fair en atterrissage", "approche : replacement en dansant", "approche : dash arrière"];
             const AMODE: [u8; 4] = [5, 7, 4, 6];
             let opts: Vec<(&str, f32)> = ANAME.iter().zip(prior.iter()).map(|(n, p)| (*n, *p)).collect();
-            let k = kz.sits.pick(&opts, rng);
+            let k = kz.sits.pick_at(&micro, &opts, rng);
             kz.approach_mode = AMODE[k];
             kz.sits.note(ANAME[k]);
+            kz.sits.decide(&micro, ANAME[k], frame);
             let seen: Vec<String> = ANAME.iter().zip(prior.iter()).filter(|(_, p)| **p > 0.0).map(|(n, _)| {
-                let (ok, t, gok, gt) = kz.sits.seen_now(n);
+                let (ok, t, gok, gt) = kz.sits.seen_at(&micro, n);
                 format!("{} {}/{}{}", n.trim_start_matches("approche : "), ok, t, if gt > 0 { format!(" (cette partie {}/{})", gok, gt) } else { String::new() })
             }).collect();
             kz.approach_until = frame + 45 + (rng.f32() * 30.0) as u64;
-            crate::log!("[kazuyabot] f{} {} (base : {} ; appris dans « {} » : {})", frame, ANAME[k], base, kz.sits.cur.as_ref().map_or("-", |c| c.1.as_str()), seen.join(", "));
+            crate::log!("[kazuyabot] f{} {} ({} ; base : {} ; appris dans « {} » : {})", frame, ANAME[k],
+                        crate::brain::opponent_model::intent_label(it), base, micro, seen.join(", "));
         }
         match kz.approach_mode {
             5 if dx * toward(c) > 0.0 => { let need = dx.abs(); return cd_move(c, kz, plan, need, "approche : CDC enchaînés"); }
@@ -8451,6 +8458,30 @@ pub(crate) fn approach_prior(terry: bool, cornered: bool, op_mode: u8, threat_ra
     if threat_range >= 27.0 { return ([0.30, if op_mode != 1 { 0.04 } else { 0.0 }, 0.42, 0.24], "épée / coups longs"); }
     if zoner { return ([0.45, 0.10, 0.30, 0.15], "zoner"); }
     ([0.60, 0.12, 0.16, 0.12], "corps à corps")
+}
+
+pub(crate) fn intent_prior(p: [f32; 4], it: crate::brain::opponent_model::Intent, cornered: bool) -> [f32; 4] {
+    use crate::brain::opponent_model::Intent as I;
+    if cornered { return p; }
+
+    let f: [f32; 4] = match it {
+        I::Comes => [0.4, 0.6, 1.4, 1.8],
+        I::JumpsIn => [0.3, 0.0, 1.5, 1.8],
+        I::Dances => [0.8, 0.3, 1.4, 1.0],
+        I::Waits => [1.0, 0.5, 1.1, 0.8],
+        I::ShieldWaits => [1.2, 0.0, 1.0, 0.6],
+        I::Retreats => [1.15, 0.4, 1.0, 0.6],
+        I::Airborne => [1.2, 0.0, 1.0, 0.6],
+    };
+    let mut q = [0.0f32; 4];
+    for i in 0..4 { q[i] = p[i] * f[i]; }
+    let s: f32 = q.iter().sum();
+    if s > 0.0 { for x in q.iter_mut() { *x /= s; } q } else { p }
+}
+
+pub(crate) fn approach_micro(dist: f32, it: crate::brain::opponent_model::Intent, cpu: bool) -> String {
+    let band = if dist < 20.0 { "collé" } else if dist < 50.0 { "mi-distance" } else { "loin" };
+    format!("{}décision neutral {} / {}", if cpu { "cpu : " } else { "" }, band, crate::brain::opponent_model::intent_label(it))
 }
 
 fn hitstun_exit(c: &Ctx, kz: &KzBrain, op: &OpponentModel, me_mix: &mut SelfModel, rng: &mut Rng) -> Option<BotInput> {

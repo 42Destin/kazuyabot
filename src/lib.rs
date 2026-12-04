@@ -8,7 +8,7 @@ mod game_state;
 mod input;
 mod rematch;
 
-const VERSION: &str = "v438";
+const VERSION: &str = "v439";
 
 #[skyline::main(name = "kazuyabot")]
 pub fn main() {

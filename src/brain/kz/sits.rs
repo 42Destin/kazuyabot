@@ -32,7 +32,11 @@ pub struct SitLearn {
     #[serde(skip)] pub alive_pct: (f32, f32),
 
     #[serde(skip)] pub game_rows: Vec<(String, String, u32, u32)>,
+
+    #[serde(skip)] pub decs: Vec<(String, String, u64)>,
 }
+
+pub const DECIDE_WINDOW: u64 = 100;
 
 #[derive(Clone, Default)]
 pub struct Pend { pub keys: Vec<String>, pub opts: Vec<String>, pub my0: f32, pub opp0: f32, pub at: u64, pub kill: bool, pub death: bool }
@@ -60,7 +64,14 @@ impl SitLearn {
     pub fn sit_now(&self) -> Option<u8> { self.cur.as_ref().map(|c| c.0) }
 
     pub fn pick(&self, opts: &[(&str, f32)], rng: &mut crate::brain::rng::Rng) -> usize {
-        let micro = self.cur.as_ref().map(|c| c.1.as_str());
+        let micro = self.cur.as_ref().map(|c| c.1.clone());
+        self.pick_in(micro.as_deref(), opts, rng)
+    }
+
+    pub fn pick_at(&self, micro: &str, opts: &[(&str, f32)], rng: &mut crate::brain::rng::Rng) -> usize {
+        self.pick_in(Some(micro), opts, rng)
+    }
+    fn pick_in(&self, micro: Option<&str>, opts: &[(&str, f32)], rng: &mut crate::brain::rng::Rng) -> usize {
 
         let mut w: Vec<f32> = Vec::with_capacity(opts.len());
         for (name, prior) in opts.iter() {
@@ -151,27 +162,51 @@ impl SitLearn {
         }
         self.recent.push((micro.clone(), opts.clone(), ok));
         if self.recent.len() > 4 { self.recent.remove(0); }
-        for o in opts.iter() {
-            match self.rows.iter_mut().find(|r| r.0 == micro && &r.1 == o) {
-                Some(r) => { if r.2 >= 30 { r.3 = (r.3 as f32 * 29.0 / 30.0).round() as u32; r.2 = 29; } r.2 += 1; if ok { r.3 += 1; } }
-                None => if self.rows.len() < 1500 { self.rows.push((micro.clone(), o.clone(), 1, ok as u32)); },
-            }
-        }
-        for o in opts.iter() {
-            match self.game_rows.iter_mut().find(|r| r.0 == micro && &r.1 == o) {
-                Some(r) => { r.2 += 1; if ok { r.3 += 1; } }
-                None => if self.game_rows.len() < 400 { self.game_rows.push((micro.clone(), o.clone(), 1, ok as u32)); },
-            }
-        }
+        for o in opts.iter() { self.bump(&micro, o, ok); }
         for v in [&mut self.tot, &mut self.game] {
             match v.iter_mut().find(|x| x.0 == micro) { Some(x) => { x.1 += 1; if ok { x.2 += 1; } } None => if v.len() < 300 { v.push((micro.clone(), 1, ok as u32)) } }
         }
+    }
+
+    fn bump(&mut self, micro: &str, o: &str, ok: bool) {
+        match self.rows.iter_mut().find(|r| r.0 == micro && r.1 == o) {
+            Some(r) => { if r.2 >= 30 { r.3 = (r.3 as f32 * 29.0 / 30.0).round() as u32; r.2 = 29; } r.2 += 1; if ok { r.3 += 1; } }
+            None => if self.rows.len() < 1500 { self.rows.push((micro.to_string(), o.to_string(), 1, ok as u32)); },
+        }
+        match self.game_rows.iter_mut().find(|r| r.0 == micro && r.1 == o) {
+            Some(r) => { r.2 += 1; if ok { r.3 += 1; } }
+            None => if self.game_rows.len() < 400 { self.game_rows.push((micro.to_string(), o.to_string(), 1, ok as u32)); },
+        }
+    }
+
+    pub fn decide(&mut self, micro: &str, opt: &str, frame: u64) {
+        let o: String = opt.chars().take(40).collect();
+        let fam = |s: &str| s.split(" : ").next().unwrap_or("").to_string();
+        let f = fam(&o);
+        self.decs.retain(|d| fam(&d.1) != f);
+        if self.decs.len() < 8 { self.decs.push((micro.to_string(), o, frame)); }
+    }
+
+    pub fn seen_at(&self, micro: &str, opt: &str) -> (u32, u32, u32, u32) {
+        let key: String = opt.chars().take(40).collect();
+        let (ok, n) = self.rows.iter().find(|r| r.0 == micro && r.1 == key).map_or((0, 0), |r| (r.3, r.2));
+        let (gok, gn) = self.game_rows.iter().find(|r| r.0 == micro && r.1 == key).map_or((0, 0), |r| (r.3, r.2));
+        (ok, n, gok, gn)
     }
 
     pub fn tick(&mut self, sit_now: Option<(u8, String)>, we_hit: bool, got_hit: bool, opp_dead: bool, me_dead: bool, opp_free_onstage: bool,
                 me_safe: bool, frame: u64) {
         let hit_edge = got_hit && !self.was_hit;
         self.was_hit = got_hit;
+
+        if !self.decs.is_empty() {
+            let res = if we_hit { Some(true) } else if hit_edge || me_dead { Some(false) } else { None };
+            if let Some(ok) = res {
+                let done = std::mem::take(&mut self.decs);
+                for (m, o, _) in done.iter() { self.bump(m, o, ok); }
+            }
+            self.decs.retain(|d| frame <= d.2 + DECIDE_WINDOW);
+        }
         let sit_id = sit_now.as_ref().map(|x| x.0);
         if let Some((sit, _, start, _)) = self.cur.clone() {
             let age = frame.saturating_sub(start);
@@ -236,6 +271,13 @@ impl SitLearn {
         if !self.deaths.is_empty() {
             crate::log!("[kazuyabot] SES MORTS DE LA PARTIE ET CE QU'IL CHANGE : {}", self.deaths.join(" || "));
             self.deaths.clear();
+        }
+
+        let mut d: Vec<String> = self.game_rows.iter().filter(|r| r.0.contains("décision neutral ")).map(|r| format!("{} > {} {}/{}",
+            r.0.trim_start_matches("cpu : ").trim_start_matches("décision neutral "), r.1.trim_start_matches("approche : "), r.3, r.2)).collect();
+        if !d.is_empty() {
+            d.sort();
+            crate::log!("[kazuyabot] APPROCHES DE LA PARTIE, PAR CE QU'IL FAISAIT AU MOMENT DU CHOIX (réussies / jugées) : {}", d.join(" | "));
         }
         if self.game.is_empty() { return; }
         let mut g = self.game.clone();
