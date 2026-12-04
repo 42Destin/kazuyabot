@@ -5675,3 +5675,16 @@ Le journal le dit à chaque choix : « approche : replacement en dansant (il vie
 Pas encore fait (vu dans la même relecture) : au rebord, le bot attend en bouclier près du bord pendant que l'adversaire est pendu ; le lâcher de rebord + aerial tombe dans le relâchement du bouclier (session 283).
 
 Banc : 362 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : chaque intention lue sur un mouvement simulé, une volte-face n'est pas une danse ; une décision jugée par le coup qui suit, rien hors de la fenêtre, le dernier choix seulement ; les bases selon l'intention ; un CDC puni quand il attend ne touche pas le choix quand il vient).
+
+## v440
+
+Retour de l'utilisateur (Terry) sur la lecture du Power Wave : « le Power Wave, c'est pour forcer une action, et après je la regarde pour la punir la fois d'après ». La vague n'est donc pas seulement une question posée maintenant : c'est une prise d'information, et la réponse de Kazuya est ce qu'il punit à la vague suivante.
+
+Or le bot répondait toujours pareil depuis la v436 : accroupi, puis bouclier levé à l'arrivée. Une réponse fixe, vue une fois, se punit à chaque vague suivante (venir sur le bouclier).
+
+Maintenant, une réponse par vague, tirée entre :
+- le bouclier (comme avant, toujours calé sur l'arrivée) ;
+- l'esquive sur place, décidée quand la vague arrive entre délai + 5 et délai + 10 frames : intangible à son passage, Kazuya est libre juste après, sans rien à lâcher.
+La réponse jouée la dernière fois pèse 0,35 fois moins ; chaque réponse est jugée sur ce qui la suit (le premier coup qui tombe dans les 100 frames) et apprise contre ce joueur, près ou loin de lui : s'il punit les boucliers, l'esquive prend le dessus, et l'inverse. Le saut reste exclu (Crack Shoot, v243 / v371). Le journal le dit : « son Power Wave : vague : esquive sur place (la dernière fois : bouclier ; appris dans « décision vague / près » : 2/3) ».
+
+Banc : 364 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : les deux réponses sortent, celle de la dernière fois recule, des boucliers punis font passer l'esquive devant sans retirer le bouclier ; l'esquive calée sur l'arrivée, avec ou sans délai).

@@ -6124,3 +6124,39 @@ mod v439 {
         assert!((p2[0] - p0[0]).abs() < 0.05, "l'autre intention n'est pas touchée");
     }
 }
+
+mod v440 {
+
+    use crate::brain::kz::play;
+    use crate::brain::kz::sits::SitLearn;
+    use crate::brain::rng::Rng;
+    fn share(s: &SitLearn, last: u8) -> [f32; 2] {
+        let opts = play::wave_answer_weights(last);
+        let mut rng = Rng::new(3);
+        let mut c = [0u32; 2];
+        for _ in 0..4000 { c[s.pick_at("décision vague / près", &opts, &mut rng)] += 1; }
+        c.map(|x| x as f32 / 4000.0)
+    }
+    #[test] fn the_answer_to_the_wave_varies_and_learns() {
+        let s = SitLearn::default();
+        let fresh = share(&s, 9);
+        let after_shield = share(&s, 0);
+        let after_dodge = share(&s, 1);
+        println!("sans passé {:?} ; après un bouclier {:?} ; après une esquive {:?}", fresh, after_shield, after_dodge);
+        assert!(fresh[0] > fresh[1] && fresh[1] > 0.2, "les deux sortent");
+        assert!(after_shield[1] > after_shield[0], "après un bouclier, l'esquive passe devant");
+        assert!(after_dodge[0] > fresh[0], "après une esquive, le bouclier revient plus");
+
+        let mut s = SitLearn::default();
+        s.rows.push(("décision vague / près".into(), "vague : bouclier".into(), 6, 0));
+        let p = share(&s, 1);
+        assert!(p[1] > p[0] && p[0] > 0.0, "{:?}", p);
+    }
+    #[test] fn the_dodge_is_timed_on_the_arrival() {
+        for lat in [1.0f32, 6.0] {
+            assert!(!play::wave_dodge_now(lat + 4.0, lat));
+            assert!(play::wave_dodge_now(lat + 5.0, lat) && play::wave_dodge_now(lat + 10.0, lat));
+            assert!(!play::wave_dodge_now(lat + 12.0, lat));
+        }
+    }
+}

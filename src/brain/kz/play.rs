@@ -4626,6 +4626,35 @@ fn wave_guard(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput> {
     let me = &c.now.me;
     if me.in_hitstun() || !me.grounded || c.stance.low_shield || matches!(plan, Plan::Running { is_combo: true, .. }) { return None; }
     let eta = net_wave(c, kz)?;
+    let frame = c.now.frame_count;
+
+    if frame > kz.wave_pick.0 + 20 {
+        let cpu = crate::input::OPP_IS_CPU.load(std::sync::atomic::Ordering::Relaxed) == 1;
+        let micro = format!("{}décision vague / {}", if cpu { "cpu : " } else { "" }, if c.now.distance_x() < 45.0 { "près" } else { "loin" });
+        let opts = wave_answer_weights(kz.wave_pick.2);
+        let mut rng = Rng::new(frame.wrapping_mul(2654435761) ^ 0x5eed);
+        let k = kz.sits.pick_at(&micro, &opts, &mut rng) as u8;
+        kz.sits.note(opts[k as usize].0);
+        kz.sits.decide(&micro, opts[k as usize].0, frame);
+        let (ok, n, _, _) = kz.sits.seen_at(&micro, opts[k as usize].0);
+        crate::log!("[kazuyabot] f{} son Power Wave : {} (la dernière fois : {} ; appris dans « {} » : {}/{})", frame, opts[k as usize].0,
+                    match kz.wave_pick.2 { 0 => "bouclier", 1 => "esquive", _ => "-" }, micro, ok, n);
+        kz.wave_pick = (frame, k, k, 0);
+    }
+    kz.wave_pick.0 = frame;
+    let lat = kz.latency() as f32;
+    if kz.wave_pick.1 == 1 {
+
+        if frame <= kz.wave_pick.3 + 8 && matches!(plan, Plan::Running { .. }) { return phases::run_plan(plan, c.f); }
+        if kz.wave_pick.3 == 0 && busy(me) == 0 && wave_dodge_now(eta, lat) {
+            kz.wave_pick.3 = frame;
+            kz.spot_punish_until = frame + 40;
+            crate::log!("[kazuyabot] f{} son Power Wave arrive dans {:.0} f : ESQUIVE SUR PLACE (intangible à son arrivée, libre juste après)", frame, eta);
+            return Some(react(c, kz, plan, "vague : esquive sur place",
+                              vec![Step::Hold(1, BotInput { shield: true, ..n() }), Step::Hold(2, BotInput { shield: true, stick_y: -127, ..n() }), Step::Hold(4, n())]));
+        }
+        if kz.wave_pick.3 != 0 && frame <= kz.wave_pick.3 + 25 { return Some(n()); }
+    }
     let moving = kz.cd_run.is_some() || me.status == *FIGHTER_DEMON_STATUS_KIND_ATTACK_STEP || is_dashing(me);
     let commit = if moving { WAVE_COMMIT } else { 0.0 };
     let shield_at = kz.latency() as f32 + 3.0 + commit;
@@ -4650,6 +4679,13 @@ fn wave_guard(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput> {
 
 pub const WAVE_COMMIT: f32 = 8.0;
 pub const WAVE_HOLD: f32 = 14.0;
+
+pub(crate) fn wave_answer_weights(last: u8) -> [(&'static str, f32); 2] {
+    let w = |k: u8, p: f32| if k == last { p * 0.35 } else { p };
+    [("vague : bouclier", w(0, 0.6)), ("vague : esquive sur place", w(1, 0.4))]
+}
+
+pub(crate) fn wave_dodge_now(eta: f32, lat: f32) -> bool { eta >= lat + 5.0 && eta <= lat + 10.0 }
 
 fn dodge_grab(c: &Ctx) -> Option<BotInput> {
     let (me, o) = (&c.now.me, &c.now.opponent);
