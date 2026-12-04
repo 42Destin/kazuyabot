@@ -4680,6 +4680,13 @@ fn wave_guard(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput> {
 pub const WAVE_COMMIT: f32 = 8.0;
 pub const WAVE_HOLD: f32 = 14.0;
 
+pub(crate) fn rec_arrive_weights(last: u8) -> [(&'static str, f32); 2] {
+    let w = |k: u8, p: f32| if k == last { p * 0.35 } else { p };
+    [("retour : up B dès qu'il porte", w(0, 0.5)), ("retour : up B au plus bas", w(1, 0.5))]
+}
+
+pub(crate) fn far_wings_go(yq: f32, rise: f32, late: bool) -> bool { yq < if late { -(rise * 0.8) } else { -10.0 } }
+
 pub(crate) fn wave_answer_weights(last: u8) -> [(&'static str, f32); 2] {
     let w = |k: u8, p: f32| if k == last { p * 0.35 } else { p };
     [("vague : bouclier", w(0, 0.6)), ("vague : esquive sur place", w(1, 0.4))]
@@ -8619,7 +8626,20 @@ fn recover_raw(c: &Ctx, kz: &mut KzBrain) -> BotInput {
                     if kz.rec_force.is_some() { " (labo)" } else if !good.is_empty() { " (tirée parmi celles qui marchent d'ici)" } else { "" });
         kz.sits.note(crate::brain::kz::REC_METHODS[method as usize]);
         crate::log!("[kazuyabot] f{} recovery n°{} : mélange {}", frame, kz.rec_count, ["rebord bas (double saut tard)", "haut sur la scène", "double saut tout de suite", "up B au plus bas"][kz.rec_mix as usize]);
+
+        let cpu = crate::input::OPP_IS_CPU.load(std::sync::atomic::Ordering::Relaxed) == 1;
+        let micro = format!("{}décision retour / {}", if cpu { "cpu : " } else { "" }, if out > 50.0 { "loin" } else { "près" });
+        let opts = rec_arrive_weights(kz.rec_arrive.1);
+        let mut rng = Rng::new(frame.wrapping_mul(2654435761) ^ 0x7ec0);
+        let k = kz.sits.pick_at(&micro, &opts, &mut rng) as u8;
+        kz.sits.note(opts[k as usize].0);
+        kz.sits.decide(&micro, opts[k as usize].0, frame);
+        let (ok, n, gok, gn) = kz.sits.seen_at(&micro, opts[k as usize].0);
+        crate::log!("[kazuyabot] f{} recovery : {} (la dernière fois : {} ; appris dans « {} » : {}/{}, cette partie {}/{})", frame, opts[k as usize].0,
+                    match kz.rec_arrive.1 { 0 => "dès qu'il porte", 1 => "au plus bas", _ => "-" }, micro, ok, n, gok, gn);
+        kz.rec_arrive = (k, k);
     }
+    let late = kz.rec_arrive.0 == 1;
     kz.rec_last = frame;
     let mix = kz.rec_mix;
     let status = me.status;
@@ -8759,7 +8779,7 @@ fn recover_raw(c: &Ctx, kz: &mut KzBrain) -> BotInput {
         return BotInput { jump: true, ..st(to_stage, 0.0) };
     }
 
-    let wing_top = if mix == 3 { -(rise * 0.92) } else { -(rise * 0.90) };
+    let wing_top = if late { -(rise * 0.98) } else if mix == 3 { -(rise * 0.92) } else { -(rise * 0.90) };
     if kz.wings_ok && out < 34.0 && yq < wing_top && y >= -(rise + 2.0) {
         say("devil wings (bas : il finit au rebord)");
         kz.wings_at = frame;
@@ -8781,7 +8801,7 @@ fn recover_raw(c: &Ctx, kz: &mut KzBrain) -> BotInput {
         say("loin : je dérive vers le rebord avant l'up B (pas d'up B tout de suite)");
         return st(to_stage, 0.0);
     }
-    if kz.wings_ok && out > 34.0 && out < 55.0 && yq < -10.0 {
+    if kz.wings_ok && out > 34.0 && out < 55.0 && far_wings_go(yq, rise, late) {
         say("devil wings (de loin)");
         kz.wings_at = frame;
         return BotInput { special: true, ..st(to_stage, 1.0) };

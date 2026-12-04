@@ -6160,3 +6160,51 @@ mod v440 {
         }
     }
 }
+
+mod v441 {
+
+    use crate::brain::kz::play;
+    use crate::brain::kz::sits::SitLearn;
+    use crate::brain::rng::Rng;
+    fn share(s: &SitLearn, last: u8) -> [f32; 2] {
+        let opts = play::rec_arrive_weights(last);
+        let mut rng = Rng::new(5);
+        let mut c = [0u32; 2];
+        for _ in 0..4000 { c[s.pick_at("décision retour / loin", &opts, &mut rng)] += 1; }
+        c.map(|x| x as f32 / 4000.0)
+    }
+    #[test] fn the_up_b_moment_varies_and_learns() {
+        let s = SitLearn::default();
+        let after_early = share(&s, 0);
+        let after_late = share(&s, 1);
+        println!("après « dès qu'il porte » {:?} ; après « au plus bas » {:?}", after_early, after_late);
+        assert!(after_early[1] > after_early[0] && after_early[0] > 0.1, "l'autre moment passe devant, sans jamais être fixe");
+        assert!(after_late[0] > after_late[1] && after_late[1] > 0.1);
+
+        let mut s = SitLearn::default();
+        s.rows.push(("décision retour / loin".into(), "retour : up B dès qu'il porte".into(), 3, 0));
+        let p = share(&s, 1);
+        assert!(p[1] > p[0] && p[0] > 0.0, "{:?}", p);
+    }
+    #[test] fn far_up_b_goes_lower_when_late() {
+        let rise = 56.0;
+        assert!(play::far_wings_go(-12.0, rise, false), "dès qu'il porte : sous le rebord");
+        assert!(!play::far_wings_go(-41.0, rise, true), "au plus bas : pas encore à 41 dessous");
+        assert!(play::far_wings_go(-46.0, rise, true));
+    }
+    #[test] fn a_recovery_that_reaches_the_ledge_untouched_is_a_success() {
+        let mut s = SitLearn::default();
+        s.decide("décision retour / loin", "retour : up B au plus bas", 1000);
+        s.decide("décision neutral loin / il attend", "approche : danse", 1000);
+
+        for f in 1001..1150 { s.tick(None, false, false, false, false, false, false, f); }
+        s.tick(None, false, false, false, false, false, true, 1150);
+        assert_eq!(s.seen_at("décision retour / loin", "retour : up B au plus bas"), (1, 1, 1, 1), "réussi au rebord");
+        assert_eq!(s.seen_at("décision neutral loin / il attend", "approche : danse").1, 0, "l'approche, elle, n'est jugée que sur un coup");
+
+        let mut s = SitLearn::default();
+        s.decide("décision retour / loin", "retour : up B dès qu'il porte", 2000);
+        s.tick(None, false, true, false, false, false, false, 2180);
+        assert_eq!(s.seen_at("décision retour / loin", "retour : up B dès qu'il porte"), (0, 1, 0, 1));
+    }
+}

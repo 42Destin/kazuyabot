@@ -204,8 +204,14 @@ impl SitLearn {
             if let Some(ok) = res {
                 let done = std::mem::take(&mut self.decs);
                 for (m, o, _) in done.iter() { self.bump(m, o, ok); }
+            } else if me_safe {
+
+                let (done, keep): (Vec<_>, Vec<_>) = std::mem::take(&mut self.decs).into_iter().partition(|d| d.1.starts_with("retour : "));
+                for (m, o, _) in done.iter() { self.bump(m, o, true); }
+                self.decs = keep;
             }
-            self.decs.retain(|d| frame <= d.2 + DECIDE_WINDOW);
+
+            self.decs.retain(|d| frame <= d.2 + if d.1.starts_with("retour : ") { 4 * DECIDE_WINDOW } else { DECIDE_WINDOW });
         }
         let sit_id = sit_now.as_ref().map(|x| x.0);
         if let Some((sit, _, start, _)) = self.cur.clone() {

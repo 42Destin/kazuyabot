@@ -5688,3 +5688,21 @@ Maintenant, une réponse par vague, tirée entre :
 La réponse jouée la dernière fois pèse 0,35 fois moins ; chaque réponse est jugée sur ce qui la suit (le premier coup qui tombe dans les 100 frames) et apprise contre ce joueur, près ou loin de lui : s'il punit les boucliers, l'esquive prend le dessus, et l'inverse. Le saut reste exclu (Crack Shoot, v243 / v371). Le journal le dit : « son Power Wave : vague : esquive sur place (la dernière fois : bouclier ; appris dans « décision vague / près » : 2/3) ».
 
 Banc : 364 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : les deux réponses sortent, celle de la dernière fois recule, des boucliers punis font passer l'esquive devant sans retirer le bouclier ; l'esquive calée sur l'arrivée, avec ou sans délai).
+
+## v441
+
+Retour de l'utilisateur après des parties en ligne (v437) : « il se fait trop punir pour ses recos ».
+
+Ce que montre le journal de la partie détaillée (en ligne, contre un Byleth) : quand Kazuya est envoyé loin, il revient toujours de la même façon. Il fait son double saut tôt, dérive, puis lance l'up B au premier endroit où il porte, à 53 du bord et 41 sous le rebord, stick à fond vers la scène. La « façon » tirée au début du retour (rebord bas, double saut tout de suite, up B au plus bas) ne change rien à ce trajet de loin. Il a été touché trois fois exactement là, par le même coup, et une fois de plus en arrivant au rebord par en dessous.
+
+La lecture : celui qui garde le bord n'a pas besoin de réagir à l'up B de Kazuya, lent et en ligne droite. Il regarde où et quand Kazuya arrive, puis il se place et lance son coup à cet endroit la fois d'après. C'est la même chose que la vague (v440) : une réponse fixe se fait voir, puis punir.
+
+Maintenant, à chaque retour, le moment de l'up B est tiré :
+- « dès qu'il porte » : comme avant ;
+- « au plus bas » : de loin, l'up B attend d'être à 80 % de sa montée sous le rebord ; près du bord, à 98 %. Kazuya arrive plus tard et plus près du mur.
+
+Le moment joué la dernière fois pèse 0,35 fois moins. Chaque retour est appris contre ce joueur, de loin ou de près : il est réussi si Kazuya arrive au rebord ou se pose sans avoir été touché, raté s'il est touché ou meurt. Le verdict attend jusqu'à 400 frames, un retour de loin étant long. Le journal le dit : « recovery : retour : up B au plus bas (la dernière fois : dès qu'il porte ; appris dans « décision retour / loin » : 2/3, cette partie 1/1) ».
+
+Ce qui n'est pas changé : le retour reste au rebord (pas d'arrivée haute sur la scène, demandé en v202 / v310). Les autres parties en ligne de la session (Joker, Link, Ken, Luigi, un second Byleth) n'ont pas de journal détaillé, celui de la session s'étant arrêté à sa taille limite.
+
+Banc : 367 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : les deux moments sortent, celui de la dernière fois recule, un moment touché 3 fois sur 3 passe derrière sans disparaître ; de loin, l'up B « au plus bas » part plus bas ; un retour arrivé au rebord intact est réussi, touché en route il est raté).
