@@ -5714,3 +5714,19 @@ Parties en ligne du 04/12 (flux en direct, v437) : Kazuya est touché hors de la
 Maintenant, trop loin pour l'up B (55 du bord ou plus), Kazuya dérive vers la scène en tombant jusqu'à 85 % de la montée de l'up B sous le rebord. L'up B part ensuite : la distance gagnée pendant la chute s'ajoute à celle de l'up B.
 
 Banc : 368 réussis, les 20 échecs connus, aucun nouveau (nouveau test : trop loin, l'up B attend le plus bas ; à portée, rien ne change).
+
+## v443
+
+Retour de l'utilisateur après des parties en ligne : « c'est n'importe quoi ». Trace de la session 291 (v437), contre Terry : de 68 à 147 %, Kazuya prend le Power Wave 17 fois de suite. Terry est immobile au même endroit et le relance toutes les ~48 frames.
+
+Chaque fois, c'est le même échange :
+- Terry commence sa vague (sa frame 1) ;
+- le bot lance au même moment une « approche en crouch dash » vers lui, à environ 43 de distance ;
+- la vague est vue 8 frames plus tard et le bouclier est demandé, mais le crouch dash a déjà emporté Kazuya vers lui pendant ~18 frames ;
+- il rentre dans la vague avant que le bouclier ne sorte.
+
+La règle « pas de mouvement vers lui avant la vague » (v436) ne valait que dans les 14 frames d'avant le bouclier. Or à la frame 1 de la vague, l'arrivée est estimée à ~25 frames : l'approche passait. Terry n'avait rien à lire de plus. Kazuya venait vers lui à chaque vague, et la vague répondait toute seule.
+
+Maintenant, pendant toute la vague (arrivée estimée à moins de 60 frames), aucun mouvement vers lui ne part : Kazuya l'attend accroupi, puis bouclier ou esquive sur place à l'arrivée (v440). Plus tard dans la même partie, la vague était bien bloquée quand Kazuya n'avançait pas : c'est l'approche lancée au mauvais moment qui la rendait gratuite.
+
+Banc : 369 réussis, les 20 échecs connus, aucun nouveau (nouveau test : le cas de la session 291, hors de l'ancienne fenêtre, est couvert ; vagues lancées de 43 à 90).

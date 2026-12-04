@@ -4678,7 +4678,8 @@ fn wave_guard(c: &Ctx, kz: &mut KzBrain, plan: &mut Plan) -> Option<BotInput> {
 }
 
 pub const WAVE_COMMIT: f32 = 8.0;
-pub const WAVE_HOLD: f32 = 14.0;
+
+pub const WAVE_HOLD: f32 = 60.0;
 
 pub(crate) fn rec_arrive_weights(last: u8) -> [(&'static str, f32); 2] {
     let w = |k: u8, p: f32| if k == last { p * 0.35 } else { p };

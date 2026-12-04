@@ -6219,3 +6219,31 @@ mod v442 {
         assert!(!play::far_hold_wings(45.0, 5.0, rise), "à portée : la recovery habituelle");
     }
 }
+
+mod v443 {
+
+    use crate::brain::kz::{KzBrain, play};
+    use crate::brain::{phases::*, stage::Stage, matchup::Matchup, situation::Stance, physics::Body};
+    use crate::game_state::{Frame, FighterSnapshot};
+    use smash::lib::lua_const::*;
+    fn terry() -> Body { Body { weight: 108.0, gravity: 0.1, fall_speed: 1.6, rage: 1.0, can_tech_footstool: true, weak_hit_armor: false, escape: 3 } }
+    fn eta(d: f32, mf: f32) -> Option<f32> {
+        let mut st = Stage::new(1); st.edge_left = -100.0; st.edge_right = 100.0;
+        let mu = Matchup { name: "Terry".into(), threat_range: 22.0, ..Default::default() };
+        let kz = KzBrain::new();
+        let me = FighterSnapshot { pos_x: d - 50.0, grounded: true, valid: true, facing: -1.0, can_act: true, shield_hp: 50.0, status: *FIGHTER_STATUS_KIND_WAIT, ..Default::default() };
+        let o = FighterSnapshot { pos_x: -50.0, grounded: true, valid: true, facing: 1.0, motion_frame: mf, shield_hp: 50.0, status: *FIGHTER_STATUS_KIND_SPECIAL_N, ..Default::default() };
+        let f = Frame { me, opponent: o, frame_count: 1000 };
+        let c = Ctx { stance: Stance::default(), f: &f, now: &f, mu: &mu, stage: &st, body: terry(), opp_airdodge_used: false, parried: false, opp_moves: crate::brain::movedb::moves_of("terry") };
+        play::net_wave(&c, &kz)
+    }
+    #[test] fn no_move_toward_him_during_the_whole_wave() {
+        let shield_at = 1.0 + 3.0;
+        for (d, mf) in [(43.0f32, 1.0f32), (68.0, 1.0), (90.0, 0.0)] {
+            let e = eta(d, mf).expect("vague vue");
+            println!("lui à {d}, sa frame {mf} : arrivée dans {e:.0} f, fenêtre sans mouvement {:.0}", shield_at + play::WAVE_HOLD);
+            assert!(e <= shield_at + play::WAVE_HOLD, "à sa frame {mf}, à {d} : pas de mouvement vers lui");
+        }
+        assert!(eta(43.0, 1.0).unwrap() > shield_at + 14.0, "le cas de la session 291 était hors de l'ancienne fenêtre");
+    }
+}
