@@ -5706,3 +5706,11 @@ Le moment joué la dernière fois pèse 0,35 fois moins. Chaque retour est appri
 Ce qui n'est pas changé : le retour reste au rebord (pas d'arrivée haute sur la scène, demandé en v202 / v310). Les autres parties en ligne de la session (Joker, Link, Ken, Luigi, un second Byleth) n'ont pas de journal détaillé, celui de la session s'étant arrêté à sa taille limite.
 
 Banc : 367 réussis, les 20 échecs connus, aucun nouveau (nouveaux tests : les deux moments sortent, celui de la dernière fois recule, un moment touché 3 fois sur 3 passe derrière sans disparaître ; de loin, l'up B « au plus bas » part plus bas ; un retour arrivé au rebord intact est réussi, touché en route il est raté).
+
+## v442
+
+Parties en ligne du 04/12 (flux en direct, v437) : Kazuya est touché hors de la scène pendant son retour, après avoir déjà utilisé son double saut. Il se retrouve à 108 du bord, à hauteur du rebord. L'up B « dernier recours » partait tout de suite : il montait dans le vide, finissait à 53 du bord, puis Kazuya tombait sous la scène et mourait à 98 %.
+
+Maintenant, trop loin pour l'up B (55 du bord ou plus), Kazuya dérive vers la scène en tombant jusqu'à 85 % de la montée de l'up B sous le rebord. L'up B part ensuite : la distance gagnée pendant la chute s'ajoute à celle de l'up B.
+
+Banc : 368 réussis, les 20 échecs connus, aucun nouveau (nouveau test : trop loin, l'up B attend le plus bas ; à portée, rien ne change).

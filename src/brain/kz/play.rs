@@ -4687,6 +4687,8 @@ pub(crate) fn rec_arrive_weights(last: u8) -> [(&'static str, f32); 2] {
 
 pub(crate) fn far_wings_go(yq: f32, rise: f32, late: bool) -> bool { yq < if late { -(rise * 0.8) } else { -10.0 } }
 
+pub(crate) fn far_hold_wings(out: f32, yq: f32, rise: f32) -> bool { out >= 55.0 && yq > -(rise * 0.85) }
+
 pub(crate) fn wave_answer_weights(last: u8) -> [(&'static str, f32); 2] {
     let w = |k: u8, p: f32| if k == last { p * 0.35 } else { p };
     [("vague : bouclier", w(0, 0.6)), ("vague : esquive sur place", w(1, 0.4))]
@@ -8810,6 +8812,11 @@ fn recover_raw(c: &Ctx, kz: &mut KzBrain) -> BotInput {
     if out < 26.0 && y < 8.0 && y > -28.0 && me.status != *FIGHTER_STATUS_KIND_ESCAPE_AIR {
         say("airdodge vers le rebord");
         return BotInput { shield: true, ..st(to_stage * 0.8, 0.6) };
+    }
+
+    if kz.wings_ok && far_hold_wings(out, yq, rise) {
+        say("trop loin : je dérive en tombant, l'up B part au plus bas (plus de distance)");
+        return st(to_stage, 0.0);
     }
 
     if kz.wings_ok && yq < 0.0 {

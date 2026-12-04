@@ -6208,3 +6208,14 @@ mod v441 {
         assert_eq!(s.seen_at("décision retour / loin", "retour : up B dès qu'il porte"), (0, 1, 0, 1));
     }
 }
+
+mod v442 {
+
+    use crate::brain::kz::play;
+    #[test] fn too_far_the_up_b_waits_for_the_lowest_point() {
+        let rise = 56.0;
+        assert!(play::far_hold_wings(108.0, 5.0, rise), "à 108 du bord, au niveau du rebord : il dérive d'abord");
+        assert!(!play::far_hold_wings(108.0, -50.0, rise), "au plus bas : l'up B part");
+        assert!(!play::far_hold_wings(45.0, 5.0, rise), "à portée : la recovery habituelle");
+    }
+}
