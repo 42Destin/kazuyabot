@@ -5793,3 +5793,17 @@ Mesure sur « un Terry jamais vu » : chaque session Terry est tour à tour mise
 - avec en plus l'adaptation pendant la partie : 1,451.
 
 La couche Terry se transfère donc à une session qu'elle n'a pas vue. Limite : presque toutes les sessions Terry sont probablement contre le partenaire. La vraie généralité viendra des parties en ligne contre d'autres Terry, désormais enregistrées en entier.
+
+## v447
+
+Demande : « corrige les Ferps ». Journal en direct de la partie en ligne en cours, f2833 : EWGF à 31 % sur une scène dont les plateformes sont à y29 (x62..97 et x-97..-62). La décision regarde où il retombe selon trois DI possibles :
+- DI -0,6 : il croise la hauteur de la plateforme à x105, hors de la plateforme ;
+- DI 0 et DI +0,6 : à x94 et x83, dessus.
+
+La Ferps exige les trois DI dessus (v400), donc « combo normal ». Sa vraie DI, lue à sa sortie : in. Il s'est posé sur la plateforme, à x72. Kazuya est resté au sol dessous ; l'uair suivant frappait sous la plateforme.
+
+La v433 avait prévu ce cas : à sa sortie de paralysie, sa vraie trajectoire est lue, et si elle le pose sur une plateforme, la Ferps part (quelques frames plus tard). Mais cette lecture était coupée dès qu'il y avait du délai (« elle arriverait après lui »). En ligne, il ne restait que la règle des trois DI. C'est une règle à part pour le jeu en ligne, ce qui va contre la consigne d'un seul bot.
+
+Maintenant, la lecture à sa sortie vaut aussi avec du délai. Kazuya se pose quelques frames plus tard, sur son tech ou son relevé : c'est toujours la plateforme et le tech chase, au lieu de rester dessous. La séquence refuse toujours un départ de plus de 8 frames de retard.
+
+Le deuxième EWGF de la partie (f3132) avait une vraie DI out : il est parti hors de la plateforme. Ce cas reste « pas de Ferps ».

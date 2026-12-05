@@ -7071,7 +7071,7 @@ pub fn ewgf_to_plat(c: &Ctx, kz: &KzBrain) -> bool {
     let (me, o) = (&c.now.me, &c.now.opponent);
 
     if let Some(rel_at) = kz.para_watch.and_then(|w| w.release) {
-        if kz.last_hit_mv == Some(K::Ewgf) && me.grounded && kz.ferps_ok_now() && kz.lat_extra() <= 1 && c.now.frame_count <= rel_at + 2 && !o.grounded && o.in_hitstun() {
+        if kz.last_hit_mv == Some(K::Ewgf) && me.grounded && kz.ferps_ok_now() && c.now.frame_count <= rel_at + 2 && !o.grounded && o.in_hitstun() {
             let wd = c.world();
             let plats: Vec<(f32, f32, f32)> = wd.plats[..wd.n_plats.min(4)].iter().copied().filter(|&(py, _, _)| py > 3.0 && py - me.pos_y >= 8.0 && py - me.pos_y <= 45.0).collect();
             if !plats.is_empty() { return ferps_cross(c, kz, &combo_state(c, kz), &wd, &plats).0; }

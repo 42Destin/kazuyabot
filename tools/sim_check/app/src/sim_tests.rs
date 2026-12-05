@@ -6419,3 +6419,34 @@ mod v446 {
         assert!(live.player.v.iter().all(|x| *x == 0.0));
     }
 }
+
+mod v447 {
+
+    use crate::brain::kz::{KzBrain, play, data::K, ParaWatch};
+    use crate::brain::{phases::*, stage::Stage, matchup::Matchup, situation::Stance, physics::Body};
+    use crate::game_state::{Frame, FighterSnapshot};
+    use smash::lib::lua_const::*;
+    fn terry() -> Body { Body { weight: 108.0, gravity: 0.1, fall_speed: 1.6, rage: 1.0, can_tech_footstool: true, weak_hit_armor: false, escape: 3 } }
+    fn decide(delay: u32, vx: f32) -> bool {
+        let mut st = Stage::new(1);
+        st.edge_left = -80.0; st.edge_right = 80.0; st.n_platforms = 1;
+        st.platforms[0].y = 26.0; st.platforms[0].x0 = -24.0; st.platforms[0].x1 = 24.0;
+        let mu = Matchup { name: "Terry".into(), threat_range: 22.0, ..Default::default() };
+        let mut kz = KzBrain::new();
+        kz.last_hit_mv = Some(K::Ewgf);
+        kz.last_hit_at = 965;
+        kz.delay_fix = delay;
+        kz.para_watch = Some(ParaWatch { hit: 965, release: Some(999), act: None, y0: 0.0, dy12: None, grounded: true, facing: 1.0, planned: false, prev_oy: 20.0, rise: 0, rise_from: 0 });
+        let me = FighterSnapshot { pos_x: -5.0, pos_y: 0.0, grounded: true, valid: true, facing: 1.0, can_act: true, shield_hp: 50.0, status: *FIGHTER_STATUS_KIND_WAIT, ..Default::default() };
+        let o = FighterSnapshot { pos_x: 0.0, pos_y: 24.0, speed_x: vx, speed_y: 2.0, grounded: false, valid: true, facing: -1.0, hitstun_left: 30.0, percent: 40.0, status: *FIGHTER_STATUS_KIND_DAMAGE_FLY, ..Default::default() };
+        let f = Frame { me, opponent: o, frame_count: 1000 };
+        let c = Ctx { stance: Stance::default(), f: &f, now: &f, mu: &mu, stage: &st, body: terry(), opp_airdodge_used: false, parried: false, opp_moves: crate::brain::movedb::moves_of("terry") };
+        play::ewgf_to_plat(&c, &kz)
+    }
+
+    #[test] fn online_the_real_trajectory_decides_the_ferps_too() {
+        assert!(decide(0, 0.3), "hors ligne : il se pose sur la plateforme -> Ferps");
+        assert!(decide(6, 0.3), "en ligne (6 frames de délai) : la même décision");
+        assert!(!decide(6, 3.0), "sa DI l'emmène loin de la plateforme : pas de Ferps");
+    }
+}
