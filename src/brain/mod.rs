@@ -430,6 +430,11 @@ unsafe extern "C" fn on_fighter_frame(fighter: &mut L2CFighterCommon) {
             crate::input::OPP_IS_CPU.store(match cpu { Some(true) => 1, Some(false) => 2, None => 0 }, std::sync::atomic::Ordering::Relaxed);
             crate::log!("[kazuyabot] adversaire : {}", match cpu { Some(true) => "CPU", Some(false) => "humain", None => "inconnu" });
 
+            if let Some(f) = brain.opp_kind.and_then(roster::file_name) {
+                let joueur = if cpu == Some(false) { format!("joueur_{}{}", if brain.net_play { "en_ligne_" } else { "" }, f) } else { String::new() };
+                if let Some(l) = brain.nn.set_opponent(f, &joueur) { crate::log!("[kazuyabot] {}", l); }
+            }
+
             if cpu == Some(false) {
                 if let Some(f) = brain.opp_kind.and_then(roster::file_name) {
 
@@ -684,6 +689,7 @@ impl Brain {
             title, st.frames / 60, piloted / 60, st.kills, st.deaths, st.dmg_dealt, st.dmg_taken, self.parry.successes, self.parry.attempts);
 
         if let Some(b) = self.nn.bilan() { crate::log!("[kazuyabot] {}", b); }
+        if title == "FIN DE PARTIE" { self.nn.save(); }
 
         if title == "FIN DE PARTIE" {
             let sp = &mut self.spar;

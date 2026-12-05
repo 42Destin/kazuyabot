@@ -15,6 +15,9 @@ N_ACT, N_CLS = 15, 18
 HID = tuple(int(v) for v in os.environ.get("RESEAU_HID", "32,32").split(","))
 WD = float(os.environ.get("RESEAU_WD", "1e-2"))
 DROP = float(os.environ.get("RESEAU_DROP", "0.4"))
+LAM_MU = float(os.environ.get("RESEAU_LAM_MU", "0.05"))
+ETA_J = float(os.environ.get("RESEAU_ETA_J", "0.006"))
+LAM_J = float(os.environ.get("RESEAU_LAM_J", "0.001"))
 
 
 def load(d):
@@ -23,9 +26,11 @@ def load(d):
     X = X.reshape(len(meta), -1)
     y = np.array([int(m[2]) for m in meta])
     sess = np.array([m[0] for m in meta])
-    who = np.array([m[3] for m in meta])
+    # Le perso (« terry, en ligne » : terry).
+    who = np.array([m[3].split(',')[0].strip() for m in meta])
     ocls = np.array([int(m[5]) for m in meta])
-    return X, y, sess, who, ocls
+    frm = np.array([int(m[1]) for m in meta])
+    return X, y, sess, who, ocls, frm
 
 
 def init(nin, rng):
@@ -103,10 +108,57 @@ def report(name, mask, pv, yv, Tv):
           f" | actions lancées vues venir : réseau {nna:5.1%} / référence {mka:5.1%}")
 
 
+def softmax(z):
+    z = z - z.max(-1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(-1, keepdims=True)
+
+
+def fit_corr(Hh, base, y, lam, steps=300, lr=0.01, prior=None):
+    """v445 : la couche d'un perso (matchup) : une correction de la dernière couche, apprise sur ses seuls exemples,
+    tirée vers 0 (ou vers `prior`) par lam : sans exemples, c'est le réseau universel."""
+    Ha = np.hstack([Hh, np.ones((len(Hh), 1), np.float32)])
+    V = np.zeros((Ha.shape[1], N_ACT)) if prior is None else prior.copy()
+    P0 = np.zeros_like(V) if prior is None else prior
+    m, v = np.zeros_like(V), np.zeros_like(V)
+    for t in range(1, steps + 1):
+        g = softmax(base + Ha @ V)
+        g[np.arange(len(y)), y] -= 1
+        G = Ha.T @ g / len(y) + lam * (V - P0)
+        m = 0.9 * m + 0.1 * G
+        v = 0.999 * v + 0.001 * G * G
+        V -= lr * (m / (1 - 0.9 ** t)) / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-8)
+    return V
+
+
+def online_loss(Hh, base, y, frm, eta, lam, V0=None, H=20):
+    """v445 : la couche du joueur, apprise PENDANT la partie (comme dans le bot) : chaque exemple est d'abord prédit ; il
+    n'est appris qu'une fois sa réponse connue, H frames plus tard (sinon on apprendrait la réponse des exemples voisins,
+    qui est la même). Rend la perte moyenne de ces prédictions faites avant d'apprendre."""
+    Ha = np.hstack([Hh, np.ones((len(Hh), 1), np.float32)])
+    V = np.zeros((Ha.shape[1], N_ACT)) if V0 is None else V0.copy()
+    tot, q = 0.0, 0
+    for i in range(len(y)):
+        while q < i and (frm[i] > frm[q] + H or frm[i] < frm[q]):
+            p = softmax(base[q] + Ha[q] @ V)
+            g = p.copy()
+            g[y[q]] -= 1
+            V -= eta * (np.outer(Ha[q], g) + lam * V)
+            q += 1
+        p = softmax(base[i] + Ha[i] @ V)
+        tot -= np.log(p[y[i]] + 1e-9)
+    return tot / max(1, len(y))
+
+
+def hidden(P, Xn):
+    _, acts = forward(P, Xn)
+    return acts[-2], acts[-1]
+
+
 def main():
     d = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else None
-    X, y, sess, who, ocls = load(d)
+    X, y, sess, who, ocls, frm = load(d)
     print(f"{len(X)} exemples, {X.shape[1]} entrées, {len(set(sess))} sessions")
     us = sorted(set(sess))
     val_s = set(us[2::5])
@@ -134,6 +186,32 @@ def main():
     report("cpu", wv == "cpu", pv, yv, Tv)
     ll = -np.log(pv[np.arange(len(yv)), yv] + 1e-9).mean()
     llm = -np.log(Tv[np.arange(len(yv)), yv] + 1e-9).mean()
+    # v445 : universel -> perso (matchup) -> joueur.
+    Ht, Lt = hidden(P, N(X[~val]))
+    Hv, Lv = hidden(P, N(X[val]))
+    yt, wt = y[~val], who[~val]
+    sv = sess[val]
+    print("couches perso et joueur (perte à l'examen, plus bas = mieux) :")
+    mus = {}
+    for c in sorted(set(wt) - {"cpu", "?"}):
+        mt, mv = wt == c, wv == c
+        if mt.sum() < 300:
+            continue
+        V = fit_corr(Ht[mt], Lt[mt], yt[mt], LAM_MU)
+        mus[c] = V
+        if mv.sum() == 0:
+            print(f"  {c:<10} couche apprise sur {mt.sum()} exemples (pas d'examen : aucune session de côté)")
+            continue
+        Ha = np.hstack([Hv[mv], np.ones((mv.sum(), 1), np.float32)])
+        l0 = -np.log(softmax(Lv[mv])[np.arange(mv.sum()), yv[mv]] + 1e-9).mean()
+        l1 = -np.log(softmax(Lv[mv] + Ha @ V)[np.arange(mv.sum()), yv[mv]] + 1e-9).mean()
+        # Le joueur, appris en partie, session par session (repart de zéro à chaque session de l'examen).
+        lp, n = 0.0, 0
+        for s_ in sorted(set(sv[mv])):
+            ms = mv & (sv == s_)
+            base = Lv[ms] + np.hstack([Hv[ms], np.ones((ms.sum(), 1), np.float32)]) @ V
+            lp += online_loss(Hv[ms], base, yv[ms], frm[val][ms], ETA_J, LAM_J) * ms.sum(); n += ms.sum()
+        print(f"  {c:<10} {mv.sum():5d} exemples : universel {l0:.3f} | + perso {l1:.3f} | + perso + joueur appris en partie {lp / n:.3f}")
     if out is None:
         return
     if ll >= llm:
@@ -145,7 +223,7 @@ def main():
     P, _ = train(N(X), y, w, best, rng)
     T = markov_table(y, ocls)
     with open(out, "w", encoding="utf-8") as f:
-        f.write(f"# v444 : réseau qui prédit l'adversaire, entraîné par tools/reseau/entrainer.py sur {len(X)} exemples ({len(set(sess))} sessions)\n")
+        f.write(f"# v444 / v445 : réseau qui prédit l'adversaire, entraîné par tools/reseau/entrainer.py sur {len(X)} exemples ({len(set(sess))} sessions)\n")
         f.write(f"# examen avant l'entraînement final : perte réseau {ll:.3f} / référence {llm:.3f}\n")
         f.write(f"reseau 1 {X.shape[1]} {N_ACT}\n")
         f.write("moyenne " + " ".join(f"{v:.6g}" for v in mean) + "\n")
@@ -156,6 +234,16 @@ def main():
                 f.write(f"{b[j]:.6g} " + " ".join(f"{v:.6g}" for v in W[:, j]) + "\n")
         for c in range(N_CLS):
             f.write("markov " + " ".join(f"{v:.6g}" for v in T[c]) + "\n")
+        # v445 : la couche de chaque perso assez vu (tous les joueurs de ce perso).
+        Ha, La = hidden(P, N(X))
+        for c in sorted(set(who) - {"cpu", "?"}):
+            mc = who == c
+            if mc.sum() < 300:
+                continue
+            V = fit_corr(Ha[mc], La[mc], y[mc], LAM_MU)
+            f.write(f"perso {c} " + " ".join(f"{v:.6g}" for v in V.ravel()) + "\n")
+            print(f"  couche du perso {c} : {mc.sum()} exemples")
+        f.write(f"apprentissage {ETA_J:.6g} {LAM_J:.6g}\n")
         # Trois exemples avec les probabilités calculées ici : le test du bot (reseau_parite) vérifie qu'il trouve les mêmes.
         pe, _ = forward(P, N(X[:3]))
         for i in range(3):

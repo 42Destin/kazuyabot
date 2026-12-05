@@ -5755,3 +5755,24 @@ C'est peu de données. Un réseau plus gros apprenait par cœur et faisait moins
 **Pour l'instant, il observe.** Il prédit, puis se note sur ce que l'adversaire lance vraiment. La note s'affiche dans chaque bilan de partie, à côté de celle de la référence. Aucune décision ne s'en sert encore : il faut d'abord voir, en partie, s'il prédit juste. Ensuite :
 - le réentraîner sur les parties entières contre l'utilisateur ;
 - s'en servir pour décider : le risque de chaque option, et un deuxième réseau qui juge les choix de Kazuya.
+
+## v445
+
+Remarque de l'utilisateur : la prédiction doit dépendre de l'adversaire (ses habitudes), mais garder une forme d'universalité par matchup. Le réseau a maintenant trois niveaux :
+
+1. **Universel** : le réseau de la v444, appris sur tous les adversaires. Ce que font les joueurs en général dans chaque situation.
+2. **Perso (matchup)** : une correction de la dernière couche par perso, apprise sur tous les joueurs de ce perso. Sur PC pour les persos assez vus (Terry 7 016 exemples, Mythra 1 285, Lucina 374, Link 334), puis en partie, lentement (5 fois moins vite que le joueur), contre tout humain qui le joue. Elle est rappelée vers la couche du PC. Un perso jamais vu : réseau universel seul.
+3. **Joueur** : une correction de la même forme, à zéro au départ. Elle apprend pendant la partie : chaque prédiction, une fois sa réponse connue (jusqu'à 20 frames plus tard), corrige la couche. Elle est gardée d'une partie à l'autre dans `learned/reseau_joueur_<perso>.txt` (`joueur_en_ligne_<perso>` en ligne, comme les fiches d'habitudes) et rappelée doucement vers zéro.
+
+Contre le CPU, rien n'est appris : ce ne sont pas des habitudes de joueur.
+
+**Mesure sur les sessions jamais vues, contre Terry** (perte, plus bas = mieux) :
+- universel seul : 1,826 ;
+- avec la couche Terry : 1,801 ;
+- avec en plus la couche joueur apprise en partie : 1,731.
+
+Chaque session de l'examen repart d'une couche joueur à zéro. D'une session à l'autre, elle reste ce qui a été appris.
+
+Piège évité : une première mesure apprenait chaque exemple tout de suite. Elle donnait 1,26, mais c'était faux. Les exemples voisins (toutes les 3 frames) ont la même réponse : le réseau apprenait la réponse avant qu'elle soit connue. Avec le délai réel, c'est 1,73. Une vitesse d'apprentissage trop forte fait pire que sans couche joueur (2,19) ; la vitesse retenue (0,006) est la meilleure mesurée.
+
+Le bilan de partie donne maintenant aussi la perte du réseau universel seul et celle avec les couches perso et joueur : on voit en partie si l'adaptation aide.

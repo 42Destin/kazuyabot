@@ -213,6 +213,11 @@ pub struct Net {
     pub markov: Vec<[f32; N_ACT]>,
 
     pub essais: Vec<(Vec<f32>, Vec<f32>)>,
+
+    pub persos: Vec<(String, Vec<f32>)>,
+
+    pub eta: f32,
+    pub lam: f32,
 }
 
 impl Net {
@@ -247,6 +252,15 @@ impl Net {
                     a.copy_from_slice(&v);
                     net.markov.push(a);
                 }
+                Some(&"perso") => {
+                    let name = t.get(1)?.to_string();
+                    let v: Vec<f32> = t[2..].iter().map(|s| s.parse::<f32>().ok()).collect::<Option<_>>()?;
+                    net.persos.push((name, v));
+                }
+                Some(&"apprentissage") => {
+                    net.eta = t.get(1)?.parse().ok()?;
+                    net.lam = t.get(2)?.parse().ok()?;
+                }
                 Some(&"essai") => {
                     let v: Vec<f32> = nums(l)?;
                     if v.len() != N_FEAT + N_ACT { return None; }
@@ -256,14 +270,19 @@ impl Net {
             }
         }
         let ok = !net.layers.is_empty() && net.layers[0].0 == N_FEAT && net.layers.last()?.1 == N_ACT
-            && net.layers.windows(2).all(|w| w[0].1 == w[1].0) && net.markov.len() == N_CLS;
+            && net.layers.windows(2).all(|w| w[0].1 == w[1].0) && net.markov.len() == N_CLS
+            && net.persos.iter().all(|(_, v)| v.len() == (net.n_hidden() + 1) * N_ACT);
         if ok { Some(net) } else { None }
     }
 
-    pub fn forward(&self, x: &[f32]) -> [f32; N_ACT] {
+    pub fn forward(&self, x: &[f32]) -> [f32; N_ACT] { softmax(&self.forward_parts(x).1) }
+
+    pub fn forward_parts(&self, x: &[f32]) -> (Vec<f32>, [f32; N_ACT]) {
         let mut v: Vec<f32> = x.iter().zip(self.mean.iter().zip(self.std.iter())).map(|(x, (m, s))| (x - m) / s).collect();
+        let mut hid = Vec::new();
         for (li, (ni, no, w, b)) in self.layers.iter().enumerate() {
             let last = li + 1 == self.layers.len();
+            if last { hid = v.clone(); }
             let mut out = vec![0.0f32; *no];
             for j in 0..*no {
                 let row = &w[j * ni..(j + 1) * ni];
@@ -273,18 +292,71 @@ impl Net {
             }
             v = out;
         }
-        let m = v.iter().cloned().fold(f32::MIN, f32::max);
-        let mut p = [0.0f32; N_ACT];
-        let mut z = 0.0;
-        for j in 0..N_ACT { p[j] = (v[j] - m).exp(); z += p[j]; }
-        for j in 0..N_ACT { p[j] /= z; }
-        p
+        let mut z = [0.0f32; N_ACT];
+        z.copy_from_slice(&v[..N_ACT]);
+        (hid, z)
+    }
+
+    pub fn n_hidden(&self) -> usize { self.layers.last().map_or(0, |l| l.0) }
+}
+
+pub fn softmax(z: &[f32; N_ACT]) -> [f32; N_ACT] {
+    let m = z.iter().cloned().fold(f32::MIN, f32::max);
+    let mut p = [0.0f32; N_ACT];
+    let mut s = 0.0;
+    for j in 0..N_ACT { p[j] = (z[j] - m).exp(); s += p[j]; }
+    for j in 0..N_ACT { p[j] /= s; }
+    p
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Corr {
+    pub v: Vec<f32>,
+
+    pub prior: Vec<f32>,
+    pub n: u32,
+}
+
+impl Corr {
+    pub fn zero(nh: usize) -> Self { Corr { v: vec![0.0; (nh + 1) * N_ACT], prior: vec![0.0; (nh + 1) * N_ACT], n: 0 } }
+    pub fn add(&self, h: &[f32], z: &mut [f32; N_ACT]) {
+        if self.v.len() != (h.len() + 1) * N_ACT { return; }
+        for i in 0..=h.len() {
+            let x = if i < h.len() { h[i] } else { 1.0 };
+            if x == 0.0 { continue; }
+            for a in 0..N_ACT { z[a] += x * self.v[i * N_ACT + a]; }
+        }
+    }
+
+    pub fn learn(&mut self, h: &[f32], g: &[f32; N_ACT], eta: f32, lam: f32) {
+        if self.v.len() != (h.len() + 1) * N_ACT { return; }
+        for i in 0..=h.len() {
+            let x = if i < h.len() { h[i] } else { 1.0 };
+            for a in 0..N_ACT {
+                let k = i * N_ACT + a;
+                self.v[k] -= eta * (x * g[a] + lam * (self.v[k] - self.prior[k]));
+            }
+        }
+        self.n += 1;
+    }
+    pub fn to_text(&self) -> String {
+        format!("corr {} {}\n", self.n, self.v.iter().map(|x| format!("{:.5}", x)).collect::<Vec<_>>().join(" "))
+    }
+    pub fn from_text(t: &str, len: usize) -> Option<(u32, Vec<f32>)> {
+        let l = t.lines().find(|l| l.starts_with("corr "))?;
+        let mut it = l.split_whitespace().skip(1);
+        let n: u32 = it.next()?.parse().ok()?;
+        let v: Vec<f32> = it.map(|s| s.parse::<f32>().ok()).collect::<Option<_>>()?;
+        if v.len() == len { Some((n, v)) } else { None }
     }
 }
 
 pub const POIDS: &str = include_str!("reseau_poids.txt");
 
 fn argmax(p: &[f32]) -> usize { (0..p.len()).fold(0, |b, i| if p[i] > p[b] { i } else { b }) }
+
+#[derive(Clone, Debug)]
+struct Pending { f: u64, best: u8, reff: u8, sure: bool, hid: Vec<f32>, base: [f32; N_ACT], p: [f32; N_ACT] }
 
 #[derive(Clone, Debug, Default)]
 pub struct Live {
@@ -293,13 +365,22 @@ pub struct Live {
     last_f: u64,
 
     pub probs: Option<(u64, [f32; N_ACT])>,
-
-    pending: std::collections::VecDeque<(u64, u8, u8, bool)>,
+    pending: std::collections::VecDeque<Pending>,
 
     pub score: [u32; 5],
 
     pub acts: [u32; 4],
+
+    pub loss: [f32; 2],
+
+    pub perso: String,
+    pub mu: Corr,
+    pub joueur: String,
+    pub player: Corr,
+    pub learn: bool,
 }
+
+const LEARNED: &str = "sd:/ultimate/kazuyabot/learned";
 
 impl Live {
     pub fn new() -> Self { Live { net: Net::parse(POIDS), ..Default::default() } }
@@ -310,16 +391,61 @@ impl Live {
         self.probs = None;
         self.score = [0; 5];
         self.acts = [0; 4];
+        self.loss = [0.0; 2];
+    }
+
+    pub fn set_opponent(&mut self, perso: &str, joueur: &str) -> Option<String> {
+        let net = self.net.as_ref()?;
+        let nh = net.n_hidden();
+        let len = (nh + 1) * N_ACT;
+        if self.perso == perso && self.joueur == joueur && self.mu.v.len() == len { return None; }
+        self.perso = perso.to_string();
+        self.joueur = joueur.to_string();
+        self.learn = !joueur.is_empty();
+        self.mu = Corr::zero(nh);
+        let mut from = "aucune (perso jamais vu à l'entraînement : réseau universel seul)";
+        if let Some((_, v)) = net.persos.iter().find(|(n, _)| n == perso) { self.mu.v = v.clone(); self.mu.prior = v.clone(); from = "apprise sur PC"; }
+        if let Some((n, v)) = std::fs::read_to_string(format!("{LEARNED}/reseau_perso_{perso}.txt")).ok().and_then(|t| Corr::from_text(&t, len)) {
+            self.mu.v = v; self.mu.n = n; from = "apprise sur PC puis en partie";
+        }
+        self.player = Corr::zero(nh);
+        if self.learn {
+            if let Some((n, v)) = std::fs::read_to_string(format!("{LEARNED}/reseau_{joueur}.txt")).ok().and_then(|t| Corr::from_text(&t, len)) {
+                self.player.v = v; self.player.n = n;
+            }
+        }
+        Some(format!("réseau : couche du perso {} : {} ({} exemples en partie) ; couche du joueur : {}", perso, from, self.mu.n,
+            if !self.learn { "aucune (CPU)".to_string() } else if self.player.n == 0 { "nouvelle".to_string() } else { format!("{} exemples appris", self.player.n) }))
+    }
+
+    pub fn save(&self) {
+        if !self.learn || self.player.n == 0 { return; }
+        crate::log::write_async(format!("{LEARNED}/reseau_{}.txt", self.joueur), self.player.to_text());
+        crate::log::write_async(format!("{LEARNED}/reseau_perso_{}.txt", self.perso), self.mu.to_text());
     }
 
     fn settle(&mut self, label: u8) {
-        if let Some((_, p, r, sure)) = self.pending.pop_front() {
-            self.score[1] += 1;
-            if p == label { self.score[0] += 1; }
-            if r == label { self.score[2] += 1; }
-            if sure { self.score[4] += 1; if p == label { self.score[3] += 1; } }
-            if p != 0 { self.acts[1] += 1; if p == label { self.acts[0] += 1; } }
-            if label != 0 { self.acts[3] += 1; if p == label { self.acts[2] += 1; } }
+        let Some(pd) = self.pending.pop_front() else { return };
+        self.score[1] += 1;
+        if pd.best == label { self.score[0] += 1; }
+        if pd.reff == label { self.score[2] += 1; }
+        if pd.sure { self.score[4] += 1; if pd.best == label { self.score[3] += 1; } }
+        if pd.best != 0 { self.acts[1] += 1; if pd.best == label { self.acts[0] += 1; } }
+        if label != 0 { self.acts[3] += 1; if pd.best == label { self.acts[2] += 1; } }
+        let l = label as usize;
+        self.loss[0] -= (softmax(&pd.base)[l] + 1e-9).ln();
+        self.loss[1] -= (pd.p[l] + 1e-9).ln();
+
+        if self.learn {
+            let (eta, lam) = self.net.as_ref().map_or((0.0, 0.0), |n| (n.eta, n.lam));
+            if eta <= 0.0 { return; }
+            let mut z = pd.base;
+            self.mu.add(&pd.hid, &mut z);
+            self.player.add(&pd.hid, &mut z);
+            let mut g = softmax(&z);
+            g[l] -= 1.0;
+            self.player.learn(&pd.hid, &g, eta, lam);
+            self.mu.learn(&pd.hid, &g, eta * 0.2, lam);
         }
     }
 
@@ -330,14 +456,18 @@ impl Live {
         self.last_f = f;
         let started = self.hist.step(&k, &o, dt as u32);
 
-        while self.pending.front().map_or(false, |p| f > p.0 + H) { self.settle(0); }
+        while self.pending.front().map_or(false, |p| f > p.f + H) { self.settle(0); }
         if let Some(a) = started { while !self.pending.is_empty() { self.settle(a); } }
         let Some(net) = self.net.as_ref() else { return };
         if !sample_ok(&o) { return; }
-        let p = net.forward(&features(&k, &o, &self.hist));
+        let (hid, base) = net.forward_parts(&features(&k, &o, &self.hist));
+        let mut z = base;
+        self.mu.add(&hid, &mut z);
+        self.player.add(&hid, &mut z);
+        let p = softmax(&z);
         let best = argmax(&p);
         let reff = argmax(&net.markov[o.cls as usize]);
-        self.pending.push_back((f, best as u8, reff as u8, p[best] > 0.6));
+        self.pending.push_back(Pending { f, best: best as u8, reff: reff as u8, sure: p[best] > 0.6, hid, base, p });
         self.probs = Some((f, p));
     }
 
@@ -345,7 +475,9 @@ impl Live {
         let s = &self.score;
         if self.net.is_none() || s[1] < 30 { return None; }
         let pc = |a: u32, b: u32| if b == 0 { 0.0 } else { 100.0 * a as f32 / b as f32 };
-        Some(format!("réseau (prédit son action des 20 frames suivantes) : juste {:.0} % de {} prédictions (référence sans réseau {:.0} %) ; sûr à plus de 60 % : {:.0} % de {} ; ses actions vues venir : {:.0} % de {} ; quand il annonce une action : juste {:.0} % de {}",
-            pc(s[0], s[1]), s[1], pc(s[2], s[1]), pc(s[3], s[4]), s[4], pc(self.acts[2], self.acts[3]), self.acts[3], pc(self.acts[0], self.acts[1]), self.acts[1]))
+        let n = s[1] as f32;
+        Some(format!("réseau (prédit son action des 20 frames suivantes) : juste {:.0} % de {} prédictions (référence sans réseau {:.0} %) ; sûr à plus de 60 % : {:.0} % de {} ; ses actions vues venir : {:.0} % de {} ; quand il annonce une action : juste {:.0} % de {} | perte universel seul {:.3}, avec les couches perso ({}) et joueur {:.3} (plus bas = mieux ; {} et {} exemples appris)",
+            pc(s[0], s[1]), s[1], pc(s[2], s[1]), pc(s[3], s[4]), s[4], pc(self.acts[2], self.acts[3]), self.acts[3], pc(self.acts[0], self.acts[1]), self.acts[1],
+            self.loss[0] / n, self.perso, self.loss[1] / n, self.mu.n, self.player.n))
     }
 }

@@ -6321,3 +6321,66 @@ mod v444 {
         assert_eq!(live.score[1], 0);
     }
 }
+
+mod v445 {
+
+    use crate::brain::reseau::*;
+
+    fn idle() -> (Obs, Obs) {
+        (Obs { x: 0.0, cls: C_IDLE, grounded: true, right: true, can_act: true, ..Default::default() },
+         Obs { x: 50.0, cls: C_IDLE, grounded: true, can_act: true, ..Default::default() })
+    }
+
+    fn wave_habit(live: &mut Live, rounds: usize) -> f32 {
+        let (k, o) = idle();
+        let mut f = 300;
+        let mut last = 0.0;
+        for _ in 0..rounds {
+            for _ in 0..20 { live.tick(f, k, o); f += 3; }
+            last = live.probs.unwrap().1[9];
+            live.tick(f, k, Obs { cls: C_SPN, can_act: false, ..o }); f += 3;
+            for _ in 0..10 { live.tick(f, k, Obs { cls: C_SPN, can_act: false, ..o }); f += 3; }
+        }
+        last
+    }
+
+    #[test]
+    fn the_matchup_layers_come_with_the_weights() {
+        let net = Net::parse(POIDS).unwrap();
+        assert!(net.persos.iter().any(|(n, _)| n == "terry"), "la couche Terry est apprise sur PC");
+        assert!(net.eta > 0.0 && net.lam > 0.0);
+        let c = Corr { v: vec![0.5; (net.n_hidden() + 1) * N_ACT], prior: vec![], n: 7 };
+        let (n, v) = Corr::from_text(&c.to_text(), c.v.len()).unwrap();
+        assert!(n == 7 && v == c.v, "la couche d'un joueur se relit telle qu'écrite");
+    }
+
+    #[test]
+    fn the_player_layer_learns_his_habit() {
+        let mut live = Live::new();
+        let l = live.set_opponent("terry", "joueur_essai_terry").expect("adversaire posé");
+        assert!(l.contains("apprise sur PC"), "{l}");
+        let p0 = wave_habit(&mut live, 1);
+        let p1 = wave_habit(&mut live, 40);
+        assert!(live.player.n > 100, "les réponses connues sont apprises ({})", live.player.n);
+        assert!(p1 > p0 + 0.1, "il voit venir sa Power Wave après l'attente : {p0:.2} -> {p1:.2}");
+
+        let d_mu: f32 = live.mu.v.iter().zip(live.mu.prior.iter()).map(|(a, b)| (a - b).abs()).sum();
+        let d_pl: f32 = live.player.v.iter().map(|a| a.abs()).sum();
+        assert!(d_mu > 0.0 && d_mu < d_pl, "perso {d_mu:.2} < joueur {d_pl:.2}");
+        assert!(live.bilan().unwrap().contains("avec les couches perso (terry)"));
+    }
+
+    #[test]
+    fn nothing_is_learned_against_the_cpu() {
+        let mut live = Live::new();
+        live.set_opponent("terry", "");
+        wave_habit(&mut live, 10);
+        assert_eq!(live.player.n, 0);
+        assert_eq!(live.mu.n, 0);
+
+        let mut live = Live::new();
+        let l = live.set_opponent("pikachu", "joueur_pikachu").unwrap();
+        assert!(l.contains("universel seul"), "{l}");
+        assert!(live.mu.v.iter().all(|x| *x == 0.0));
+    }
+}
