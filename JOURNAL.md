@@ -5776,3 +5776,20 @@ Chaque session de l'examen repart d'une couche joueur à zéro. D'une session à
 Piège évité : une première mesure apprenait chaque exemple tout de suite. Elle donnait 1,26, mais c'était faux. Les exemples voisins (toutes les 3 frames) ont la même réponse : le réseau apprenait la réponse avant qu'elle soit connue. Avec le délai réel, c'est 1,73. Une vitesse d'apprentissage trop forte fait pire que sans couche joueur (2,19) ; la vitesse retenue (0,006) est la meilleure mesurée.
 
 Le bilan de partie donne maintenant aussi la perte du réseau universel seul et celle avec les couches perso et joueur : on voit en partie si l'adaptation aide.
+
+## v446
+
+Précision de l'utilisateur : le but n'est pas de le battre lui, mais de battre tous les Terry. Il est le partenaire d'entraînement ; ce que le bot apprend contre lui doit servir contre les autres.
+
+**Hors ligne, le partenaire.** Sa couche joueur est gardée d'une partie à l'autre. Elle absorbe ce qui est à lui. La couche Terry n'apprend de lui que lentement : 0,05 fois la vitesse de la couche joueur (0,2 en v445). Il est un Terry parmi d'autres.
+
+**En ligne, un inconnu.** Sa couche joueur part de zéro. Elle s'adapte pendant le set (ce que font les pros d'un match à l'autre), mais n'est jamais gardée : le suivant est un autre joueur. Elle repart de zéro quand le perso d'en face change. La couche Terry apprend de chaque inconnu à 0,2 fois la vitesse : chaque Terry rencontré enrichit le matchup.
+
+**Couche Terry sur PC.** Dans son apprentissage, chaque session pèse autant : une longue soirée contre le même joueur ne fait plus la couche à elle seule.
+
+Mesure sur « un Terry jamais vu » : chaque session Terry est tour à tour mise de côté, et la couche Terry est apprise sur les autres. Résultat (perte) :
+- universel : 1,513 ;
+- avec la couche Terry apprise ailleurs : 1,483 ;
+- avec en plus l'adaptation pendant la partie : 1,451.
+
+La couche Terry se transfère donc à une session qu'elle n'a pas vue. Limite : presque toutes les sessions Terry sont probablement contre le partenaire. La vraie généralité viendra des parties en ligne contre d'autres Terry, désormais enregistrées en entier.

@@ -431,8 +431,13 @@ unsafe extern "C" fn on_fighter_frame(fighter: &mut L2CFighterCommon) {
             crate::log!("[kazuyabot] adversaire : {}", match cpu { Some(true) => "CPU", Some(false) => "humain", None => "inconnu" });
 
             if let Some(f) = brain.opp_kind.and_then(roster::file_name) {
-                let joueur = if cpu == Some(false) { format!("joueur_{}{}", if brain.net_play { "en_ligne_" } else { "" }, f) } else { String::new() };
-                if let Some(l) = brain.nn.set_opponent(f, &joueur) { crate::log!("[kazuyabot] {}", l); }
+
+                let adv = match (cpu, brain.net_play) {
+                    (Some(false), false) => reseau::Adv::Partenaire(format!("joueur_{}", f)),
+                    (Some(false), true) => reseau::Adv::EnLigne,
+                    _ => reseau::Adv::Cpu,
+                };
+                if let Some(l) = brain.nn.set_opponent(f, adv) { crate::log!("[kazuyabot] {}", l); }
             }
 
             if cpu == Some(false) {

@@ -114,17 +114,19 @@ def softmax(z):
     return e / e.sum(-1, keepdims=True)
 
 
-def fit_corr(Hh, base, y, lam, steps=300, lr=0.01, prior=None):
+def fit_corr(Hh, base, y, lam, steps=300, lr=0.01, prior=None, sw=None):
     """v445 : la couche d'un perso (matchup) : une correction de la dernière couche, apprise sur ses seuls exemples,
     tirée vers 0 (ou vers `prior`) par lam : sans exemples, c'est le réseau universel."""
     Ha = np.hstack([Hh, np.ones((len(Hh), 1), np.float32)])
     V = np.zeros((Ha.shape[1], N_ACT)) if prior is None else prior.copy()
     P0 = np.zeros_like(V) if prior is None else prior
     m, v = np.zeros_like(V), np.zeros_like(V)
+    sw = np.ones(len(y)) if sw is None else sw
+    sw = sw / sw.sum()
     for t in range(1, steps + 1):
         g = softmax(base + Ha @ V)
         g[np.arange(len(y)), y] -= 1
-        G = Ha.T @ g / len(y) + lam * (V - P0)
+        G = Ha.T @ (g * sw[:, None]) + lam * (V - P0)
         m = 0.9 * m + 0.1 * G
         v = 0.999 * v + 0.001 * G * G
         V -= lr * (m / (1 - 0.9 ** t)) / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-8)
@@ -148,6 +150,16 @@ def online_loss(Hh, base, y, frm, eta, lam, V0=None, H=20):
         p = softmax(base[i] + Ha[i] @ V)
         tot -= np.log(p[y[i]] + 1e-9)
     return tot / max(1, len(y))
+
+
+def balanced(sess):
+    """v446 : chaque session (un joueur, une soirée) pèse autant dans la couche d'un perso : une longue session contre le
+    même joueur ne fait pas la couche à elle seule (le but : tous les Terry, pas un seul)."""
+    w = np.ones(len(sess))
+    for s_ in set(sess):
+        m = sess == s_
+        w[m] = 1.0 / m.sum()
+    return w
 
 
 def hidden(P, Xn):
@@ -197,7 +209,7 @@ def main():
         mt, mv = wt == c, wv == c
         if mt.sum() < 300:
             continue
-        V = fit_corr(Ht[mt], Lt[mt], yt[mt], LAM_MU)
+        V = fit_corr(Ht[mt], Lt[mt], yt[mt], LAM_MU, sw=balanced(sess[~val][mt]))
         mus[c] = V
         if mv.sum() == 0:
             print(f"  {c:<10} couche apprise sur {mt.sum()} exemples (pas d'examen : aucune session de côté)")
@@ -212,6 +224,25 @@ def main():
             base = Lv[ms] + np.hstack([Hv[ms], np.ones((ms.sum(), 1), np.float32)]) @ V
             lp += online_loss(Hv[ms], base, yv[ms], frm[val][ms], ETA_J, LAM_J) * ms.sum(); n += ms.sum()
         print(f"  {c:<10} {mv.sum():5d} exemples : universel {l0:.3f} | + perso {l1:.3f} | + perso + joueur appris en partie {lp / n:.3f}")
+    # v446 : un Terry jamais vu : la couche Terry apprise sur les AUTRES sessions, testée sur celle-ci (joueur à zéro).
+    Hall, Lall = hidden(P, N(X))
+    mt_all = who == "terry"
+    ts = sorted(set(sess[mt_all]))
+    if len(ts) >= 3:
+        tot = np.zeros(3); n = 0
+        for s_ in ts:
+            te = mt_all & (sess == s_)
+            tr = mt_all & (sess != s_)
+            V = fit_corr(Hall[tr], Lall[tr], y[tr], LAM_MU, sw=balanced(sess[tr]))
+            Ha_ = np.hstack([Hall[te], np.ones((te.sum(), 1), np.float32)])
+            b = Lall[te] + Ha_ @ V
+            l0 = -np.log(softmax(Lall[te])[np.arange(te.sum()), y[te]] + 1e-9).mean()
+            l1 = -np.log(softmax(b)[np.arange(te.sum()), y[te]] + 1e-9).mean()
+            l2 = online_loss(Hall[te], b, y[te], frm[te], ETA_J, LAM_J)
+            tot += np.array([l0, l1, l2]) * te.sum(); n += te.sum()
+        tot /= n
+        print(f"  terry, chaque session à son tour mise de côté ({len(ts)} sessions, {n} exemples ; le réseau universel a pu voir certaines) :"
+              f" universel {tot[0]:.3f} | + Terry appris sur les autres {tot[1]:.3f} | + adaptation en partie {tot[2]:.3f}")
     if out is None:
         return
     if ll >= llm:
@@ -240,7 +271,7 @@ def main():
             mc = who == c
             if mc.sum() < 300:
                 continue
-            V = fit_corr(Ha[mc], La[mc], y[mc], LAM_MU)
+            V = fit_corr(Ha[mc], La[mc], y[mc], LAM_MU, sw=balanced(sess[mc]))
             f.write(f"perso {c} " + " ".join(f"{v:.6g}" for v in V.ravel()) + "\n")
             print(f"  couche du perso {c} : {mc.sum()} exemples")
         f.write(f"apprentissage {ETA_J:.6g} {LAM_J:.6g}\n")

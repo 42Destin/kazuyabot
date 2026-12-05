@@ -6357,7 +6357,7 @@ mod v445 {
     #[test]
     fn the_player_layer_learns_his_habit() {
         let mut live = Live::new();
-        let l = live.set_opponent("terry", "joueur_essai_terry").expect("adversaire posé");
+        let l = live.set_opponent("terry", Adv::Partenaire("joueur_essai_terry".into())).expect("adversaire posé");
         assert!(l.contains("apprise sur PC"), "{l}");
         let p0 = wave_habit(&mut live, 1);
         let p1 = wave_habit(&mut live, 40);
@@ -6366,21 +6366,56 @@ mod v445 {
 
         let d_mu: f32 = live.mu.v.iter().zip(live.mu.prior.iter()).map(|(a, b)| (a - b).abs()).sum();
         let d_pl: f32 = live.player.v.iter().map(|a| a.abs()).sum();
-        assert!(d_mu > 0.0 && d_mu < d_pl, "perso {d_mu:.2} < joueur {d_pl:.2}");
+        assert!(d_mu > 0.0 && d_mu < d_pl * 0.2, "partenaire : le perso apprend de lui bien moins que sa couche ({d_mu:.2} / {d_pl:.2})");
         assert!(live.bilan().unwrap().contains("avec les couches perso (terry)"));
     }
 
     #[test]
     fn nothing_is_learned_against_the_cpu() {
         let mut live = Live::new();
-        live.set_opponent("terry", "");
+        live.set_opponent("terry", Adv::Cpu);
         wave_habit(&mut live, 10);
         assert_eq!(live.player.n, 0);
         assert_eq!(live.mu.n, 0);
 
         let mut live = Live::new();
-        let l = live.set_opponent("pikachu", "joueur_pikachu").unwrap();
+        let l = live.set_opponent("pikachu", Adv::Partenaire("joueur_pikachu".into())).unwrap();
         assert!(l.contains("universel seul"), "{l}");
         assert!(live.mu.v.iter().all(|x| *x == 0.0));
+    }
+}
+
+mod v446 {
+
+    use crate::brain::reseau::*;
+
+    fn rounds(live: &mut Live, n: usize) {
+        let k = Obs { x: 0.0, cls: C_IDLE, grounded: true, right: true, can_act: true, ..Default::default() };
+        let o = Obs { x: 50.0, cls: C_IDLE, grounded: true, can_act: true, ..Default::default() };
+        let mut f = 300;
+        for _ in 0..n {
+            for _ in 0..20 { live.tick(f, k, o); f += 3; }
+            for _ in 0..10 { live.tick(f, k, Obs { cls: C_SPN, can_act: false, ..o }); f += 3; }
+        }
+    }
+
+    #[test]
+    fn an_online_player_starts_from_zero_and_teaches_the_matchup() {
+        let mut live = Live::new();
+        let l = live.set_opponent("terry", Adv::EnLigne).unwrap();
+        assert!(l.contains("inconnu en ligne"), "{l}");
+        assert!(live.learn && !live.persist);
+        rounds(&mut live, 20);
+        assert!(live.player.n > 0, "il s'adapte pendant le set");
+        let d_mu: f32 = live.mu.v.iter().zip(live.mu.prior.iter()).map(|(a, b)| (a - b).abs()).sum();
+        let mut part = Live::new();
+        part.set_opponent("terry", Adv::Partenaire("joueur_essai2_terry".into()));
+        rounds(&mut part, 20);
+        let d_part: f32 = part.mu.v.iter().zip(part.mu.prior.iter()).map(|(a, b)| (a - b).abs()).sum();
+        assert!(d_mu > 2.0 * d_part, "un inconnu en ligne apprend plus au matchup que le partenaire ({d_mu:.3} / {d_part:.3})");
+
+        live.set_opponent("mythra", Adv::EnLigne);
+        assert_eq!(live.player.n, 0);
+        assert!(live.player.v.iter().all(|x| *x == 0.0));
     }
 }

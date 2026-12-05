@@ -378,7 +378,14 @@ pub struct Live {
     pub joueur: String,
     pub player: Corr,
     pub learn: bool,
+
+    pub persist: bool,
+    pub mu_rate: f32,
+    mu_from: &'static str,
 }
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Adv { Cpu, Partenaire(String), EnLigne }
 
 const LEARNED: &str = "sd:/ultimate/kazuyabot/learned";
 
@@ -394,33 +401,42 @@ impl Live {
         self.loss = [0.0; 2];
     }
 
-    pub fn set_opponent(&mut self, perso: &str, joueur: &str) -> Option<String> {
+    pub fn set_opponent(&mut self, perso: &str, adv: Adv) -> Option<String> {
         let net = self.net.as_ref()?;
         let nh = net.n_hidden();
         let len = (nh + 1) * N_ACT;
+        let joueur = match &adv { Adv::Partenaire(f) => f.clone(), Adv::EnLigne => "en ligne".to_string(), Adv::Cpu => String::new() };
         if self.perso == perso && self.joueur == joueur && self.mu.v.len() == len { return None; }
-        self.perso = perso.to_string();
-        self.joueur = joueur.to_string();
-        self.learn = !joueur.is_empty();
-        self.mu = Corr::zero(nh);
-        let mut from = "aucune (perso jamais vu à l'entraînement : réseau universel seul)";
-        if let Some((_, v)) = net.persos.iter().find(|(n, _)| n == perso) { self.mu.v = v.clone(); self.mu.prior = v.clone(); from = "apprise sur PC"; }
-        if let Some((n, v)) = std::fs::read_to_string(format!("{LEARNED}/reseau_perso_{perso}.txt")).ok().and_then(|t| Corr::from_text(&t, len)) {
-            self.mu.v = v; self.mu.n = n; from = "apprise sur PC puis en partie";
+        if self.perso != perso || self.mu.v.len() != len {
+            self.mu = Corr::zero(nh);
+            self.mu_from = "aucune (perso jamais vu à l'entraînement : réseau universel seul)";
+            if let Some((_, v)) = net.persos.iter().find(|(n, _)| n == perso) { self.mu.v = v.clone(); self.mu.prior = v.clone(); self.mu_from = "apprise sur PC"; }
+            if let Some((n, v)) = std::fs::read_to_string(format!("{LEARNED}/reseau_perso_{perso}.txt")).ok().and_then(|t| Corr::from_text(&t, len)) {
+                self.mu.v = v; self.mu.n = n; self.mu_from = "apprise sur PC puis en partie";
+            }
         }
+        self.perso = perso.to_string();
+        self.joueur = joueur;
+        self.learn = !matches!(adv, Adv::Cpu);
+        self.persist = matches!(adv, Adv::Partenaire(_));
+        self.mu_rate = if self.persist { 0.05 } else { 0.2 };
         self.player = Corr::zero(nh);
-        if self.learn {
-            if let Some((n, v)) = std::fs::read_to_string(format!("{LEARNED}/reseau_{joueur}.txt")).ok().and_then(|t| Corr::from_text(&t, len)) {
+        if self.persist {
+            if let Some((n, v)) = std::fs::read_to_string(format!("{LEARNED}/reseau_{}.txt", self.joueur)).ok().and_then(|t| Corr::from_text(&t, len)) {
                 self.player.v = v; self.player.n = n;
             }
         }
-        Some(format!("réseau : couche du perso {} : {} ({} exemples en partie) ; couche du joueur : {}", perso, from, self.mu.n,
-            if !self.learn { "aucune (CPU)".to_string() } else if self.player.n == 0 { "nouvelle".to_string() } else { format!("{} exemples appris", self.player.n) }))
+        Some(format!("réseau : couche du perso {} : {} ({} exemples en partie) ; couche du joueur : {}", perso, self.mu_from, self.mu.n,
+            match adv {
+                Adv::Cpu => "aucune (CPU)".to_string(),
+                Adv::EnLigne => "inconnu en ligne : à zéro, adaptation pendant le set (jamais gardée)".to_string(),
+                Adv::Partenaire(_) => if self.player.n == 0 { "partenaire, nouvelle".to_string() } else { format!("partenaire, {} exemples appris", self.player.n) },
+            }))
     }
 
     pub fn save(&self) {
         if !self.learn || self.player.n == 0 { return; }
-        crate::log::write_async(format!("{LEARNED}/reseau_{}.txt", self.joueur), self.player.to_text());
+        if self.persist { crate::log::write_async(format!("{LEARNED}/reseau_{}.txt", self.joueur), self.player.to_text()); }
         crate::log::write_async(format!("{LEARNED}/reseau_perso_{}.txt", self.perso), self.mu.to_text());
     }
 
@@ -445,7 +461,7 @@ impl Live {
             let mut g = softmax(&z);
             g[l] -= 1.0;
             self.player.learn(&pd.hid, &g, eta, lam);
-            self.mu.learn(&pd.hid, &g, eta * 0.2, lam);
+            self.mu.learn(&pd.hid, &g, eta * self.mu_rate, lam);
         }
     }
 
