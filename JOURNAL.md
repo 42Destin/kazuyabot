@@ -5730,3 +5730,28 @@ La règle « pas de mouvement vers lui avant la vague » (v436) ne valait que da
 Maintenant, pendant toute la vague (arrivée estimée à moins de 60 frames), aucun mouvement vers lui ne part : Kazuya l'attend accroupi, puis bouclier ou esquive sur place à l'arrivée (v440). Plus tard dans la même partie, la vague était bien bloquée quand Kazuya n'avançait pas : c'est l'approche lancée au mauvais moment qui la rendait gratuite.
 
 Banc : 369 réussis, les 20 échecs connus, aucun nouveau (nouveau test : le cas de la session 291, hors de l'ancienne fenêtre, est couvert ; vagues lancées de 43 à 90).
+
+## v444
+
+Demande de l'utilisateur : un bot « moins algorithmique, plus réseau de neurones ». Jusqu'ici, tout ce que le bot sait de l'adversaire est écrit à la main. Première étape : un vrai réseau de neurones qui apprend seul ce que l'adversaire va faire.
+
+**Ce qu'il apprend.** À partir de la situation, il prédit l'action que l'adversaire lance dans les 20 frames qui suivent (ou « rien »). La situation, ce sont les positions, les vitesses, ce que chacun fait, le % de l'adversaire et les trois dernières actions de l'adversaire. Il y a 15 actions possibles : avance, recule, saut, bouclier, esquive, grab, attaque au sol, aérien, chacun des quatre spéciaux, action au rebord, s'accroupit. Rien n'y est écrit sur un perso : il apprend des parties.
+
+**Comment.**
+- `src/brain/reseau.rs` définit ce que le réseau voit (familles de statuts, actions, mémoire, 121 entrées) et fait le calcul : deux couches de 32 neurones, environ 5 000 multiplications toutes les 3 frames.
+- L'outil qui fabrique les exemples (`export_reseau`, dans les tests de l'hôte) et le bot en partie appellent les mêmes fonctions : ce qui est appris est exactement ce qui sera vu.
+- L'entraînement se fait sur le PC (`tools/reseau/entrainer.py`, numpy seul). Une session sur cinq est mise de côté pour l'examen.
+- Les poids (`src/brain/reseau_poids.txt`) sont compilés dans le bot. Ils contiennent trois exemples de contrôle : le test vérifie que le bot retrouve les probabilités de l'entraînement.
+
+**Premier entraînement.** 22 753 exemples tirés des traces gardées sur le PC (25 sessions, dont 7 000 exemples contre Terry). Sur les sessions jamais vues :
+- ses probabilités sont meilleures que la référence sans réseau (l'action la plus fréquente selon ce que fait l'adversaire à cet instant) : perte 1,60 contre 1,75 en tout, 1,83 contre 2,02 contre Terry ;
+- sa réponse la plus probable n'est juste qu'aussi souvent que la référence (51 % contre 50 % ; « rien » domine) ;
+- il voit venir environ 10 % des actions lancées, la référence aucune.
+
+C'est peu de données. Un réseau plus gros apprenait par cœur et faisait moins bien que la référence ; d'où le petit réseau très régularisé.
+
+**Plus de données.** La trace ne garde que les ~12 dernières minutes des 2 dernières sessions. Le bot écrit maintenant en plus des « données » compactes : une frame sur 3, les deux combattants seulement, des parties entières, gardées pour les 40 dernières sessions (`donnees/d<session>_<n>.txt`, environ 8 Mo par heure). `./bot.sh donnees` les récupère.
+
+**Pour l'instant, il observe.** Il prédit, puis se note sur ce que l'adversaire lance vraiment. La note s'affiche dans chaque bilan de partie, à côté de celle de la référence. Aucune décision ne s'en sert encore : il faut d'abord voir, en partie, s'il prédit juste. Ensuite :
+- le réentraîner sur les parties entières contre l'utilisateur ;
+- s'en servir pour décider : le risque de chaque option, et un deuxième réseau qui juge les choix de Kazuya.

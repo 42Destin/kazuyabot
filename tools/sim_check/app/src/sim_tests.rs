@@ -6247,3 +6247,77 @@ mod v443 {
         assert!(eta(43.0, 1.0).unwrap() > shield_at + 14.0, "le cas de la session 291 était hors de l'ancienne fenêtre");
     }
 }
+
+mod v444 {
+
+    use crate::brain::reseau::*;
+
+    #[test]
+    fn the_bot_computes_the_same_probabilities_as_the_training() {
+        let net = Net::parse(POIDS).expect("reseau_poids.txt se lit");
+        assert!(!net.essais.is_empty(), "le fichier de poids contient des exemples de contrôle");
+        for (x, p) in net.essais.iter() {
+            let q = net.forward(x);
+            let s: f32 = q.iter().sum();
+            assert!((s - 1.0).abs() < 1e-4);
+            for j in 0..N_ACT { assert!((q[j] - p[j]).abs() < 2e-3, "action {j} : bot {} / entraînement {}", q[j], p[j]); }
+        }
+    }
+
+    #[test]
+    fn a_trace_line_reads_the_same_as_the_game() {
+        let l = "5322 K 40.0 24.1 +0.00 +0.00 statut_0x204 16 g< | O -13.5 20.7 +0.94 -0.77 spécial_côté 7 h0 l52 a> 37 | S10 | - | 0,0 ";
+        let (f, k, o) = parse_line(l).expect("ligne de trace");
+        assert_eq!(f, 5322);
+        assert!(k.grounded && !k.right && !k.can_act && k.cls == C_SPX);
+        assert!(!o.grounded && o.right && o.cls == C_SPS && o.lag == 52.0 && o.pct == 37.0);
+
+        let d = "300 K 0.0 0.0 +0.00 +0.00 attente 3 g>c 54 | O 30.0 0.0 -1.20 +0.00 dash 2 h0 l0 g<c 12";
+        let (_, k, o) = parse_line(d).unwrap();
+        assert!(k.pct == 54.0 && k.can_act && k.cls == C_IDLE && o.cls == C_MOVE);
+        assert!(parse_line("# [kazuyabot] adversaire humain (terry)").is_none());
+    }
+
+    #[test]
+    fn actions_are_read_from_the_status_changes() {
+        assert_eq!(classe("spécial_neutre"), C_SPN);
+        assert_eq!(classe("statut_0x1d"), C_SHIELD);
+        assert_eq!(classe("statut_0x18"), C_AERIAL);
+        assert_eq!(classe("statut_0x1f1"), C_SPX);
+        let k = Obs { x: 0.0, cls: C_IDLE, ..Default::default() };
+        let toward = Obs { x: 40.0, vx: -1.5, cls: C_MOVE, ..Default::default() };
+        let away = Obs { x: 40.0, vx: 1.5, cls: C_MOVE, ..Default::default() };
+        assert_eq!(action(C_IDLE, &toward, &k), Some(1), "il avance vers Kazuya");
+        assert_eq!(action(C_IDLE, &away, &k), Some(2), "il recule");
+        assert_eq!(action(C_MOVE, &toward, &k), None, "le même déplacement continue");
+        assert_eq!(action(C_SPX, &Obs { cls: C_SPH, ..Default::default() }, &k), None, "la fin d'un spécial n'est pas un up B");
+        let mut h = Hist::default();
+        let idle = Obs { x: 40.0, cls: C_IDLE, can_act: true, ..Default::default() };
+        assert_eq!(h.step(&k, &idle, 3), None);
+        assert_eq!(h.step(&k, &Obs { cls: C_SPN, ..idle }, 3), Some(9));
+        assert_eq!(h.o_acts[0], 9);
+        assert_eq!(features(&k, &idle, &h).len(), N_FEAT);
+    }
+
+    #[test]
+    fn the_live_network_scores_itself_on_what_he_does() {
+        let mut live = Live::new();
+        assert!(live.net.is_some(), "les poids compilés se chargent");
+        let k = Obs { x: 0.0, cls: C_IDLE, grounded: true, right: true, can_act: true, ..Default::default() };
+        let idle = Obs { x: 50.0, cls: C_IDLE, grounded: true, can_act: true, ..Default::default() };
+        let mut f = 300;
+        for _ in 0..60 { live.tick(f, k, idle); f += 3; }
+
+        live.tick(f, k, Obs { cls: C_SPN, can_act: false, ..idle });
+        f += 3;
+        for _ in 0..20 { live.tick(f, k, idle); f += 3; }
+        let s = live.score;
+        assert!(s[1] >= 60, "les prédictions sont jugées ({})", s[1]);
+        assert!(live.acts[3] >= 6, "les 7 prédictions faites dans l'horizon de la vague sont jugées sur elle ({})", live.acts[3]);
+        let p = live.probs.unwrap().1;
+        assert!((p.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+
+        live.reset();
+        assert_eq!(live.score[1], 0);
+    }
+}

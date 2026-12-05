@@ -8,13 +8,23 @@ const KEEP: u32 = 10;
 
 const PART_BYTES: usize = 80_000;
 
-enum Job { Line(String), File(String, String), Trace(String) }
+enum Job { Line(String), File(String, String), Trace(String), Data(String) }
 
 const TRACE_DIR: &str = "sd:/ultimate/kazuyabot/trace";
 const TRACE_PART: usize = 70_000;
 
 const TRACE_MAX_PARTS: u32 = 120;
 pub static TRACE_ON: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+const DATA_DIR: &str = "sd:/ultimate/kazuyabot/donnees";
+const DATA_PART: usize = 100_000;
+
+const DATA_MAX_PARTS: u32 = 300;
+const DATA_KEEP_SESSIONS: u32 = 40;
+pub fn data(s: String) {
+    if !TRACE_ON.load(std::sync::atomic::Ordering::Relaxed) { return; }
+    if let Ok(g) = TX.lock() { if let Some(tx) = g.as_ref() { let _ = tx.send(Job::Data(s)); } }
+}
 
 pub fn trace(s: String) {
     if !TRACE_ON.load(std::sync::atomic::Ordering::Relaxed) { return; }
@@ -75,6 +85,14 @@ pub fn init() {
             if sess.map_or(true, |k| k + 1 < id) { let _ = std::fs::remove_file(e.path()); }
         }
     }
+    let _ = std::fs::create_dir_all(DATA_DIR);
+    if let Ok(rd) = std::fs::read_dir(DATA_DIR) {
+        for e in rd.flatten() {
+            let n = e.file_name().to_string_lossy().to_string();
+            let sess = n.strip_prefix('d').and_then(|s| s.split('_').next()).and_then(|s| s.parse::<u32>().ok());
+            if sess.map_or(true, |k| k + DATA_KEEP_SESSIONS < id) { let _ = std::fs::remove_file(e.path()); }
+        }
+    }
     TRACE_ON.store(true, std::sync::atomic::Ordering::Relaxed);
     let (tx, rx) = channel::<Job>();
     std::thread::spawn(move || {
@@ -82,6 +100,7 @@ pub fn init() {
         let (mut tfile, mut twritten, mut tpart): (Option<std::fs::File>, usize, u32) = (None, 0, 0);
 
         let mut tbuf = String::new();
+        let (mut dfile, mut dwritten, mut dpart, mut dbuf): (Option<std::fs::File>, usize, u32, String) = (None, 0, 0, String::new());
         for job in rx {
             match job {
                 Job::Trace(s) => {
@@ -96,6 +115,19 @@ pub fn init() {
                     }
                     if let Some(f) = tfile.as_mut() { let _ = f.write_all(tbuf.as_bytes()); let _ = f.flush(); twritten += tbuf.len(); }
                     tbuf.clear();
+                }
+                Job::Data(s) => {
+                    let event = s.starts_with('#');
+                    dbuf.push_str(&s);
+                    dbuf.push('\n');
+                    if dbuf.len() < 4000 && !event { continue; }
+                    if dfile.is_none() || dwritten > DATA_PART {
+                        if dpart >= DATA_MAX_PARTS { dbuf.clear(); continue; }
+                        dpart += 1; dwritten = 0;
+                        dfile = std::fs::OpenOptions::new().create(true).append(true).open(format!("{DATA_DIR}/d{id}_{dpart:03}.txt")).ok();
+                    }
+                    if let Some(f) = dfile.as_mut() { let _ = f.write_all(dbuf.as_bytes()); let _ = f.flush(); dwritten += dbuf.len(); }
+                    dbuf.clear();
                 }
                 Job::Line(s) => {
 
@@ -159,6 +191,10 @@ pub fn line(s: String) {
         if let Some(tx) = g.as_ref() {
 
             if TRACE_ON.load(std::sync::atomic::Ordering::Relaxed) { let _ = tx.send(Job::Trace(format!("# {s}"))); }
+
+            if TRACE_ON.load(std::sync::atomic::Ordering::Relaxed) && (s.contains("] adversaire") || s.contains("nouvelle partie") || s.contains("trace : stage") || s.contains("] session ")) {
+                let _ = tx.send(Job::Data(format!("# {s}")));
+            }
             let _ = tx.send(Job::Line(s));
         }
     }

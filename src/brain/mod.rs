@@ -19,6 +19,7 @@ pub mod phases;
 pub mod physics;
 pub mod planner;
 pub mod projectiles;
+pub mod reseau;
 pub mod rng;
 pub mod roster;
 pub mod selfmix;
@@ -120,6 +121,8 @@ pub struct Brain {
     not_live: u32,
 
     trace_header: bool,
+
+    pub nn: reseau::Live,
 
     goal_base: (u32, u32, u32),
     goal_def: (u32, u32),
@@ -650,6 +653,7 @@ impl Brain {
             was_live: true, was_live_lat: true,
             not_live: 0,
             trace_header: false,
+            nn: reseau::Live::new(),
             goal_base: (0, 0, 0),
             goal_def: (0, 0),
         }
@@ -678,6 +682,8 @@ impl Brain {
         let piloted = crate::input::OVERRIDE_FRAMES.load(std::sync::atomic::Ordering::Relaxed);
         crate::log!("[kazuyabot] === {} : {} s | bot aux commandes {} s | kills {} morts {} | dégâts infligés {:.0}% reçus {:.0}% | parry {}/{} ===",
             title, st.frames / 60, piloted / 60, st.kills, st.deaths, st.dmg_dealt, st.dmg_taken, self.parry.successes, self.parry.attempts);
+
+        if let Some(b) = self.nn.bilan() { crate::log!("[kazuyabot] {}", b); }
 
         if title == "FIN DE PARTIE" {
             let sp = &mut self.spar;
@@ -727,6 +733,7 @@ impl Brain {
         self.kz.reset_stock();
         self.kz.watch = None;
         self.trace_header = false;
+        self.nn.reset();
         self.was_live = true;
         self.not_live = 0;
         if BOT_ENTRY_ID.is_none() { self.bot_entry = None; }
@@ -927,6 +934,7 @@ impl Brain {
             }
 
             if live && crate::log::TRACE_ON.load(std::sync::atomic::Ordering::Relaxed) { self.trace_human(); }
+            if live { self.nn_frame(); }
             self.perception.push(self.latest);
             if let Some(seen) = self.perception.perceived(&mut self.rng) {
                 let stage = self.stage.unwrap_or_else(|| stage::Stage::new(-1));
@@ -1043,12 +1051,33 @@ impl Brain {
         crate::input::set(sent);
 
         if crate::log::TRACE_ON.load(std::sync::atomic::Ordering::Relaxed) { self.trace_frame(&now, &sent, &ctx.world()); }
+        self.nn_frame();
 
         if sent.shield && !now.me.grounded && (now.me.is_tumbling() || now.me.in_hitstun()) && self.me_mix.tech_press.is_some() {
             self.outcomes.tech_pressed(now.frame_count);
         }
         self.outcomes.tick(&now);
         if now.frame_count % 3600 == 0 { self.report("BILAN DE LA MINUTE"); }
+    }
+
+    fn nn_frame(&mut self) {
+        let (k, o, f) = (self.latest.me, self.latest.opponent, self.latest.frame_count);
+        if !k.valid || !o.valid { return; }
+        let obs = |p: &FighterSnapshot| reseau::Obs {
+            x: p.pos_x, y: p.pos_y, vx: p.speed_x, vy: p.speed_y, cls: reseau::classe(&kz::cmd::status_name(p.status)), mf: p.motion_frame,
+            grounded: p.grounded, right: p.facing >= 0.0, can_act: p.can_act, invuln: p.invuln, hitstun: p.hitstun_left.max(0.0),
+            lag: p.lag_left as f32, pct: p.percent,
+        };
+        if f % reseau::STEP != 0 { return; }
+        self.nn.tick(f, obs(&k), obs(&o));
+        if crate::log::TRACE_ON.load(std::sync::atomic::Ordering::Relaxed) {
+            let fl = |p: &FighterSnapshot| format!("{}{}{}{}", if p.grounded { 'g' } else { 'a' }, if p.facing >= 0.0 { '>' } else { '<' },
+                if p.can_act { "c" } else { "" }, if p.invuln { "i" } else { "" });
+            let name = |s: i32| kz::cmd::status_name(s).replace(' ', "_");
+            crate::log::data(format!("{} K {:.1} {:.1} {:+.2} {:+.2} {} {:.0} {} {:.0} | O {:.1} {:.1} {:+.2} {:+.2} {} {:.0} h{:.0} l{} {} {:.0}",
+                f, k.pos_x, k.pos_y, k.speed_x, k.speed_y, name(k.status), k.motion_frame, fl(&k), k.percent,
+                o.pos_x, o.pos_y, o.speed_x, o.speed_y, name(o.status), o.motion_frame, o.hitstun_left.max(0.0), o.lag_left, fl(&o), o.percent));
+        }
     }
 
     fn trace_human(&mut self) {

@@ -109,5 +109,30 @@ case "$1" in
       fi
     done
     echo "== trace de la session $S : $N morceaux dans live/sd/trace/" ;;
+  donnees)
+    [ -n "$IP" ] || { echo "!! ./bot.sh ip <adresse> d'abord"; exit 1; }
+    mkdir -p live/sd/donnees
+    B="$FTP/ultimate/kazuyabot"
+    SESS=$(curl -s --connect-timeout 8 "${FTPAUTH[@]}" -l "$B/logs/" | sed 's#.*/##' | tr -d '\r' | sed -n 's/^session_\([0-9]*\).*/\1/p' | sort -n | uniq | tail -40)
+    [ -n "$SESS" ] || { echo "!! liste des sessions introuvable (Switch allumée ? sys-ftpd ?)"; exit 1; }
+    LAST=$(echo "$SESS" | tail -1); TOT=0
+    for S in $SESS; do
+      N=0
+      if [ "$S" = "$LAST" ]; then H=$(ls live/sd/donnees/ 2>/dev/null | sed -n "s/^d${S}_\([0-9]*\)\.txt$/\1/p" | sort -n | tail -1); [ -n "$H" ] && rm -f "live/sd/donnees/d${S}_${H}.txt"; fi
+      for k in $(seq 1 300); do
+        f=$(printf "d%s_%03d.txt" "$S" "$k")
+        if [ -s "live/sd/donnees/$f" ]; then N=$((N+1)); continue; fi
+        OK=0
+        for try in 1 2 3 4 5 6; do
+          curl -s --connect-timeout 8 --max-time 60 "${FTPAUTH[@]}" -o "live/sd/donnees/$f.part" "$B/donnees/$f"; RC=$?
+          if [ $RC -eq 0 ] && [ -s "live/sd/donnees/$f.part" ]; then OK=1; break; fi
+          rm -f "live/sd/donnees/$f.part"; [ $RC -eq 78 ] && break; sleep 2
+        done
+        [ $OK -eq 1 ] || break
+        mv "live/sd/donnees/$f.part" "live/sd/donnees/$f"; N=$((N+1)); TOT=$((TOT+1))
+      done
+      [ $N -gt 0 ] && echo "   session $S : $N morceaux"
+    done
+    echo "== données du réseau : $TOT morceaux nouveaux dans live/sd/donnees/ ($(du -sh live/sd/donnees | cut -f1) en tout)" ;;
   *) sed -n 2,16p "$0" ;;
 esac
